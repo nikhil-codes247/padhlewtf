@@ -3,28 +3,28 @@
  * Views declare intent with `data-act`; this module owns the behaviour, so the
  * views stay declarative and there is exactly one code path per action.
  */
-import { esc, option } from "./dom.js?v=mwz8yitl";
-import { store } from "../core/store.js?v=mwz8yitl";
-import { exportBundle, validateBundle, downloadJson, downloadCsv, readJsonFile } from "../core/exportimport.js?v=mwz8yitl";
-import { todayISO, fmtShort, fmtDuration } from "../core/dates.js?v=mwz8yitl";
-import { PRIORITIES, ACTIVITIES } from "../core/validate.js?v=mwz8yitl";
-import { isNative } from "../core/native.js?v=mwz8yitl";
+import { esc, option } from "./dom.js?v=mx2565kz";
+import { store } from "../core/store.js?v=mx2565kz";
+import { exportBundle, validateBundle, downloadJson, downloadCsv, readJsonFile } from "../core/exportimport.js?v=mx2565kz";
+import { todayISO, fmtShort, fmtDuration } from "../core/dates.js?v=mx2565kz";
+import { PRIORITIES, ACTIVITIES } from "../core/validate.js?v=mx2565kz";
+import { isNative } from "../core/native.js?v=mx2565kz";
 import {
   syncTimerAlarm, syncDailyReminder, clearTimerEndAlarm,
   requestReminderPermission, sendTestReminder,
-} from "../core/reminders.js?v=mwz8yitl";
-import { buildShareCard, shareCardKinds } from "../core/shareCard.js?v=mwz8yitl";
-import { renderCardPng, renderCardGif } from "./shareRender.js?v=mwz8yitl";
-import { onboardingSteps, readProfileStep } from "./onboarding.js?v=mwz8yitl";
-import { startCheckout } from "./checkout.js?v=mwz8yitl";
+} from "../core/reminders.js?v=mx2565kz";
+import { buildShareCard, shareCardKinds } from "../core/shareCard.js?v=mx2565kz";
+import { renderCardPng, renderCardGif } from "./shareRender.js?v=mx2565kz";
+import { onboardingSteps, readProfileStep } from "./onboarding.js?v=mx2565kz";
+import { startCheckout } from "./checkout.js?v=mx2565kz";
 import {
   signUpAccount, signInAccount, signInWithGoogleOAuth, signOutAccount, createProfile,
   hasProfile, initAccount, setPendingEmail, clearPendingEmail,
   validateUsername, checkUsernameAvailability, resetAccountData, deleteAccount,
   isSignedIn, account, resetPassword,
-} from "../core/account.js?v=mwz8yitl";
-import { validateSubjectChoice, CORE_SUBJECT_IDS } from "../core/subjects.js?v=mwz8yitl";
-import { currentSelection, saveSelection } from "./selection.js?v=mwz8yitl";
+} from "../core/account.js?v=mx2565kz";
+import { validateSubjectChoice, CORE_SUBJECT_IDS } from "../core/subjects.js?v=mx2565kz";
+import { currentSelection, saveSelection } from "./selection.js?v=mx2565kz";
 
 /** Write a form-level error where the view provided a slot for it. */
 function formError(form, message) {
@@ -47,7 +47,10 @@ function downloadBlob(filename, blob) {
   const a = document.createElement("a");
   a.href = url; a.download = filename;
   document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  // Revoking the object URL too early (2s) kills in-flight GIF downloads:
+  // the browser hasn't finished reading the blob yet, so the saved file is
+  // empty/black. Object URLs for one-off downloads are reclaimed when the
+  // page unloads, so skipping the revoke here is safe.
 }
 
 /** Busy-button helper: swap the label while an async render runs. */

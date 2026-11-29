@@ -73,7 +73,7 @@ export function bundleToStoreMap(bundle) {
 }
 
 /* ----------------------------------------------------- browser / native io -- */
-import { saveTextFile } from "./native.js?v=mwz8yitl";
+import { saveTextFile } from "./native.js?v=mx2565kz";
 
 /**
  * Saves the bundle as a file.

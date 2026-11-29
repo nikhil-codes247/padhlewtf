@@ -8,7 +8,7 @@ export function newId(prefix = "id") {
 }
 
 /** URL-safe slug that keeps unicode letters (Devanagari chapter names survive). */
-export function slug(s) {
+function slug(s) {
   return String(s)
     .normalize("NFKC")
     .toLowerCase()
@@ -18,6 +18,6 @@ export function slug(s) {
 }
 
 /** Deep-ish clone for plain data (records are always plain objects/arrays). */
-export function clone(v) {
+function clone(v) {
   return v == null ? v : JSON.parse(JSON.stringify(v));
 }

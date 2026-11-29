@@ -5,12 +5,12 @@
  * and the runAction dispatcher. All UI interactions flow through data-act
  * attributes handled here.
  */
-import { ACTIONS, handleFormSubmit } from "./actions.js?v=mwz8yitl";
-import { toast } from "./app-toasts.js?v=mwz8yitl";
-import { afterAction } from "./app-moments.js?v=mwz8yitl";
-import { closeModal, submitModal } from "./app-modals.js?v=mwz8yitl";
-import { ui, shell } from "./app-state.js?v=mwz8yitl";
-import { renderRoute } from "../app.js?v=mwz8yitl";
+import { ACTIONS, handleFormSubmit } from "./actions.js?v=mx2565kz";
+import { toast } from "./app-toasts.js?v=mx2565kz";
+import { afterAction } from "./app-moments.js?v=mx2565kz";
+import { closeModal, submitModal } from "./app-modals.js?v=mx2565kz";
+import { ui, shell } from "./app-state.js?v=mx2565kz";
+import { renderRoute } from "../app.js?v=mx2565kz";
 
 const isControl = (el) => ["INPUT", "SELECT", "TEXTAREA"].includes(el.tagName) || el.isContentEditable;
 

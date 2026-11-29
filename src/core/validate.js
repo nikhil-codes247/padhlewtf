@@ -1,5 +1,5 @@
 /** validate.js — small, explicit input validation. Every mutator calls one of these. */
-import { isValidISO } from "./dates.js?v=mwz8yitl";
+import { isValidISO } from "./dates.js?v=mx2565kz";
 
 export const STATUSES = ["To Do", "In Progress", "Done", "Revise", "Second Revision", "Doubt"];
 export const PRIORITIES = ["P1", "P2", "P3"];
@@ -8,11 +8,6 @@ export const ACTIVITIES = [
   { id: "practice", label: "Practice" },
   { id: "revision", label: "Revision" },
   { id: "doubt", label: "Doubt resolution" },
-];
-export const KINDS = [
-  { id: "topic", label: "Topic" },
-  { id: "subtopic", label: "Subtopic" },
-  { id: "task", label: "Checklist item" },
 ];
 
 export function requiredName(value, what = "Name") {

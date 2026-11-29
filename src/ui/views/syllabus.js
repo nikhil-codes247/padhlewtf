@@ -1,10 +1,10 @@
-import { esc, fmtNum, fmtPct } from "../dom.js?v=mwz8yitl";
-import { bar, chip, emptyState, meter, sectionCard, subjectMark } from "../components.js?v=mwz8yitl";
-import { chapterFiltersHtml, chapterRow, filterChapters, scopeNote } from "./_shared.js?v=mwz8yitl";
-import { fmtDuration } from "../../core/dates.js?v=mwz8yitl";
+import { esc, fmtNum, fmtPct } from "../dom.js?v=mx2565kz";
+import { bar, chip, emptyState, meter, sectionCard, subjectMark } from "../components.js?v=mx2565kz";
+import { chapterFiltersHtml, chapterRow, filterChapters, scopeNote } from "./_shared.js?v=mx2565kz";
+import { fmtDuration } from "../../core/dates.js?v=mx2565kz";
 import {
   currentSelection, visibleSubjects, visibleChapters, scopedScopes, filterBySubject, isVisibleSubject,
-} from "../selection.js?v=mwz8yitl";
+} from "../selection.js?v=mx2565kz";
 
 export default {
   id: "syllabus",

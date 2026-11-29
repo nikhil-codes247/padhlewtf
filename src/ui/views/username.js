@@ -6,9 +6,9 @@
  * simultaneous claim is rejected there, not here. The same screen doubles as
  * "edit profile" from the account page.
  */
-import { esc, debounce } from "../dom.js?v=mwz8yitl";
-import { AVATARS } from "../onboarding.js?v=mwz8yitl";
-import { account, accountEmail, accountUsername, checkUsernameAvailability, pendingSignup } from "../../core/account.js?v=mwz8yitl";
+import { esc, debounce } from "../dom.js?v=mx2565kz";
+import { AVATARS } from "../onboarding.js?v=mx2565kz";
+import { account, accountEmail, accountUsername, checkUsernameAvailability, pendingSignup } from "../../core/account.js?v=mx2565kz";
 
 function avatarChoices(selected) {
   return AVATARS.map((a) => `<label class="onb-avatar ${a === selected ? "on" : ""}">

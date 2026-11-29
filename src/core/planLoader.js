@@ -3,8 +3,8 @@
  * planner records, shifted so Day 1 lands on a date the user chooses.
  * Pure functions: no DB, no DOM.
  */
-import { addDays } from "./dates.js?v=mwz8yitl";
-import { newId } from "./ids.js?v=mwz8yitl";
+import { addDays } from "./dates.js?v=mx2565kz";
+import { newId } from "./ids.js?v=mx2565kz";
 
 const norm = (s) => String(s ?? "").toLowerCase().normalize("NFKC").replace(/[^\p{L}\p{N}]+/gu, "");
 

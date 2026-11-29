@@ -1,7 +1,7 @@
-import { esc, fmtNum } from "../dom.js?v=mwz8yitl";
-import { chip, emptyState, sectionCard, subjectMark } from "../components.js?v=mwz8yitl";
-import { fmtDuration } from "../../core/dates.js?v=mwz8yitl";
-import { filterBySubject, taskSubjectId } from "../selection.js?v=mwz8yitl";
+import { esc, fmtNum } from "../dom.js?v=mx2565kz";
+import { chip, emptyState, sectionCard, subjectMark } from "../components.js?v=mx2565kz";
+import { fmtDuration } from "../../core/dates.js?v=mx2565kz";
+import { filterBySubject, taskSubjectId } from "../selection.js?v=mx2565kz";
 
 const KINDS = [
   { id: "chapters", label: "Chapters" },
