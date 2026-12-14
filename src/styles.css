@@ -2125,19 +2125,16 @@ body.onb-open { overflow: hidden; }
   display: flex;
   justify-content: center;
 }
-.landing-supademo-frame {
+.landing-supademo-wrap > div {
   width: 100%;
-  max-width: 960px;
-  aspect-ratio: 16 / 9;
   border: var(--border-w) solid var(--ink);
   border-radius: 20px;
   box-shadow: var(--shadow-xl);
   background: var(--ink);
   overflow: hidden;
-  position: relative;
 }
 @media (max-width: 720px) {
-  .landing-supademo-frame {
+  .landing-supademo-wrap > div {
     border-radius: 12px;
     box-shadow: var(--shadow-lg);
   }
