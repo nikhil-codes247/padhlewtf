@@ -2115,14 +2115,19 @@ body.onb-open { overflow: hidden; }
   transform: rotate(-3deg);
 }
 
-.landing-supademo {
-  margin: var(--sp-6) 0 var(--sp-4);
-  display: flex;
-  justify-content: center;
+.landing-supademo-section {
+  padding: var(--sp-7) 0 var(--sp-8);
+  background: var(--surface);
+  border-top: var(--border-w) solid var(--ink);
+  border-bottom: var(--border-w) solid var(--ink);
 }
-.landing-supademo > div {
+.landing-supademo-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 var(--sp-4);
+}
+.landing-supademo-container > div {
   width: 100%;
-  max-width: 640px;
   border: var(--border-w) solid var(--ink);
   box-shadow: var(--shadow-lg);
   background: var(--surface);
