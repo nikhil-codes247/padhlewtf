@@ -16,3 +16,10 @@
 name = "padhlewtf"
 compatibility_date = "2026-11-25"
 pages_build_output_dir = "."
+
+# KV namespace for rate limiting payment endpoints.
+# Bind in Cloudflare dashboard: Workers & Pages → padhlewtf → Settings → KV namespace bindings
+[[kv_namespaces]]
+binding = "RATE_LIMIT_KV"
+id = "<your-kv-namespace-id>"
+preview_id = "<your-kv-namespace-preview-id>"

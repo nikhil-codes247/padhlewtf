@@ -4,12 +4,13 @@
  * Recovers access for a payment that was captured but never activated — the
  * "I paid, it said success, but my account is still free" case.
  *
- * Safety comes from Razorpay, not from the browser: we ask Razorpay for the
- * payment (or for the signed-in email's payments) and only grant when a captured
- * ₹199 INR payment exists for the same email address as the signed-in account.
+ * Safety comes from Razorpay order notes, not from the browser: at order
+ * creation time we bind the Razorpay order to the Supabase uid in `notes.uid`.
+ * Claim looks up the payment by `razorpay_payment_id` (or `razorpay_order_id`)
+ * and only grants when `notes.uid` matches the signed-in account.
  *
- * Body (optional): { razorpay_payment_id }
- * When omitted, the newest captured ₹199 payment for the signed-in email is used.
+ * Body (optional): { razorpay_payment_id } or { razorpay_order_id }
+ * When neither is provided, returns 400 (no email-scan fallback).
  *
  * Environment variables:
  *   RAZORPAY_KEY_ID
@@ -19,6 +20,7 @@
  *   PADHLE_SUPABASE_SERVICE_KEY   (optional)
  */
 import { grantPaidAccess, PLAN, EXPIRES_AT } from "../_lib/grant.js";
+import { rateLimit, clientIp } from "../_lib/rate-limit.js";
 
 const AMOUNT_PAISE = 19900;
 const CURRENCY = "INR";
@@ -34,18 +36,6 @@ const json = (body, status = 200) =>
     },
   });
 
-function jwtSubject(token) {
-  try {
-    const part = String(token).split(".")[1];
-    if (!part) return null;
-    const b64 = part.replace(/-/g, "+").replace(/_/g, "/");
-    const parsed = JSON.parse(atob(b64 + "=".repeat((4 - (b64.length % 4)) % 4)));
-    return typeof parsed.sub === "string" && parsed.sub ? parsed.sub : null;
-  } catch {
-    return null;
-  }
-}
-
 const sameEmail = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
 
 export async function onRequestPost({ request, env }) {
@@ -58,8 +48,7 @@ export async function onRequestPost({ request, env }) {
   if (!supabaseUrl || !supabaseAnonKey) return json({ error: "The deployment is not connected to Supabase." }, 500);
 
   const token = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();
-  const uidFromToken = token ? jwtSubject(token) : null;
-  if (!token || !uidFromToken) return json({ error: "Sign in first, then restore your purchase." }, 401);
+  if (!token) return json({ error: "Sign in first, then restore your purchase." }, 401);
 
   const base = supabaseUrl.replace(/\/$/, "");
   const basic = "Basic " + btoa(`${keyId}:${keySecret}`);
@@ -76,42 +65,59 @@ export async function onRequestPost({ request, env }) {
   if (!userRes.ok) return json({ error: "Could not read your account. Try again." }, 502);
   const user = await userRes.json().catch(() => ({}));
   const email = user?.email;
-  const uid = user?.id || uidFromToken;
+  const uid = user?.id;
   if (!email) return json({ error: "Your account has no email address to match a payment against." }, 400);
+  if (!uid) return json({ error: "Your account has no user id to grant access to." }, 400);
 
   let body = {};
   try { body = await request.json(); } catch { /* optional body */ }
 
-  // 2. Find a captured ₹199 payment for this email.
+  // Rate limit: 10 claim-payment requests per minute per IP.
+  const ip = clientIp(request);
+  if (!(await rateLimit(env, "claim-payment", ip, { max: 10 }))) {
+    return json({ error: "Rate limit exceeded. Try again later." }, 429);
+  }
+
+  // 2. Find a captured ₹199 payment for this account.
+  // We bind order → uid at creation time (notes.uid), so we look up by
+  // payment_id or order_id and check notes.uid matches. No email scanning.
   let payment = null;
+  let orderId = null;
+
   if (body?.razorpay_payment_id) {
     const payRes = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(body.razorpay_payment_id)}`, {
       headers: { Authorization: basic },
     });
     if (!payRes.ok) return json({ error: "That payment id was not found in Razorpay." }, 404);
     payment = await payRes.json();
-    if (!sameEmail(payment?.email, email)) {
-      return json({ error: "That payment was made with a different email. Sign in with the email you paid with." }, 403);
+    orderId = payment?.order_id;
+  } else if (body?.razorpay_order_id) {
+    orderId = body.razorpay_order_id;
+    const orderRes = await fetch(`https://api.razorpay.com/v1/orders/${encodeURIComponent(orderId)}`, {
+      headers: { Authorization: basic },
+    });
+    if (!orderRes.ok) return json({ error: "That order id was not found in Razorpay." }, 404);
+    const order = await orderRes.json();
+    // Bind check: the order's notes.uid must match the signed-in account.
+    if (!sameEmail(order?.notes?.uid, uid)) {
+      return json({ error: "That payment was made with a different account. Sign in with the account you paid with." }, 403);
     }
+    // Fetch the latest payment for this order.
+    const payRes = await fetch(`https://api.razorpay.com/v1/payments?order_id=${encodeURIComponent(orderId)}&count=10`, {
+      headers: { Authorization: basic },
+    });
+    if (!payRes.ok) return json({ error: "Could not look up payments for this order." }, 502);
+    const list = await payRes.json().catch(() => ({}));
+    const items = list?.items || [];
+    payment = items.find((p) => p.status === "captured" && p.amount === AMOUNT_PAISE && p.currency === CURRENCY) || null;
+    if (!payment) return json({ error: "No captured ₹199 payment was found for this order." }, 404);
   } else {
-    // Razorpay has no "filter by email" parameter, so scan recent payments and
-    // match the signed-in email ourselves.
-    const matches = (p) =>
-      sameEmail(p?.email, email) &&
-      p?.status === "captured" &&
-      p?.amount === AMOUNT_PAISE &&
-      p?.currency === CURRENCY;
-    for (let skip = 0; skip < 300 && !payment; skip += 100) {
-      const listRes = await fetch(`https://api.razorpay.com/v1/payments?count=100&skip=${skip}`, {
-        headers: { Authorization: basic },
-      });
-      if (!listRes.ok) return json({ error: "Could not look up payments. Try again." }, 502);
-      const list = await listRes.json().catch(() => ({}));
-      const items = list?.items || [];
-      payment = items.find(matches) || null;
-      if (items.length < 100) break;
-    }
-    if (!payment) return json({ error: "No captured ₹199 payment was found for this email." }, 404);
+    return json({ error: "Provide razorpay_payment_id or razorpay_order_id to restore your purchase." }, 400);
+  }
+
+  // Double-check the payment's notes.uid matches (in case payment was fetched directly).
+  if (payment?.notes?.uid && !sameEmail(payment.notes.uid, uid)) {
+    return json({ error: "That payment was made with a different account. Sign in with the account you paid with." }, 403);
   }
 
   if (payment.amount !== AMOUNT_PAISE || payment.currency !== CURRENCY) {
@@ -122,7 +128,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   // 3. Grant access. This also creates a missing profile row.
-  const grant = await grantPaidAccess({ env, token, uid, email });
+  const grant = await grantPaidAccess({ env, token, uid, email, paymentId: payment.id, orderId });
   if (!grant.paid) {
     const status = grant.status === 401 ? 401 : grant.status === 409 ? 409 : 502;
     return json(

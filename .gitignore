@@ -1,0 +1,16 @@
+# Generated at build time — never commit
+config.js
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.wrangler/
+
+# OS
+.DS_Store
+Thumbs.db

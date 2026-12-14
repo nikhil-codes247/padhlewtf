@@ -8,6 +8,11 @@
  * If the profile row does not exist yet — a student can pay before finishing the
  * profile step — the row is created and the grant is retried. A verified payment
  * must never be lost because a row was missing.
+ *
+ * Idempotency: before granting, we check `public.payment_grants` for the
+ * `razorpay_payment_id`. If it already exists, we return the existing grant
+ * without re-writing the profile. This prevents double-granting and provides
+ * an audit trail.
  */
 
 export const PLAN = "full_access";
@@ -18,8 +23,9 @@ const snippet = (text, n = 200) => String(text || "").slice(0, n);
 
 function generatedUsername(uid, attempt = 0) {
   const clean = String(uid || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 10) || "student";
-  const suffix = Math.random().toString(36).slice(2, 6);
-  return `student_${clean.slice(0, 8)}${attempt ? `_${suffix}` : ""}`.slice(0, 20);
+  const suffix = crypto.getRandomValues(new Uint8Array(2))
+    .reduce((s, b) => s + b.toString(16).padStart(2, "0"), "");
+  return `student_${clean.slice(0, 6)}${attempt ? `_${suffix}` : ""}`.slice(0, 20);
 }
 
 function displayName(email) {
@@ -28,11 +34,18 @@ function displayName(email) {
 }
 
 /**
- * Grant full access to `uid`.
+ * Grant full access to `uid` for a verified Razorpay payment.
  *
+ * @param {Object} params
+ * @param {Object} params.env - Cloudflare environment bindings
+ * @param {string} params.token - Supabase auth JWT (Bearer)
+ * @param {string} params.uid - Supabase user id (from /auth/v1/user)
+ * @param {string} params.email - Supabase user email
+ * @param {string} params.paymentId - Razorpay payment id (for idempotency)
+ * @param {string} params.orderId - Razorpay order id (for idempotency)
  * @returns {Promise<{paid: boolean, status?: number, authRequired?: boolean, error?: string}>}
  */
-export async function grantPaidAccess({ env, token, uid, email }) {
+export async function grantPaidAccess({ env, token, uid, email, paymentId, orderId }) {
   const base = String(env.PADHLE_SUPABASE_URL || "").replace(/\/$/, "");
   const anonKey = env.PADHLE_SUPABASE_ANON_KEY;
   const serviceKey = env.PADHLE_SUPABASE_SERVICE_KEY;
@@ -45,6 +58,30 @@ export async function grantPaidAccess({ env, token, uid, email }) {
   }
   if (!serviceKey && !token) {
     return { paid: false, status: 401, authRequired: true, error: "You were signed out when the payment finished. Sign in again and it will activate automatically." };
+  }
+
+  // ── Idempotency check ──
+  // If this payment was already granted, return success without re-writing.
+  if (paymentId && serviceKey) {
+    try {
+      const existing = await fetch(
+        `${base}/rest/v1/payment_grants?select=id&razorpay_payment_id=eq.${encodeURIComponent(paymentId)}`,
+        {
+          headers: {
+            apikey: serviceKey,
+            Authorization: `Bearer ${serviceKey}`,
+          },
+        },
+      );
+      if (existing.ok) {
+        const rows = await existing.json().catch(() => []);
+        if (Array.isArray(rows) && rows.length > 0) {
+          return { paid: true }; // Already granted — idempotent
+        }
+      }
+    } catch {
+      // If the idempotency check fails, proceed to grant (fail-open for availability).
+    }
   }
 
   // A service-role key can write the row even if RLS or an expired JWT would
@@ -81,10 +118,21 @@ export async function grantPaidAccess({ env, token, uid, email }) {
   }
 
   let rows = await updated.json().catch(() => null);
-  if (Array.isArray(rows) && rows.length > 0) return { paid: true };
+  if (Array.isArray(rows) && rows.length > 0) {
+    // Record the grant in the idempotency ledger.
+    if (paymentId && serviceKey) {
+      await recordGrant({ env, uid, paymentId, orderId, plan: PLAN, expiresAt: EXPIRES_AT });
+    }
+    return { paid: true };
+  }
   // PostgREST can answer 204/empty even on success; only an explicit empty
   // array means "RLS matched no row".
-  if (!Array.isArray(rows)) return { paid: true };
+  if (!Array.isArray(rows)) {
+    if (paymentId && serviceKey) {
+      await recordGrant({ env, uid, paymentId, orderId, plan: PLAN, expiresAt: EXPIRES_AT });
+    }
+    return { paid: true };
+  }
 
   // No profile row for this account. Create one, then retry the update.
   let insertError = null;
@@ -100,7 +148,12 @@ export async function grantPaidAccess({ env, token, uid, email }) {
         plan_expires_at: EXPIRES_AT,
       }),
     });
-    if (insert.ok) return { paid: true };
+    if (insert.ok) {
+      if (paymentId && serviceKey) {
+        await recordGrant({ env, uid, paymentId, orderId, plan: PLAN, expiresAt: EXPIRES_AT });
+      }
+      return { paid: true };
+    }
     insertError = await insert.text().catch(() => "");
 
     // The row may have appeared between the PATCH and the INSERT, or the
@@ -108,7 +161,12 @@ export async function grantPaidAccess({ env, token, uid, email }) {
     const retried = await patch();
     if (retried.ok) {
       rows = await retried.json().catch(() => null);
-      if (!Array.isArray(rows) || rows.length > 0) return { paid: true };
+      if (!Array.isArray(rows) || rows.length > 0) {
+        if (paymentId && serviceKey) {
+          await recordGrant({ env, uid, paymentId, orderId, plan: PLAN, expiresAt: EXPIRES_AT });
+        }
+        return { paid: true };
+      }
     }
     if (!/duplicate key|23505/i.test(insertError)) break;
   }
@@ -118,4 +176,37 @@ export async function grantPaidAccess({ env, token, uid, email }) {
     status: 409,
     error: `No profile row was found for this account and one could not be created${insertError ? `: ${snippet(insertError)}` : ""}.`,
   };
+}
+
+/**
+ * Record a successful grant in the payment_grants ledger for idempotency.
+ * Uses the service role key so it can insert regardless of RLS.
+ */
+async function recordGrant({ env, uid, paymentId, orderId, plan, expiresAt }) {
+  const base = String(env.PADHLE_SUPABASE_URL || "").replace(/\/$/, "");
+  const serviceKey = env.PADHLE_SUPABASE_SERVICE_KEY;
+  if (!serviceKey) return;
+
+  try {
+    await fetch(`${base}/rest/v1/payment_grants`, {
+      method: "POST",
+      headers: {
+        apikey: serviceKey,
+        Authorization: `Bearer ${serviceKey}`,
+        "Content-Type": "application/json",
+        Prefer: "resolution=merge-duplicates",
+      },
+      body: JSON.stringify({
+        user_id: uid,
+        razorpay_payment_id: paymentId,
+        razorpay_order_id: orderId || "",
+        amount_paise: 19900,
+        currency: "INR",
+        plan,
+        expires_at: expiresAt,
+      }),
+    });
+  } catch {
+    // Non-fatal: the grant already happened; the ledger is best-effort.
+  }
 }

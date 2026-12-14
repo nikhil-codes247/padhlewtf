@@ -58,8 +58,8 @@ Click **Save and Deploy**.
 
 | Variable | Value | Environment |
 |---|---|---|
-| `RAZORPAY_KEY_ID` | `rzp_test_U4KNjocoNfom30` | Production |
-| `RAZORPAY_KEY_SECRET` | `ftec13jYlvbMJC0fxFc5GsxD` | Production |
+| `RAZORPAY_KEY_ID` | `rzp_test_<your-test-key-id>` | Production |
+| `RAZORPAY_KEY_SECRET` | `<your-test-key-secret>` | Production |
 | `PADHLE_SUPABASE_URL` | `https://<your-project-ref>.supabase.co` | Production |
 | `PADHLE_SUPABASE_ANON_KEY` | `sb_publishable_<your-anon-key>` | Production |
 | `PADHLE_SITE_URL` | `https://<your-site>.pages.dev` | Production |
