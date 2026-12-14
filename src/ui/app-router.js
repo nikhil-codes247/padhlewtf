@@ -10,9 +10,8 @@
  * is shown behind a blur + lock + skeleton overlay (no real data) until they
  * upgrade.
  */
-import { account } from "../core/account.js?v=mzt6k2v";
-import { isSignedIn, hasPaidAccess, hasProfile, hasSelection } from "../core/account.js?v=mzt6k2v";
-import { SIGNUPS_OPEN } from "../core/flags.js?v=mzt6k2v";
+import { account } from "../core/account.js?v=mzs5t1d";
+import { isSignedIn, hasPaidAccess, hasProfile, hasSelection } from "../core/account.js?v=mzs5t1d";
 
 const PUBLIC_ROUTES = new Set(["welcome", "login", "signup", "privacy", "terms"]);
 // Routes that are fully accessible to free (non-paid) students without a lock.
@@ -50,17 +49,7 @@ export function parseHash() {
 export function gateTarget(name) {
   if (!account.ready) return "loading";
   if (account.loadError && isSignedIn()) return "loading";
-
-  if (!isSignedIn()) {
-    // Registration paused: reach the signup route so it can explain that
-    // signups are closed, instead of silently bouncing to the landing page.
-    if (!SIGNUPS_OPEN && name === "signup") return "signup";
-    return PUBLIC_ROUTES.has(name) ? name : "welcome";
-  }
-
-  // Registration paused: an account that never finished onboarding cannot
-  // start it now. The signup route renders the paused notice (with sign out).
-  if (!SIGNUPS_OPEN && (!hasProfile() || !hasSelection())) return "signup";
+  if (!isSignedIn()) return PUBLIC_ROUTES.has(name) ? name : "welcome";
 
   // A signed-in student never stays on the sign-in or sign-up page.
   if (name === "login" || name === "signup") {

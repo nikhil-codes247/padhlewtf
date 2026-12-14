@@ -17,9 +17,9 @@
  * Every failure is surfaced as a `SupabaseError` with a human message, a status
  * and the provider's code where there is one.
  */
-import { config, accountsAvailable } from "./config.js?v=mzt6k2v";
-import { enqueue } from "./requestQueue.js?v=mzt6k2v";
-import { cacheGet, cacheInvalidate, cacheClear } from "./requestCache.js?v=mzt6k2v";
+import { config, accountsAvailable } from "./config.js?v=mzs5t1d";
+import { enqueue } from "./requestQueue.js?v=mzs5t1d";
+import { cacheGet, cacheInvalidate, cacheClear } from "./requestCache.js?v=mzs5t1d";
 
 const SESSION_KEY = "padhle.auth.v1";
 const REFRESH_WINDOW_MS = 60 * 1000;

@@ -11,14 +11,13 @@
  * Backup/export was removed from this surface by request; only the destructive
  * "clear study data" control remains, and it always asks for confirmation.
  */
-import { esc } from "../dom.js?v=mzt6k2v";
-import { chip, sectionCard } from "../components.js?v=mzt6k2v";
-import { brand, TAGLINE } from "../../core/branding.js?v=mzt6k2v";
-import { account, accountEmail, accountUsername, isSignedIn } from "../../core/account.js?v=mzt6k2v";
-import { isNative } from "../../core/native.js?v=mzt6k2v";
-import { SIGNUPS_OPEN } from "../../core/flags.js?v=mzt6k2v";
-import { notificationsSupported, reminderPermission } from "../../core/reminders.js?v=mzt6k2v";
-import accountView from "./account.js?v=mzt6k2v";
+import { esc } from "../dom.js?v=mzs5t1d";
+import { chip, sectionCard } from "../components.js?v=mzs5t1d";
+import { brand, TAGLINE } from "../../core/branding.js?v=mzs5t1d";
+import { account, accountEmail, accountUsername, isSignedIn } from "../../core/account.js?v=mzs5t1d";
+import { isNative } from "../../core/native.js?v=mzs5t1d";
+import { notificationsSupported, reminderPermission } from "../../core/reminders.js?v=mzs5t1d";
+import accountView from "./account.js?v=mzs5t1d";
 
 const DAY_NAMES = [
   ["1", "Mon"],
@@ -143,7 +142,7 @@ function accountCard() {
       body: `<div class="callout info"><b>You're signed out.</b> Sign in to keep your subjects, theme, preferences and every study record — planner tasks, ticks, sessions and notes — synced to your account across devices. Without an account there is nowhere to store them.</div>
       <div class="row wrap gap-2 mt-4">
         <a class="btn" href="#/login">Log in</a>
-        ${SIGNUPS_OPEN ? `<a class="btn primary" href="#/signup">Create account</a>` : ""}
+        <a class="btn primary" href="#/signup">Create account</a>
       </div>`,
     });
   }

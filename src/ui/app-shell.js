@@ -9,15 +9,14 @@
  * router, tests and keyboard shortcuts (#nav, #main, #global-search, …) never
  * move.
  */
-import { esc, debounce } from "./dom.js?v=mzt6k2v";
-import { brand, TAGLINE } from "../core/branding.js?v=mzt6k2v";
-import { account, isSignedIn, hasProfile, hasSelection, accountUsername, accountEmail } from "../core/account.js?v=mzt6k2v";
-import { SIGNUPS_OPEN } from "../core/flags.js?v=mzt6k2v";
-import { store } from "../core/store.js?v=mzt6k2v";
-import { renderNav } from "./app-nav.js?v=mzt6k2v";
-import { shell, ui } from "./app-state.js?v=mzt6k2v";
-import { inkUnderline } from "./ink.js?v=mzt6k2v";
-import { bootDoodles } from "./boot-doodles.js?v=mzt6k2v";
+import { esc, debounce } from "./dom.js?v=mzs5t1d";
+import { brand, TAGLINE } from "../core/branding.js?v=mzs5t1d";
+import { account, isSignedIn, hasProfile, hasSelection, accountUsername, accountEmail } from "../core/account.js?v=mzs5t1d";
+import { store } from "../core/store.js?v=mzs5t1d";
+import { renderNav } from "./app-nav.js?v=mzs5t1d";
+import { shell, ui } from "./app-state.js?v=mzs5t1d";
+import { inkUnderline } from "./ink.js?v=mzs5t1d";
+import { bootDoodles } from "./boot-doodles.js?v=mzs5t1d";
 
 const PUBLIC_ROUTES = new Set(["welcome", "login", "signup"]);
 const SETUP_ROUTES = new Set(["set-username", "choose-subjects"]);
@@ -54,9 +53,7 @@ export function renderPublicShell() {
             ? `<span class="chip soft public-identity" title="${esc(accountEmail())}">${esc(identity)}</span>
                ${complete ? `<a class="btn sm primary" href="#/dashboard">Open app</a>` : ""}
                <button class="btn sm" type="button" data-act="auth-signout">Sign out</button>`
-            : SIGNUPS_OPEN
-              ? `<a class="btn sm" href="#/login">Log in</a><a class="btn sm primary" href="#/signup">Sign up</a>`
-              : `<a class="btn sm primary" href="#/login">Log in</a>`}
+            : `<a class="btn sm" href="#/login">Log in</a><a class="btn sm primary" href="#/signup">Sign up</a>`}
           <button class="btn icon sm" type="button" data-act="theme-toggle" aria-label="Switch theme" title="Switch theme">◐</button>
         </div>
       </header>

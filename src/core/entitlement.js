@@ -12,8 +12,8 @@
  * treat a payment as done unless the server says `paid: true` and the refreshed
  * profile actually reports access.
  */
-import { account, accessToken, initAccount, hasPaidAccess, isSignedIn } from "./account.js?v=mzt6k2v";
-import { cacheInvalidate } from "./requestCache.js?v=mzt6k2v";
+import { account, accessToken, initAccount, hasPaidAccess, isSignedIn } from "./account.js?v=mzs5t1d";
+import { cacheInvalidate } from "./requestCache.js?v=mzs5t1d";
 
 const PENDING_KEY = "padhle.pending.payment.v1";
 const AUTO_CLAIM_KEY = "padhle.claim.auto.v1";

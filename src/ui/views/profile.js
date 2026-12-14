@@ -10,14 +10,14 @@
  * achievements → quests → rewards → share studio. The card always wears the
  * Looseleaf design, the same one the app ships.
  */
-import { esc, fmtNum } from "../dom.js?v=mzt6k2v";
-import { bar, chip, emptyState, metricCard, questBoard, sectionCard } from "../components.js?v=mzt6k2v";
-import { fmtDuration } from "../../core/dates.js?v=mzt6k2v";
-import { POINT_RULES_TEXT } from "../../core/gamification.js?v=mzt6k2v";
-import { HEATMAP_BUCKETS, STREAK_MILESTONES } from "../../core/constants.js?v=mzt6k2v";
-import { buildShareCard, shareCardKinds, SHARE_CARD_KIND_LABEL } from "../../core/shareCard.js?v=mzt6k2v";
-import { SHARE_THEME_SPECS, SHARE_FORMATS, SHARE_FORMAT_SPECS } from "../../core/shareThemes.js?v=mzt6k2v";
-import { drawCard, shareIntents } from "../shareRender.js?v=mzt6k2v";
+import { esc, fmtNum } from "../dom.js?v=mzs5t1d";
+import { bar, chip, emptyState, metricCard, questBoard, sectionCard } from "../components.js?v=mzs5t1d";
+import { fmtDuration } from "../../core/dates.js?v=mzs5t1d";
+import { POINT_RULES_TEXT } from "../../core/gamification.js?v=mzs5t1d";
+import { HEATMAP_BUCKETS, STREAK_MILESTONES } from "../../core/constants.js?v=mzs5t1d";
+import { buildShareCard, shareCardKinds, SHARE_CARD_KIND_LABEL } from "../../core/shareCard.js?v=mzs5t1d";
+import { SHARE_THEME_SPECS, SHARE_FORMATS, SHARE_FORMAT_SPECS } from "../../core/shareThemes.js?v=mzs5t1d";
+import { drawCard, shareIntents } from "../shareRender.js?v=mzs5t1d";
 
 const TONE_CLASS = { info: "info", ok: "ok", accent: "acc", bad: "bad", warn: "warn" };
 

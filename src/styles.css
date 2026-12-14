@@ -1957,9 +1957,6 @@ body.onb-open { overflow: hidden; }
 }
 [data-theme="dark"] .buy-card { background: var(--ll-slate); border-color: var(--ll-pencil-mark); }
 
-/* Temporary note shown while new signups are paused. */
-.landing-paused-note { margin: var(--sp-3) 0 0; font-size: var(--fs-sm); font-weight: 700; color: var(--muted); }
-
 /* Paid landing: the same page without any buy prompt. */
 .landing-paid-note {
   margin: var(--sp-3) 0 0;
