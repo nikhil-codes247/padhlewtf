@@ -4,8 +4,8 @@
  * Rendered when the store cannot initialize (for example the Supabase project is
  * unreachable or a migration has not been applied yet).
  */
-import { esc } from "./dom.js?v=mzs5t1d";
-import { brand } from "../core/branding.js?v=mzs5t1d";
+import { esc } from "./dom.js?v=mzt6k2v";
+import { brand } from "../core/branding.js?v=mzt6k2v";
 
 export function renderFatal(err) {
   const app = document.getElementById("app");

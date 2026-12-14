@@ -3,28 +3,29 @@
  * Views declare intent with `data-act`; this module owns the behaviour, so the
  * views stay declarative and there is exactly one code path per action.
  */
-import { esc, option } from "./dom.js?v=mzs5t1d";
-import { store } from "../core/store.js?v=mzs5t1d";
-import { exportBundle, validateBundle, downloadJson, downloadCsv, readJsonFile } from "../core/exportimport.js?v=mzs5t1d";
-import { todayISO, fmtShort, fmtDuration } from "../core/dates.js?v=mzs5t1d";
-import { PRIORITIES, ACTIVITIES } from "../core/validate.js?v=mzs5t1d";
-import { isNative } from "../core/native.js?v=mzs5t1d";
+import { esc, option } from "./dom.js?v=mzt6k2v";
+import { store } from "../core/store.js?v=mzt6k2v";
+import { exportBundle, validateBundle, downloadJson, downloadCsv, readJsonFile } from "../core/exportimport.js?v=mzt6k2v";
+import { todayISO, fmtShort, fmtDuration } from "../core/dates.js?v=mzt6k2v";
+import { PRIORITIES, ACTIVITIES } from "../core/validate.js?v=mzt6k2v";
+import { isNative } from "../core/native.js?v=mzt6k2v";
 import {
   syncTimerAlarm, syncDailyReminder, clearTimerEndAlarm,
   requestReminderPermission, sendTestReminder,
-} from "../core/reminders.js?v=mzs5t1d";
-import { buildShareCard, shareCardKinds } from "../core/shareCard.js?v=mzs5t1d";
-import { renderCardPng, renderCardGif } from "./shareRender.js?v=mzs5t1d";
-import { onboardingSteps, readProfileStep } from "./onboarding.js?v=mzs5t1d";
-import { startCheckout } from "./checkout.js?v=mzs5t1d";
+} from "../core/reminders.js?v=mzt6k2v";
+import { buildShareCard, shareCardKinds } from "../core/shareCard.js?v=mzt6k2v";
+import { renderCardPng, renderCardGif } from "./shareRender.js?v=mzt6k2v";
+import { onboardingSteps, readProfileStep } from "./onboarding.js?v=mzt6k2v";
+import { startCheckout } from "./checkout.js?v=mzt6k2v";
 import {
   signUpAccount, signInAccount, signInWithGoogleOAuth, signOutAccount, createProfile,
   hasProfile, initAccount, setPendingEmail, clearPendingEmail,
   validateUsername, checkUsernameAvailability, resetAccountData, deleteAccount,
   isSignedIn, account, resetPassword,
-} from "../core/account.js?v=mzs5t1d";
-import { validateSubjectChoice, CORE_SUBJECT_IDS } from "../core/subjects.js?v=mzs5t1d";
-import { currentSelection, saveSelection } from "./selection.js?v=mzs5t1d";
+} from "../core/account.js?v=mzt6k2v";
+import { validateSubjectChoice, CORE_SUBJECT_IDS } from "../core/subjects.js?v=mzt6k2v";
+import { currentSelection, saveSelection } from "./selection.js?v=mzt6k2v";
+import { SIGNUPS_OPEN } from "../core/flags.js?v=mzt6k2v";
 
 /** Write a form-level error where the view provided a slot for it. */
 function formError(form, message) {
@@ -1172,6 +1173,10 @@ export async function handleFormSubmit(form, ctx) {
     return;
   }
   if (kind === "padhle-signup") {
+    if (!SIGNUPS_OPEN) {
+      formError(form, "Registration is paused right now. Existing accounts can still log in.");
+      return;
+    }
     const data = readForm(form);
     formError(form, "");
     const username = validateUsername(data.username);

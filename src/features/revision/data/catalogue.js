@@ -10,8 +10,8 @@
  * this module only reads.
  */
 
-import { callRpc } from "../../../core/supabase.js?v=mzs5t1d";
-import { listFlashcards, listQuestions } from "./repository.js?v=mzs5t1d";
+import { callRpc } from "../../../core/supabase.js?v=mzt6k2v";
+import { listFlashcards, listQuestions } from "./repository.js?v=mzt6k2v";
 
 let indexCache = null;
 let indexLoadedAt = 0;

@@ -9,10 +9,11 @@
  * Rather than dumping the visitor back on the landing page, the view switches
  * to a "check your inbox" state and remembers the address for this tab.
  */
-import { debounce, esc } from "../dom.js?v=mzs5t1d";
-import { brand, TAGLINE } from "../../core/branding.js?v=mzs5t1d";
-import { account, checkUsernameAvailability, pendingSignup } from "../../core/account.js?v=mzs5t1d";
-import { signInWithGoogleIdToken, loadGsiScript, googleClientId } from "../../core/supabase.js?v=mzs5t1d";
+import { debounce, esc } from "../dom.js?v=mzt6k2v";
+import { brand, TAGLINE } from "../../core/branding.js?v=mzt6k2v";
+import { account, checkUsernameAvailability, pendingSignup, isSignedIn } from "../../core/account.js?v=mzt6k2v";
+import { signInWithGoogleIdToken, loadGsiScript, googleClientId } from "../../core/supabase.js?v=mzt6k2v";
+import { SIGNUPS_OPEN } from "../../core/flags.js?v=mzt6k2v";
 
 const BENEFITS = [
   "Your subjects, saved to your account",
@@ -65,6 +66,25 @@ function pendingCard(ctx) {
   </div>`;
 }
 
+/** Shown instead of the sign-up form while registration is paused. */
+function registrationClosedCard() {
+  const signedIn = isSignedIn();
+  return `<div class="auth-wrap">
+    <section class="card auth-card">
+      <div class="auth-ico" aria-hidden="true">⏸</div>
+      <span class="eyebrow">Signups paused</span>
+      <h1>Registration is closed for now.</h1>
+      <p class="muted">We are not taking new accounts at the moment. If you already have an account, log in as usual — everything you saved is safe.</p>
+      <div class="auth-actions">
+        ${signedIn
+          ? `<button class="btn primary wide" type="button" data-act="auth-signout">Sign out</button>`
+          : `<a class="btn primary wide" href="#/login">Log in</a>`}
+        <a class="btn ghost wide" href="#/welcome">Back to the home page</a>
+      </div>
+    </section>
+  </div>`;
+}
+
 function unavailableCard() {
   return `<div class="auth-wrap">
     <section class="card auth-card">
@@ -83,6 +103,7 @@ export default {
   render(ctx) {
     const mode = ctx.route.name === "signup" ? "signup" : ctx.ui.authMode === "forgot" ? "forgot" : "login";
     if (account.loadError) return unavailableCard();
+    if (mode === "signup" && !SIGNUPS_OPEN) return registrationClosedCard();
     if (account.pendingEmail) return pendingCard(ctx);
 
     const isSignup = mode === "signup";
@@ -98,7 +119,9 @@ export default {
       ? `Already have an account? <a href="#/login">Log in</a>`
       : isForgot
         ? `Remember your password? <a href="#" data-act="auth-cancel-forgot">Log in</a>`
-        : `New to ${esc(brand())}? <a href="#/signup">Create an account</a>`;
+        : SIGNUPS_OPEN
+          ? `New to ${esc(brand())}? <a href="#/signup">Create an account</a>`
+          : `New signups are paused — existing accounts can log in.`;
     const suggestedUsername = isSignup ? (pendingSignup()?.username || "") : "";
 
     return `<div class="auth-wrap">

@@ -7,19 +7,20 @@
  * Signed-in PAID students see the same landing with no buy panel and a
  * "full access" badge instead.
  */
-import { esc, fmtNum } from "../dom.js?v=mzs5t1d";
-import { chip } from "../components.js?v=mzs5t1d";
-import { brand, TAGLINE } from "../../core/branding.js?v=mzs5t1d";
-import { isSignedIn, hasPaidAccess } from "../../core/account.js?v=mzs5t1d";
-import { config } from "../../core/config.js?v=mzs5t1d";
-import { claimPurchase } from "../../core/entitlement.js?v=mzs5t1d";
-import { startCheckout } from "../checkout.js?v=mzs5t1d";
-import { ALL_SUBJECT_IDS } from "../../core/subjects.js?v=mzs5t1d";
-import { subjectMeta, syllabusTotals, loadPublicCatalogue } from "../../core/subjectCatalog.js?v=mzs5t1d";
-import { mascot } from "../mascot.js?v=mzs5t1d";
-import { toast } from "../app-toasts.js?v=mzs5t1d";
-import { shell } from "../app-state.js?v=mzs5t1d";
-import { openModal } from "../app-modals.js?v=mzs5t1d";
+import { esc, fmtNum } from "../dom.js?v=mzt6k2v";
+import { chip } from "../components.js?v=mzt6k2v";
+import { brand, TAGLINE } from "../../core/branding.js?v=mzt6k2v";
+import { isSignedIn, hasPaidAccess } from "../../core/account.js?v=mzt6k2v";
+import { config } from "../../core/config.js?v=mzt6k2v";
+import { claimPurchase } from "../../core/entitlement.js?v=mzt6k2v";
+import { startCheckout } from "../checkout.js?v=mzt6k2v";
+import { ALL_SUBJECT_IDS } from "../../core/subjects.js?v=mzt6k2v";
+import { subjectMeta, syllabusTotals, loadPublicCatalogue } from "../../core/subjectCatalog.js?v=mzt6k2v";
+import { SIGNUPS_OPEN } from "../../core/flags.js?v=mzt6k2v";
+import { mascot } from "../mascot.js?v=mzt6k2v";
+import { toast } from "../app-toasts.js?v=mzt6k2v";
+import { shell } from "../app-state.js?v=mzt6k2v";
+import { openModal } from "../app-modals.js?v=mzt6k2v";
 
 const FEATURES = [
   { ico: "▤", title: "Whole syllabus, mapped", text: "Every CBSE subject, unit and chapter in one checklist." },
@@ -78,8 +79,9 @@ function heroPreview(store) {
 
 async function handleWelcomePay() {
   if (!isSignedIn()) {
-    // A payment without an account cannot be tied to anyone; sign up first.
-    location.hash = "#/signup";
+    // A payment without an account cannot be tied to anyone; sign up first
+    // (or log in, while new signups are paused).
+    location.hash = SIGNUPS_OPEN ? "#/signup" : "#/login";
     return;
   }
   const btn = document.querySelector('[data-welcome-pay]');
@@ -104,7 +106,7 @@ function openUpgradeModal() {
     return;
   }
   if (!isSignedIn()) {
-    location.hash = "#/signup";
+    location.hash = SIGNUPS_OPEN ? "#/signup" : "#/login";
     return;
   }
   const configured = Boolean(config.razorpayKeyId);
@@ -160,8 +162,10 @@ function buyPanel(signedIn = true) {
           ? `<button class="btn buy-buy" type="button" data-welcome-pay>
                Buy full access →
              </button>`
-          : `<a class="btn buy-buy" href="#/signup">Create an account to buy <span aria-hidden="true">→</span></a>
-             <a class="btn ghost" href="#/login">I already have one</a>`}
+          : SIGNUPS_OPEN
+            ? `<a class="btn buy-buy" href="#/signup">Create an account to buy <span aria-hidden="true">→</span></a>
+               <a class="btn ghost" href="#/login">I already have one</a>`
+            : `<a class="btn buy-buy" href="#/login">Log in to buy <span aria-hidden="true">→</span></a>`}
       </div>
       ${signedIn ? `<div style="text-align:center;margin-top:10px"><button class="btn ghost sm" type="button" data-welcome-restore>Already paid? Restore access</button></div>` : ""}
       ${signedIn && !configured ? `<p class="buy-warn">Payments not configured on this deployment.</p>` : ""}
@@ -217,8 +221,10 @@ export default {
     const cta = signedIn
       ? `<a class="btn ${paid ? "primary " : ""}onb-big" href="#/dashboard">Open your dashboard <span aria-hidden="true">→</span></a>
          <a class="btn onb-big" href="#/settings">Settings</a>`
-      : `<a class="btn primary onb-big" href="#/signup">Create your account <span aria-hidden="true">→</span></a>
-         <a class="btn onb-big" href="#/login">Log in</a>`;
+      : SIGNUPS_OPEN
+        ? `<a class="btn primary onb-big" href="#/signup">Create your account <span aria-hidden="true">→</span></a>
+           <a class="btn onb-big" href="#/login">Log in</a>`
+        : `<a class="btn primary onb-big" href="#/login">Log in <span aria-hidden="true">→</span></a>`;
 
     const stat = (label, value, sub) => `<div class="landing-stat">
       <span class="faint xs">${esc(label)}</span>
@@ -236,6 +242,7 @@ export default {
           <h1 class="landing-title">Your whole Class 10 syllabus,<br><span class="landing-hl">finally in one place.</span></h1>
           <p class="landing-lead">${esc(brand())} turns the official CBSE Class 10 syllabus into a daily plan you can finish — chapters, checklists, timed sessions, revision and past-paper insight, all in one calm dashboard.</p>
           <div class="landing-actions">${cta}</div>
+          ${!signedIn && !SIGNUPS_OPEN ? `<p class="landing-paused-note">Registration is paused right now. Existing accounts can still log in.</p>` : ""}
           ${paid ? `<p class="landing-paid-note">✓ Full access active until 10 March 2027</p>` : ""}
           <ul class="landing-points">
             <li>✓ Built on the official CBSE 2026–27 syllabus</li>
@@ -325,7 +332,7 @@ export default {
         <div class="row gap-2">
           ${signedIn
             ? `<a class="small" href="#/account">Account</a><span class="faint">·</span><a class="small" href="#/dashboard">Dashboard</a>`
-            : `<a class="small" href="#/login">Log in</a><span class="faint">·</span><a class="small" href="#/signup">Sign up</a>`}
+            : `<a class="small" href="#/login">Log in</a>${SIGNUPS_OPEN ? `<span class="faint">·</span><a class="small" href="#/signup">Sign up</a>` : ""}`}
         </div>
         <div class="row gap-2 mt-3">
           ${signedIn

@@ -6,14 +6,14 @@
  * returning student. Every answer the student gives here is written straight into
  * the same local database the rest of the app uses — there is no throwaway state.
  */
-import { esc } from "./dom.js?v=mzs5t1d";
-import { subjectMark } from "./components.js?v=mzs5t1d";
-import { todayISO } from "../core/dates.js?v=mzs5t1d";
-import { brand, TAGLINE } from "../core/branding.js?v=mzs5t1d";
-import { account, isSignedIn, accountEmail, hasPaidAccess } from "../core/account.js?v=mzs5t1d";
-import { config } from "../core/config.js?v=mzs5t1d";
-import { ALL_SUBJECT_IDS, CORE_SUBJECT_IDS, SUBJECT_MIN } from "../core/subjects.js?v=mzs5t1d";
-import { currentSelection } from "./selection.js?v=mzs5t1d";
+import { esc } from "./dom.js?v=mzt6k2v";
+import { subjectMark } from "./components.js?v=mzt6k2v";
+import { todayISO } from "../core/dates.js?v=mzt6k2v";
+import { brand, TAGLINE } from "../core/branding.js?v=mzt6k2v";
+import { account, isSignedIn, accountEmail, hasPaidAccess } from "../core/account.js?v=mzt6k2v";
+import { config } from "../core/config.js?v=mzt6k2v";
+import { ALL_SUBJECT_IDS, CORE_SUBJECT_IDS, SUBJECT_MIN } from "../core/subjects.js?v=mzt6k2v";
+import { currentSelection } from "./selection.js?v=mzt6k2v";
 
 /** The four base stages, plus a final unlock stage for signed-in free students. */
 export const ONBOARDING_STEPS = 4;

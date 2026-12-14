@@ -8,10 +8,10 @@
  * integration test counts `#nav > a` (eleven items), so grouping is expressed
  * with data attributes and CSS separators rather than wrapper elements.
  */
-import { esc } from "./dom.js?v=mzs5t1d";
-import { store } from "../core/store.js?v=mzs5t1d";
-import { todayISO } from "../core/dates.js?v=mzs5t1d";
-import { parseHash } from "./app-router.js?v=mzs5t1d";
+import { esc } from "./dom.js?v=mzt6k2v";
+import { store } from "../core/store.js?v=mzt6k2v";
+import { todayISO } from "../core/dates.js?v=mzt6k2v";
+import { parseHash } from "./app-router.js?v=mzt6k2v";
 
 export const NAV = [
   { hash: "#/dashboard", label: "Dashboard", ico: "◧", routes: ["dashboard"], group: "Overview" },
