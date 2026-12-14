@@ -1,8 +1,8 @@
-import { esc, fmtPct, groupBy } from "../dom.js?v=mz9k3qp";
-import { emptyState, sectionCard, table, deadlineChip } from "../components.js?v=mz9k3qp";
-import { chapterFiltersHtml, chapterRow, filterChapters, scopeNote, subjectSummary } from "./_shared.js?v=mz9k3qp";
-import { fmtDuration, fmtShort } from "../../core/dates.js?v=mz9k3qp";
-import { isVisibleSubject } from "../selection.js?v=mz9k3qp";
+import { esc, fmtPct, groupBy } from "../dom.js?v=mzp4v7a";
+import { emptyState, sectionCard, table, deadlineChip } from "../components.js?v=mzp4v7a";
+import { chapterFiltersHtml, chapterRow, filterChapters, scopeNote, subjectSummary } from "./_shared.js?v=mzp4v7a";
+import { fmtDuration, fmtShort } from "../../core/dates.js?v=mzp4v7a";
+import { isVisibleSubject } from "../selection.js?v=mzp4v7a";
 
 function outsideSelection() {
   return emptyState({

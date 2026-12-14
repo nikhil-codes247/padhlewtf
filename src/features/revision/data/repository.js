@@ -17,9 +17,9 @@
 
 import {
   selectRows, upsertRows, deleteRows, currentUser,
-} from "../../../core/supabase.js?v=mz9k3qp";
-import { config } from "../../../core/config.js?v=mz9k3qp";
-import { normalizeDifficulty } from "./models.js?v=mz9k3qp";
+} from "../../../core/supabase.js?v=mzp4v7a";
+import { config } from "../../../core/config.js?v=mzp4v7a";
+import { normalizeDifficulty } from "./models.js?v=mzp4v7a";
 
 /* --------------------------------------------------------------- helpers --- */
 

@@ -1,7 +1,7 @@
 /** _shared.js — pieces used by the syllabus, subject and chapter views. */
-import { esc, fmtPct, sum } from "../dom.js?v=mz9k3qp";
-import { bar, chip, deadlineChip, priorityChip, scopeChip, statusChip, tagChips, tierChip, iconBtn } from "../components.js?v=mz9k3qp";
-import { fmtDuration, fmtShort } from "../../core/dates.js?v=mz9k3qp";
+import { esc, fmtPct, sum } from "../dom.js?v=mzp4v7a";
+import { bar, chip, deadlineChip, priorityChip, scopeChip, statusChip, tagChips, tierChip, iconBtn } from "../components.js?v=mzp4v7a";
+import { fmtDuration, fmtShort } from "../../core/dates.js?v=mzp4v7a";
 
 export const SORTS = [
   { value: "order", label: "Syllabus order" },

@@ -11,13 +11,13 @@
  * Backup/export was removed from this surface by request; only the destructive
  * "clear study data" control remains, and it always asks for confirmation.
  */
-import { esc } from "../dom.js?v=mz9k3qp";
-import { chip, sectionCard } from "../components.js?v=mz9k3qp";
-import { brand, TAGLINE } from "../../core/branding.js?v=mz9k3qp";
-import { account, accountEmail, accountUsername, isSignedIn } from "../../core/account.js?v=mz9k3qp";
-import { isNative } from "../../core/native.js?v=mz9k3qp";
-import { notificationsSupported, reminderPermission } from "../../core/reminders.js?v=mz9k3qp";
-import accountView from "./account.js?v=mz9k3qp";
+import { esc } from "../dom.js?v=mzp4v7a";
+import { chip, sectionCard } from "../components.js?v=mzp4v7a";
+import { brand, TAGLINE } from "../../core/branding.js?v=mzp4v7a";
+import { account, accountEmail, accountUsername, isSignedIn } from "../../core/account.js?v=mzp4v7a";
+import { isNative } from "../../core/native.js?v=mzp4v7a";
+import { notificationsSupported, reminderPermission } from "../../core/reminders.js?v=mzp4v7a";
+import accountView from "./account.js?v=mzp4v7a";
 
 const DAY_NAMES = [
   ["1", "Mon"],

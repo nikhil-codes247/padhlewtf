@@ -7,19 +7,19 @@
  * Signed-in PAID students see the same landing with no buy panel and a
  * "full access" badge instead.
  */
-import { esc, fmtNum } from "../dom.js?v=mz9k3qp";
-import { chip } from "../components.js?v=mz9k3qp";
-import { brand, TAGLINE } from "../../core/branding.js?v=mz9k3qp";
-import { isSignedIn, hasPaidAccess } from "../../core/account.js?v=mz9k3qp";
-import { config } from "../../core/config.js?v=mz9k3qp";
-import { claimPurchase } from "../../core/entitlement.js?v=mz9k3qp";
-import { startCheckout } from "../checkout.js?v=mz9k3qp";
-import { ALL_SUBJECT_IDS } from "../../core/subjects.js?v=mz9k3qp";
-import { subjectMeta, syllabusTotals, loadPublicCatalogue } from "../../core/subjectCatalog.js?v=mz9k3qp";
-import { mascot } from "../mascot.js?v=mz9k3qp";
-import { toast } from "../app-toasts.js?v=mz9k3qp";
-import { shell } from "../app-state.js?v=mz9k3qp";
-import { openModal } from "../app-modals.js?v=mz9k3qp";
+import { esc, fmtNum } from "../dom.js?v=mzp4v7a";
+import { chip } from "../components.js?v=mzp4v7a";
+import { brand, TAGLINE } from "../../core/branding.js?v=mzp4v7a";
+import { isSignedIn, hasPaidAccess } from "../../core/account.js?v=mzp4v7a";
+import { config } from "../../core/config.js?v=mzp4v7a";
+import { claimPurchase } from "../../core/entitlement.js?v=mzp4v7a";
+import { startCheckout } from "../checkout.js?v=mzp4v7a";
+import { ALL_SUBJECT_IDS } from "../../core/subjects.js?v=mzp4v7a";
+import { subjectMeta, syllabusTotals, loadPublicCatalogue } from "../../core/subjectCatalog.js?v=mzp4v7a";
+import { mascot } from "../mascot.js?v=mzp4v7a";
+import { toast } from "../app-toasts.js?v=mzp4v7a";
+import { shell } from "../app-state.js?v=mzp4v7a";
+import { openModal } from "../app-modals.js?v=mzp4v7a";
 
 const FEATURES = [
   { ico: "▤", title: "Whole syllabus, mapped", text: "Every CBSE subject, unit and chapter in one checklist." },
@@ -202,7 +202,13 @@ export default {
     const signedIn = isSignedIn();
     const paid = hasPaidAccess();
     const onboarded = Boolean(store.state.settings.onboarded);
-    const { subjects: subjectCount, chapters: chapterCount, topics: topicCount } = syllabusTotals();
+    // Fixed numbers, not a live query. These used to come from the anonymous
+    // catalogue request, so a slow/blocked request showed "Subjects 0 /
+    // Chapters 0 / Topic checklists 0" to every first-time visitor. Keep them
+    // in sync with the seeded CBSE 2026–27 syllabus.
+    const subjectCount = 11;
+    const chapterCount = 262;
+    const topicCount = 383;
     const allSubjects = ALL_SUBJECT_IDS.map((id) => subjectName(store, id));
 
     // A signed-in student always goes to the dashboard from here. The old

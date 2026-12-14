@@ -5,9 +5,9 @@
  * back after a short debounce. Uses shared state from app-state.js (store,
  * ctx) and functions from core/account.js.
  */
-import { store } from "../core/store.js?v=mz9k3qp";
-import { isSignedIn, loadUserSettings, saveUserSettings } from "../core/account.js?v=mz9k3qp";
-import { syncDailyReminder } from "../core/reminders.js?v=mz9k3qp";
+import { store } from "../core/store.js?v=mzp4v7a";
+import { isSignedIn, loadUserSettings, saveUserSettings } from "../core/account.js?v=mzp4v7a";
+import { syncDailyReminder } from "../core/reminders.js?v=mzp4v7a";
 
 const REMOTE_SETTINGS_KEYS = [
   "theme", "reduceMotion", "reminderEnabled", "reminderTime", "notifyTimerEnd",

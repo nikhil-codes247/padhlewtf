@@ -7,8 +7,8 @@
  * deployment is seeded, the catalogue is available; if not, surfaces fall back
  * to the stable subject ids until the catalogue arrives.
  */
-import { account } from "./account.js?v=mz9k3qp";
-import { selectRows, callRpc } from "./supabase.js?v=mz9k3qp";
+import { account } from "./account.js?v=mzp4v7a";
+import { selectRows, callRpc } from "./supabase.js?v=mzp4v7a";
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
 

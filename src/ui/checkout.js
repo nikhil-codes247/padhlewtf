@@ -9,10 +9,10 @@
  * Every failure is surfaced. A Razorpay success screen is not a grant: the
  * handler waits for `activatePaidAccess` to confirm the plan really changed.
  */
-import { config } from "../core/config.js?v=mz9k3qp";
-import { account, accountEmail, signOutAccount } from "../core/account.js?v=mz9k3qp";
-import { activatePaidAccess, PaymentAuthError } from "../core/entitlement.js?v=mz9k3qp";
-import { toast } from "./app-toasts.js?v=mz9k3qp";
+import { config } from "../core/config.js?v=mzp4v7a";
+import { account, accountEmail, signOutAccount } from "../core/account.js?v=mzp4v7a";
+import { activatePaidAccess, PaymentAuthError } from "../core/entitlement.js?v=mzp4v7a";
+import { toast } from "./app-toasts.js?v=mzp4v7a";
 
 let loading = null;
 

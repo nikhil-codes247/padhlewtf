@@ -17,8 +17,8 @@
  *
  * Nothing here reads or writes the store. It is a presentation-only layer.
  */
-import { esc } from "./dom.js?v=mz9k3qp";
-import { mascot } from "./mascot.js?v=mz9k3qp";
+import { esc } from "./dom.js?v=mzp4v7a";
+import { mascot } from "./mascot.js?v=mzp4v7a";
 
 /* --------------------------------------------------------------- copy ----- */
 const LINES = {
