@@ -5,12 +5,23 @@
  * and the runAction dispatcher. All UI interactions flow through data-act
  * attributes handled here.
  */
-import { ACTIONS, handleFormSubmit } from "./actions.js?v=mzr2n9c";
-import { toast } from "./app-toasts.js?v=mzr2n9c";
-import { afterAction } from "./app-moments.js?v=mzr2n9c";
-import { closeModal, submitModal } from "./app-modals.js?v=mzr2n9c";
-import { ui, shell } from "./app-state.js?v=mzr2n9c";
-import { renderRoute } from "../app.js?v=mzr2n9c";
+import { ACTIONS, handleFormSubmit } from "./actions.js?v=mzs5t1d";
+import { toast } from "./app-toasts.js?v=mzs5t1d";
+import { afterAction } from "./app-moments.js?v=mzs5t1d";
+import { closeModal, submitModal } from "./app-modals.js?v=mzs5t1d";
+import { ui, shell } from "./app-state.js?v=mzs5t1d";
+import { renderRoute } from "../app.js?v=mzs5t1d";
+import { store } from "../core/store.js?v=mzs5t1d";
+
+/** Minimal context for shell actions clicked before a route sets shell.ctx. */
+const shellFallbackCtx = {
+  store,
+  ui,
+  toast,
+  navigate(hash) { location.hash = hash; },
+  rerender() { renderRoute("rerender"); },
+  refresh() { renderRoute("refresh"); },
+};
 
 const isControl = (el) => ["INPUT", "SELECT", "TEXTAREA"].includes(el.tagName) || el.isContentEditable;
 
@@ -28,7 +39,7 @@ export async function runAction(el, ev) {
   const fn = ACTIONS[name];
   if (!fn) { console.warn(`[padhle] unknown action “${name}”`); return; }
   try {
-    await fn(el, shell.ctx, ev);
+    await fn(el, shell.ctx || shellFallbackCtx, ev);
     afterAction(name, el);
   } catch (err) {
     console.error(`[padhle] action “${name}” failed`, err);

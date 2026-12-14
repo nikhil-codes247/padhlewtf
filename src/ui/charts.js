@@ -4,7 +4,7 @@
  * carries an aria-label with the underlying numbers so it is readable by
  * screen readers (and never decorative-only).
  */
-import { esc, fmtNum, fmtPct } from "./dom.js?v=mzr2n9c";
+import { esc, fmtNum, fmtPct } from "./dom.js?v=mzs5t1d";
 
 /* ------------------------------------------------------------------ donut -- */
 export function donut({ segments, size = 190, thickness = 26, center, sub, aria }) {

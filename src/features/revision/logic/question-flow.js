@@ -9,9 +9,9 @@
  * Pure logic — no DOM, no framework. Can be unit-tested independently.
  */
 
-import { makeQuestionSession } from "../data/models.js?v=mzr2n9c";
-import { saveQuestionSession } from "../data/repository.js?v=mzr2n9c";
-import { currentUser } from "../../../core/supabase.js?v=mzr2n9c";
+import { makeQuestionSession } from "../data/models.js?v=mzs5t1d";
+import { saveQuestionSession } from "../data/repository.js?v=mzs5t1d";
+import { currentUser } from "../../../core/supabase.js?v=mzs5t1d";
 
 /** Create a new question session state. */
 export function createQuestionState(questions, options = {}) {

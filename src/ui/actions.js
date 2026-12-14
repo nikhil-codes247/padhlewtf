@@ -3,28 +3,28 @@
  * Views declare intent with `data-act`; this module owns the behaviour, so the
  * views stay declarative and there is exactly one code path per action.
  */
-import { esc, option } from "./dom.js?v=mzr2n9c";
-import { store } from "../core/store.js?v=mzr2n9c";
-import { exportBundle, validateBundle, downloadJson, downloadCsv, readJsonFile } from "../core/exportimport.js?v=mzr2n9c";
-import { todayISO, fmtShort, fmtDuration } from "../core/dates.js?v=mzr2n9c";
-import { PRIORITIES, ACTIVITIES } from "../core/validate.js?v=mzr2n9c";
-import { isNative } from "../core/native.js?v=mzr2n9c";
+import { esc, option } from "./dom.js?v=mzs5t1d";
+import { store } from "../core/store.js?v=mzs5t1d";
+import { exportBundle, validateBundle, downloadJson, downloadCsv, readJsonFile } from "../core/exportimport.js?v=mzs5t1d";
+import { todayISO, fmtShort, fmtDuration } from "../core/dates.js?v=mzs5t1d";
+import { PRIORITIES, ACTIVITIES } from "../core/validate.js?v=mzs5t1d";
+import { isNative } from "../core/native.js?v=mzs5t1d";
 import {
   syncTimerAlarm, syncDailyReminder, clearTimerEndAlarm,
   requestReminderPermission, sendTestReminder,
-} from "../core/reminders.js?v=mzr2n9c";
-import { buildShareCard, shareCardKinds } from "../core/shareCard.js?v=mzr2n9c";
-import { renderCardPng, renderCardGif } from "./shareRender.js?v=mzr2n9c";
-import { onboardingSteps, readProfileStep } from "./onboarding.js?v=mzr2n9c";
-import { startCheckout } from "./checkout.js?v=mzr2n9c";
+} from "../core/reminders.js?v=mzs5t1d";
+import { buildShareCard, shareCardKinds } from "../core/shareCard.js?v=mzs5t1d";
+import { renderCardPng, renderCardGif } from "./shareRender.js?v=mzs5t1d";
+import { onboardingSteps, readProfileStep } from "./onboarding.js?v=mzs5t1d";
+import { startCheckout } from "./checkout.js?v=mzs5t1d";
 import {
   signUpAccount, signInAccount, signInWithGoogleOAuth, signOutAccount, createProfile,
   hasProfile, initAccount, setPendingEmail, clearPendingEmail,
   validateUsername, checkUsernameAvailability, resetAccountData, deleteAccount,
   isSignedIn, account, resetPassword,
-} from "../core/account.js?v=mzr2n9c";
-import { validateSubjectChoice, CORE_SUBJECT_IDS } from "../core/subjects.js?v=mzr2n9c";
-import { currentSelection, saveSelection } from "./selection.js?v=mzr2n9c";
+} from "../core/account.js?v=mzs5t1d";
+import { validateSubjectChoice, CORE_SUBJECT_IDS } from "../core/subjects.js?v=mzs5t1d";
+import { currentSelection, saveSelection } from "./selection.js?v=mzs5t1d";
 
 /** Write a form-level error where the view provided a slot for it. */
 function formError(form, message) {

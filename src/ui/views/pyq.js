@@ -10,10 +10,10 @@
  * Frequency describes papers already read — it is never presented as a prediction,
  * and where there is no per-question data the page says so.
  */
-import { esc, fmtNum } from "../dom.js?v=mzr2n9c";
-import { chip, sectionCard } from "../components.js?v=mzr2n9c";
-import { FREQUENCY_LABEL } from "../../core/constants.js?v=mzr2n9c";
-import { selectRows } from "../../core/supabase.js?v=mzr2n9c";
+import { esc, fmtNum } from "../dom.js?v=mzs5t1d";
+import { chip, sectionCard } from "../components.js?v=mzs5t1d";
+import { FREQUENCY_LABEL } from "../../core/constants.js?v=mzs5t1d";
+import { selectRows } from "../../core/supabase.js?v=mzs5t1d";
 
 const cache = new Map();
 
