@@ -252,7 +252,7 @@ export default {
       <section class="landing-supademo-section" aria-label="See how to choose subjects">
         <div class="landing-supademo-container">
           <div style="position: relative; width: 100%; max-width: calc(80vh * 1334 / 648); max-width: calc(80svh * 1334 / 648); margin: 0 auto; aspect-ratio: 1334 / 648;">
-            <iframe src="https://app.supademo.com/video/cmxncvo1f0wv4qmtkmyh8wzq7" title="Choosing subjects on Padhle.WTF" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"></iframe>
+            <iframe src="https://app.supademo.com/video/embed/cmxncvo1f0wv4qmtkmyh8wzq7" title="Choosing subjects on Padhle.WTF" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"></iframe>
           </div>
         </div>
       </section>
