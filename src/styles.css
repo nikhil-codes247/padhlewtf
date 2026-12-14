@@ -2117,26 +2117,33 @@ body.onb-open { overflow: hidden; }
 
 .landing-supademo-section {
   padding: var(--sp-8) 0;
+  background: var(--surface);
+  border-top: var(--border-w) solid var(--ink);
+  border-bottom: var(--border-w) solid var(--ink);
 }
 .landing-supademo-wrap {
-  max-width: 1100px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 var(--sp-4);
+  padding: 0 var(--sp-6);
   display: flex;
   justify-content: center;
 }
-.landing-supademo-wrap > div {
+.landing-supademo-frame {
   width: 100%;
-  border: var(--border-w) solid var(--ink);
-  border-radius: 20px;
+  max-width: 1280px;
+  aspect-ratio: 16 / 9;
+  border: var(--border-w-thick) solid var(--ink);
+  border-radius: 24px;
   box-shadow: var(--shadow-xl);
   background: var(--ink);
   overflow: hidden;
+  position: relative;
 }
 @media (max-width: 720px) {
-  .landing-supademo-wrap > div {
-    border-radius: 12px;
+  .landing-supademo-frame {
+    border-radius: 16px;
     box-shadow: var(--shadow-lg);
+    max-width: 100%;
   }
 }
 
