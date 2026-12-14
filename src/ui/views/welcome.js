@@ -7,19 +7,19 @@
  * Signed-in PAID students see the same landing with no buy panel and a
  * "full access" badge instead.
  */
-import { esc, fmtNum } from "../dom.js?v=mzs5t1d";
-import { chip } from "../components.js?v=mzs5t1d";
-import { brand, TAGLINE } from "../../core/branding.js?v=mzs5t1d";
-import { isSignedIn, hasPaidAccess } from "../../core/account.js?v=mzs5t1d";
-import { config } from "../../core/config.js?v=mzs5t1d";
-import { claimPurchase } from "../../core/entitlement.js?v=mzs5t1d";
-import { startCheckout } from "../checkout.js?v=mzs5t1d";
-import { ALL_SUBJECT_IDS } from "../../core/subjects.js?v=mzs5t1d";
-import { subjectMeta, syllabusTotals, loadPublicCatalogue } from "../../core/subjectCatalog.js?v=mzs5t1d";
-import { mascot } from "../mascot.js?v=mzs5t1d";
-import { toast } from "../app-toasts.js?v=mzs5t1d";
-import { shell } from "../app-state.js?v=mzs5t1d";
-import { openModal } from "../app-modals.js?v=mzs5t1d";
+import { esc, fmtNum } from "../dom.js?v=mzv3p8b";
+import { chip } from "../components.js?v=mzv3p8b";
+import { brand, TAGLINE } from "../../core/branding.js?v=mzv3p8b";
+import { isSignedIn, hasPaidAccess } from "../../core/account.js?v=mzv3p8b";
+import { config } from "../../core/config.js?v=mzv3p8b";
+import { claimPurchase } from "../../core/entitlement.js?v=mzv3p8b";
+import { startCheckout } from "../checkout.js?v=mzv3p8b";
+import { ALL_SUBJECT_IDS } from "../../core/subjects.js?v=mzv3p8b";
+import { subjectMeta, syllabusTotals, loadPublicCatalogue } from "../../core/subjectCatalog.js?v=mzv3p8b";
+import { mascot } from "../mascot.js?v=mzv3p8b";
+import { toast } from "../app-toasts.js?v=mzv3p8b";
+import { shell } from "../app-state.js?v=mzv3p8b";
+import { openModal } from "../app-modals.js?v=mzv3p8b";
 
 const FEATURES = [
   { ico: "▤", title: "Whole syllabus, mapped", text: "Every CBSE subject, unit and chapter in one checklist." },
@@ -30,6 +30,16 @@ const FEATURES = [
   { ico: "✎", title: "Doubts & notes", text: "Capture questions and notes per chapter, synced to your account." },
   { ico: "🃏", title: "Flashcards", text: "Flip through spaced-repetition flashcards per chapter." },
   { ico: "❓", title: "Practice questions", text: "Chapter-wise practice questions with scoring and mastery." },
+];
+
+/* Temporary banner: new registrations are paused (Supabase signups are off
+   for now). Set this to false and redeploy to remove the strip. */
+const SIGNUP_PAUSE_NOTICE = true;
+const PAUSE_NOTICE_LINES = [
+  "new signups are paused for a bit 👀",
+  "existing account? just log in — you're good",
+  "we'll be back soon, no cap",
+  "nothing you saved is lost 🤝",
 ];
 
 const STEPS = [
@@ -95,6 +105,17 @@ async function handleWelcomePay() {
   } finally {
     if (btn) { btn.disabled = false; btn.textContent = prev; }
   }
+}
+
+/** The rolling "signups are paused" strip at the top of the landing page. */
+function signupPauseNotice() {
+  if (!SIGNUP_PAUSE_NOTICE) return "";
+  const half = [...PAUSE_NOTICE_LINES, ...PAUSE_NOTICE_LINES];
+  return `<div class="landing-notice" role="note" aria-label="New signups are paused temporarily. Existing accounts can still log in.">
+    <div class="landing-notice-track" aria-hidden="true">
+      ${[...half, ...half].map((line) => `<span class="landing-notice-item"><span class="landing-notice-spark">✦</span>${esc(line)}</span>`).join("")}
+    </div>
+  </div>`;
 }
 
 function openUpgradeModal() {
@@ -226,6 +247,7 @@ export default {
     </div>`;
 
     return `<div class="landing">
+      ${signupPauseNotice()}
       <div class="landing-orb o1" aria-hidden="true"></div>
       <div class="landing-orb o2" aria-hidden="true"></div>
       <div class="landing-orb o3" aria-hidden="true"></div>

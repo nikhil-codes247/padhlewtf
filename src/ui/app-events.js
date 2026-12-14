@@ -5,13 +5,13 @@
  * and the runAction dispatcher. All UI interactions flow through data-act
  * attributes handled here.
  */
-import { ACTIONS, handleFormSubmit } from "./actions.js?v=mzs5t1d";
-import { toast } from "./app-toasts.js?v=mzs5t1d";
-import { afterAction } from "./app-moments.js?v=mzs5t1d";
-import { closeModal, submitModal } from "./app-modals.js?v=mzs5t1d";
-import { ui, shell } from "./app-state.js?v=mzs5t1d";
-import { renderRoute } from "../app.js?v=mzs5t1d";
-import { store } from "../core/store.js?v=mzs5t1d";
+import { ACTIONS, handleFormSubmit } from "./actions.js?v=mzv3p8b";
+import { toast } from "./app-toasts.js?v=mzv3p8b";
+import { afterAction } from "./app-moments.js?v=mzv3p8b";
+import { closeModal, submitModal } from "./app-modals.js?v=mzv3p8b";
+import { ui, shell } from "./app-state.js?v=mzv3p8b";
+import { renderRoute } from "../app.js?v=mzv3p8b";
+import { store } from "../core/store.js?v=mzv3p8b";
 
 /** Minimal context for shell actions clicked before a route sets shell.ctx. */
 const shellFallbackCtx = {

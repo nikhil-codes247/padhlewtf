@@ -2182,6 +2182,35 @@ body.onb-open { overflow: hidden; }
 .landing-marquee-item .dot { width: 8px; height: 8px; }
 @keyframes landing-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
+/* Temporary "signups are paused" ticker at the top of the landing page. */
+.landing-notice {
+  overflow: hidden;
+  padding: 9px 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+}
+.landing-notice-track {
+  display: flex;
+  width: max-content;
+  animation: landing-marquee 34s linear infinite;
+}
+.landing-notice-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 0 var(--sp-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.landing-notice-spark { font-size: 0.85em; opacity: 0.65; }
+
 .landing-feature { animation: landing-rise 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 60ms); }
 @keyframes landing-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
@@ -2207,11 +2236,12 @@ body.onb-open { overflow: hidden; }
 .landing-subjects-section .landing-section-head { max-width: 70ch; }
 
 @media (prefers-reduced-motion: reduce) {
-  .landing-orb, .landing-badge-dot, .landing-marquee-track, .landing-feature { animation: none; }
+  .landing-orb, .landing-badge-dot, .landing-marquee-track, .landing-notice-track, .landing-feature { animation: none; }
 }
 [data-reduce-motion="true"] .landing-orb,
 [data-reduce-motion="true"] .landing-badge-dot,
 [data-reduce-motion="true"] .landing-marquee-track,
+[data-reduce-motion="true"] .landing-notice-track,
 [data-reduce-motion="true"] .landing-feature { animation: none; }
 
 /* --------------------------------------------------------------------- auth */

@@ -13,7 +13,7 @@
  * upstream failures) so a brief spike doesn't permanently fail a user's action.
  *
  * Usage:
- *   import { enqueue } from "./requestQueue.js?v=mzs5t1d";
+ *   import { enqueue } from "./requestQueue.js?v=mzv3p8b";
  *   await enqueue(() => fetchJson(url, opts));
  */
 

@@ -1,10 +1,10 @@
-import { esc, sum } from "../dom.js?v=mzs5t1d";
-import { bar, sectionCard, subjectMark } from "../components.js?v=mzs5t1d";
-import { fmtDuration, fmtShort, monthGrid, monthName, weekdayName } from "../../core/dates.js?v=mzs5t1d";
+import { esc, sum } from "../dom.js?v=mzv3p8b";
+import { bar, sectionCard, subjectMark } from "../components.js?v=mzv3p8b";
+import { fmtDuration, fmtShort, monthGrid, monthName, weekdayName } from "../../core/dates.js?v=mzv3p8b";
 import {
   scopedTime, filterBySubject, taskSubjectId, isVisibleSubject,
-} from "../selection.js?v=mzs5t1d";
-import { getExams } from "../../core/boardExams.js?v=mzs5t1d";
+} from "../selection.js?v=mzv3p8b";
+import { getExams } from "../../core/boardExams.js?v=mzv3p8b";
 
 const DOW = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 

@@ -16,7 +16,7 @@
  *   artificial_intelligence → sub-ai
  */
 
-import { diffDays, todayISO } from "./dates.js?v=mzs5t1d";
+import { diffDays, todayISO } from "./dates.js?v=mzv3p8b";
 
 export const EXAM_SCHEDULE_DATA = {
   "schema_version": "1.0",

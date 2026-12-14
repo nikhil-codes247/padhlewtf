@@ -9,10 +9,10 @@
  * The structure is fetched from Supabase (`curriculum_chapters` +
  * `curriculum_nodes`, seeded once by the deployment).
  */
-import { esc, fmtNum } from "../dom.js?v=mzs5t1d";
-import { chip, sectionCard } from "../components.js?v=mzs5t1d";
-import { visibleIds } from "../selection.js?v=mzs5t1d";
-import { selectRows } from "../../core/supabase.js?v=mzs5t1d";
+import { esc, fmtNum } from "../dom.js?v=mzv3p8b";
+import { chip, sectionCard } from "../components.js?v=mzv3p8b";
+import { visibleIds } from "../selection.js?v=mzv3p8b";
+import { selectRows } from "../../core/supabase.js?v=mzv3p8b";
 
 const SCOPE_LABEL = { optional: "not in board paper", internal: "formative / practical" };
 

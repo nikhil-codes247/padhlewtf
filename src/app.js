@@ -10,72 +10,72 @@
  * modules, wires them together in main(), and exports renderRoute for use by
  * split-out modules (clocks, events, shells).
  */
-import { store } from "./core/store.js?v=mzs5t1d";
-import { todayISO } from "./core/dates.js?v=mzs5t1d";
-import { esc, h } from "./ui/dom.js?v=mzs5t1d";
-import { ACTIONS } from "./ui/actions.js?v=mzs5t1d";
+import { store } from "./core/store.js?v=mzv3p8b";
+import { todayISO } from "./core/dates.js?v=mzv3p8b";
+import { esc, h } from "./ui/dom.js?v=mzv3p8b";
+import { ACTIONS } from "./ui/actions.js?v=mzv3p8b";
 Object.assign(ACTIONS, FlashcardActions.ACTIONS, QuestionActions.ACTIONS, BoardExamActions);
-import { brand, TAGLINE } from "./core/branding.js?v=mzs5t1d";
-import { nativeTheme } from "./core/native.js?v=mzs5t1d";
+import { brand, TAGLINE } from "./core/branding.js?v=mzv3p8b";
+import { nativeTheme } from "./core/native.js?v=mzv3p8b";
 import {
   account, initAccount, isSignedIn, subscribeAccount, hasPaidAccess, signOutAccount,
-} from "./core/account.js?v=mzs5t1d";
-import { isPaidRoute } from "./ui/app-router.js?v=mzs5t1d";
-import { recoverPurchase } from "./core/entitlement.js?v=mzs5t1d";
-import { getOAuthError } from "./core/supabase.js?v=mzs5t1d";
-import { startCheckout } from "./ui/checkout.js?v=mzs5t1d";
+} from "./core/account.js?v=mzv3p8b";
+import { isPaidRoute } from "./ui/app-router.js?v=mzv3p8b";
+import { recoverPurchase } from "./core/entitlement.js?v=mzv3p8b";
+import { getOAuthError } from "./core/supabase.js?v=mzv3p8b";
+import { startCheckout } from "./ui/checkout.js?v=mzv3p8b";
 /* ------------------------------------------------------------- views --- */
-import dashboardView from "./ui/views/dashboard.js?v=mzs5t1d";
-import syllabusView from "./ui/views/syllabus.js?v=mzs5t1d";
-import curriculumView from "./ui/views/curriculum.js?v=mzs5t1d";
-import subjectView from "./ui/views/subject.js?v=mzs5t1d";
-import chapterView from "./ui/views/chapter.js?v=mzs5t1d";
-import plannerView from "./ui/views/planner.js?v=mzs5t1d";
-import timerView from "./ui/views/timer.js?v=mzs5t1d";
-import FlashcardsView from "./features/revision/ui/flashcards-view.js?v=mzs5t1d";
-import QuestionsView from "./features/revision/ui/questions-view.js?v=mzs5t1d";
-import * as FlashcardActions from "./features/revision/ui/flashcards-view.js?v=mzs5t1d";
-import * as QuestionActions from "./features/revision/ui/questions-view.js?v=mzs5t1d";
-import revisionView from "./ui/views/revision.js?v=mzs5t1d";
-import analyticsView from "./ui/views/analytics.js?v=mzs5t1d";
-import calendarView from "./ui/views/calendar.js?v=mzs5t1d";
-import settingsView from "./ui/views/settings.js?v=mzs5t1d";
-import searchView from "./ui/views/search.js?v=mzs5t1d";
-import profileView from "./ui/views/profile.js?v=mzs5t1d";
-import pyqView from "./ui/views/pyq.js?v=mzs5t1d";
-import roadmapView from "./ui/views/roadmap.js?v=mzs5t1d";
-import accountView from "./ui/views/account.js?v=mzs5t1d";
-import welcomeView from "./ui/views/welcome.js?v=mzs5t1d";
-import authView from "./ui/views/auth.js?v=mzs5t1d";
-import usernameView from "./ui/views/username.js?v=mzs5t1d";
-import chooseSubjectsView from "./ui/views/chooseSubjects.js?v=mzs5t1d";
-import privacyView from "./ui/views/privacy.js?v=mzs5t1d";
-import termsView from "./ui/views/terms.js?v=mzs5t1d";
-import siteNoticeView from "./ui/views/site-notice.js?v=mzs5t1d";
-import boardExamsView, { BoardExamActions } from "./ui/views/boardExams.js?v=mzs5t1d";
-import { renderOnboarding } from "./ui/onboarding.js?v=mzs5t1d";
-import notesView from "./ui/views/notes.js?v=mzs5t1d";
+import dashboardView from "./ui/views/dashboard.js?v=mzv3p8b";
+import syllabusView from "./ui/views/syllabus.js?v=mzv3p8b";
+import curriculumView from "./ui/views/curriculum.js?v=mzv3p8b";
+import subjectView from "./ui/views/subject.js?v=mzv3p8b";
+import chapterView from "./ui/views/chapter.js?v=mzv3p8b";
+import plannerView from "./ui/views/planner.js?v=mzv3p8b";
+import timerView from "./ui/views/timer.js?v=mzv3p8b";
+import FlashcardsView from "./features/revision/ui/flashcards-view.js?v=mzv3p8b";
+import QuestionsView from "./features/revision/ui/questions-view.js?v=mzv3p8b";
+import * as FlashcardActions from "./features/revision/ui/flashcards-view.js?v=mzv3p8b";
+import * as QuestionActions from "./features/revision/ui/questions-view.js?v=mzv3p8b";
+import revisionView from "./ui/views/revision.js?v=mzv3p8b";
+import analyticsView from "./ui/views/analytics.js?v=mzv3p8b";
+import calendarView from "./ui/views/calendar.js?v=mzv3p8b";
+import settingsView from "./ui/views/settings.js?v=mzv3p8b";
+import searchView from "./ui/views/search.js?v=mzv3p8b";
+import profileView from "./ui/views/profile.js?v=mzv3p8b";
+import pyqView from "./ui/views/pyq.js?v=mzv3p8b";
+import roadmapView from "./ui/views/roadmap.js?v=mzv3p8b";
+import accountView from "./ui/views/account.js?v=mzv3p8b";
+import welcomeView from "./ui/views/welcome.js?v=mzv3p8b";
+import authView from "./ui/views/auth.js?v=mzv3p8b";
+import usernameView from "./ui/views/username.js?v=mzv3p8b";
+import chooseSubjectsView from "./ui/views/chooseSubjects.js?v=mzv3p8b";
+import privacyView from "./ui/views/privacy.js?v=mzv3p8b";
+import termsView from "./ui/views/terms.js?v=mzv3p8b";
+import siteNoticeView from "./ui/views/site-notice.js?v=mzv3p8b";
+import boardExamsView, { BoardExamActions } from "./ui/views/boardExams.js?v=mzv3p8b";
+import { renderOnboarding } from "./ui/onboarding.js?v=mzv3p8b";
+import notesView from "./ui/views/notes.js?v=mzv3p8b";
 
 /* ------------------------------------------------------------- ui infra --- */
-import { ui, shell } from "./ui/app-state.js?v=mzs5t1d";
-import { parseHash, gateTarget } from "./ui/app-router.js?v=mzs5t1d";
-import { renderNav } from "./ui/app-nav.js?v=mzs5t1d";
+import { ui, shell } from "./ui/app-state.js?v=mzv3p8b";
+import { parseHash, gateTarget } from "./ui/app-router.js?v=mzv3p8b";
+import { renderNav } from "./ui/app-nav.js?v=mzv3p8b";
 import {
   ensureShell, shellFor, renderAccountGate,
-} from "./ui/app-shell.js?v=mzs5t1d";
-import { openModal, closeModal, confirm } from "./ui/app-modals.js?v=mzs5t1d";
-import { toast } from "./ui/app-toasts.js?v=mzs5t1d";
-import { captureFocus, restoreFocus } from "./ui/app-focus.js?v=mzs5t1d";
-import { tickGlobalTimer, startClocks } from "./ui/app-clocks.js?v=mzs5t1d";
+} from "./ui/app-shell.js?v=mzv3p8b";
+import { openModal, closeModal, confirm } from "./ui/app-modals.js?v=mzv3p8b";
+import { toast } from "./ui/app-toasts.js?v=mzv3p8b";
+import { captureFocus, restoreFocus } from "./ui/app-focus.js?v=mzv3p8b";
+import { tickGlobalTimer, startClocks } from "./ui/app-clocks.js?v=mzv3p8b";
 import {
   hydrateRemoteSettings, scheduleSettingsPush, resetSettingsSync, remoteSettingsReady,
-} from "./ui/app-settings-sync.js?v=mzs5t1d";
-import { connectNativeShell } from "./ui/app-native.js?v=mzs5t1d";
-import { renderFatal } from "./ui/app-fatal.js?v=mzs5t1d";
-import { initEvents } from "./ui/app-events.js?v=mzs5t1d";
-import { initSkin } from "./ui/app-skin.js?v=mzs5t1d";
-import { initDelight, resetDelight } from "./ui/app-delight.js?v=mzs5t1d";
-import { resetMoments } from "./ui/app-moments.js?v=mzs5t1d";
+} from "./ui/app-settings-sync.js?v=mzv3p8b";
+import { connectNativeShell } from "./ui/app-native.js?v=mzv3p8b";
+import { renderFatal } from "./ui/app-fatal.js?v=mzv3p8b";
+import { initEvents } from "./ui/app-events.js?v=mzv3p8b";
+import { initSkin } from "./ui/app-skin.js?v=mzv3p8b";
+import { initDelight, resetDelight } from "./ui/app-delight.js?v=mzv3p8b";
+import { resetMoments } from "./ui/app-moments.js?v=mzv3p8b";
 
 /* --------------------------------------------------------------- boot ----- */
 const ROUTES = {

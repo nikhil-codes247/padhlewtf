@@ -13,9 +13,9 @@ import {
   signOut as supabaseSignOut,
   selectRows, insertRows, updateRows, upsertRows, callRpc, clearSession, refreshUser, consumeAuthCallback,
   resetPasswordForEmail,
-} from "./supabase.js?v=mzs5t1d";
-import { validateSubjectSelection } from "./subjects.js?v=mzs5t1d";
-import { store } from "./store.js?v=mzs5t1d";
+} from "./supabase.js?v=mzv3p8b";
+import { validateSubjectSelection } from "./subjects.js?v=mzv3p8b";
+import { store } from "./store.js?v=mzv3p8b";
 
 const USERNAME_RE = /^[A-Za-z0-9_]{3,20}$/;
 const PROFILE_FIELDS = "id,username,display_name,avatar,created_at,plan,plan_expires_at";
