@@ -242,7 +242,7 @@ export default {
           ${heroPreview(store)}
           <div class="landing-supademo" aria-label="See how to choose subjects">
             <div style="position: relative; width: 100%; max-width: calc(80vh * 1334 / 648); max-width: calc(80svh * 1334 / 648); margin: 0 auto; aspect-ratio: 1334 / 648;">
-              <iframe src="https://app.supademo.com/video/embed/cmxncvo1f0wv4qmtkmyh8wzq7" title="Choosing subjects on Padhle.WTF" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"></iframe>
+              <iframe src="https://app.supademo.com/video/cmxncvo1f0wv4qmtkmyh8wzq7" title="Choosing subjects on Padhle.WTF" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"></iframe>
             </div>
           </div>
           <div class="landing-sticker" aria-hidden="true">✦</div>
@@ -297,37 +297,6 @@ export default {
           <div class="landing-subject-list">${allSubjects.map((s) => `<span class="landing-subject">
             <span class="dot" style="background:${esc(s.color)}"></span>${esc(s.name)}${s.code ? `<span class="faint xs">${esc(s.code)}</span>` : ""}
           </span>`).join("")}</div>
-        </div>
-      </section>
-
-      <section class="landing-testimonials" aria-labelledby="landing-testimonials-title">
-        <div class="landing-section-head" id="landing-testimonials-title">
-          <span class="eyebrow">Student stories</span>
-          <h2>Real results from real students</h2>
-          <p class="muted">Join thousands of CBSE Class 10 students who finished their syllabus on time.</p>
-        </div>
-        <div class="landing-testimonials-grid">
-          <article class="testimonial-card">
-            <div class="testimonial-quote">“The 60-day plan saved me. I was lost with the syllabus until I saw the day-by-day breakdown.”</div>
-            <div class="testimonial-author">
-              <span class="testimonial-name">Aanya R.</span>
-              <span class="testimonial-subject">· Mathematics (Standard)</span>
-            </div>
-          </article>
-          <article class="testimonial-card">
-            <div class="testimonial-quote">“Spaced revision actually works. I remembered everything on exam day because of the +1/+3/+7 ladder.”</div>
-            <div class="testimonial-author">
-              <span class="testimonial-name">Kabir S.</span>
-              <span class="testimonial-subject">· Science</span>
-            </div>
-          </article>
-          <article class="testimonial-card">
-            <div class="testimonial-quote">“The flashcards and PYQs are spot-on. I recognized questions from past papers in my pre-boards.”</div>
-            <div class="testimonial-author">
-              <span class="testimonial-name">Isha M.</span>
-              <span class="testimonial-subject">· Social Science</span>
-            </div>
-          </article>
         </div>
       </section>
 
