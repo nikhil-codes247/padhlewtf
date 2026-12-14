@@ -66,7 +66,6 @@ function heroPreview(store) {
     : `<li class="lp-row"><span class="lp-check on" aria-hidden="true">✓</span><span>Open the syllabus map</span><span class="chip soft">start</span></li>`;
   return `<div class="landing-preview" aria-label="A preview of the study dashboard">
     <div class="row between gap-2">
-      <span class="eyebrow">Product preview</span>
       ${chip("CBSE · 2026–27", "acc")}
     </div>
     <div class="lp-head">
@@ -302,7 +301,6 @@ export default {
 
       <section class="landing-section" aria-labelledby="landing-steps-title">
         <div class="landing-section-head">
-          <span class="eyebrow">How it works</span>
           <h2 id="landing-steps-title">Three steps, then it runs itself.</h2>
         </div>
         <div class="landing-steps">
@@ -316,7 +314,6 @@ export default {
 
       <section class="landing-section landing-subjects-section" aria-labelledby="landing-subjects-title">
         <div class="landing-section-head">
-          <span class="eyebrow">Your subjects</span>
           <h2 id="landing-subjects-title">All eleven subjects. Pick your own mix.</h2>
           <p class="muted">Choose any combination you like — there are no compulsory or elective groups. The dashboard shows only what you pick, and you can change it any time.</p>
         </div>
@@ -334,7 +331,6 @@ export default {
       <section class="landing-cta" aria-label="Get started">
         ${paid || (signedIn && !onboarded) ? "" : buyPanel(signedIn)}
         <div>
-          <span class="eyebrow">Ready when you are</span>
           <h2>Start with today's plan.</h2>
           <p class="muted">No card, no clutter. Just the syllabus, a plan and a streak worth keeping.</p>
         </div>

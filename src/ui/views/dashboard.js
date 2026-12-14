@@ -134,7 +134,6 @@ export default {
     const hero = `<section class="card hero dash-hero">
       <div class="dash-hero-grid">
         <div class="dash-hero-main">
-          <span class="eyebrow">Board-exam readiness</span>
           <div class="dash-hero-readiness">
             <div class="readiness-ring" style="--p:${Math.max(0, Math.min(100, Math.round(boardPct)))}" role="img" aria-label="${fmtPct(boardPct)} of board-scope items ticked">
               <div class="readiness-ring-inner">
@@ -194,7 +193,7 @@ export default {
       <section class="card stripe board-countdown" style="--stripe:var(--bad)">
         <div class="row between gap-3">
           <div class="grow">
-            <div class="eyebrow" style="letter-spacing:.2em;text-transform:uppercase;color:var(--bad-ink)">Board Exam D-Day</div>
+
             <div class="countdown-big" style="font-size:clamp(1.5rem,4vw,2.5rem);font-weight:900;line-height:1;color:var(--bad-ink);letter-spacing:-0.03em" id="bd-countdown" data-target="${nextExam.exam_date}|${nextExam.start_time}">${nextExam.daysUntil}d left</div>
             <div class="countdown-subj" style="font-size:1.1rem;font-weight:700;margin-top:6px">${esc(nextExam.subject_name)}</div>
             <div class="countdown-rumour" style="font-size:.85rem;color:var(--muted);margin-top:4px">${rumourCopy(nextExam.daysUntil)}</div>
@@ -216,7 +215,6 @@ export default {
     const streakCalendar = `
       <section class="card tight streak-card">
         <div class="row wrap between gap-3">
-          <span class="eyebrow">Last 7 days</span>
           <span class="small faint">${streakDays} day streak${streakDays === 1 ? "" : "s"}</span>
         </div>
         <div class="streak-calendar">
@@ -237,7 +235,6 @@ export default {
     const subjectStrip = selection ? `<section class="card tight dash-subjects" aria-label="Your chosen subjects">
       <div class="row wrap between gap-3">
         <div class="row wrap gap-2" style="align-items:center">
-          <span class="eyebrow" style="margin:0">Your subjects</span>
           ${chosenSubjects.map((s) => `<a class="chip soft" href="#/subject/${esc(s.id)}"><span class="dot" style="background:${esc(s.color)}"></span> ${esc(s.short || s.name)}</a>`).join("")}
         </div>
         <a class="btn sm ghost" href="#/choose-subjects">Manage subjects</a>
@@ -394,7 +391,7 @@ export default {
               </div>
             </div>`;
           }).join("")}</div>
-          <div class="card-note">Suggestions only — nothing is scheduled for you. Weights: overdue 100+, deadline 60+, priority P1 30, tier 1 25, in-progress 20, doubt 22, unblocks later chapters 15, blocks on earlier work −30, already studied in the last 2 days −15.</div>`,
+          <div class="card-note">Suggestions only — nothing is scheduled for you. Weighting: overdue 100+, deadline 60+, P1 30, tier 1 25, in-progress 20, doubt 22, unblocks later chapters 15, blocks on earlier work −30, already studied −15.</div>`,
     });
 
     /* -------------------------------------------------------------- today -- */
