@@ -9,10 +9,10 @@
  * Rather than dumping the visitor back on the landing page, the view switches
  * to a "check your inbox" state and remembers the address for this tab.
  */
-import { debounce, esc } from "../dom.js?v=mx2565kz";
-import { brand, TAGLINE } from "../../core/branding.js?v=mx2565kz";
-import { account, checkUsernameAvailability, pendingSignup } from "../../core/account.js?v=mx2565kz";
-import { signInWithGoogleIdToken, loadGsiScript, googleClientId } from "../../core/supabase.js?v=mx2565kz";
+import { debounce, esc } from "../dom.js?v=mz9k3qp";
+import { brand, TAGLINE } from "../../core/branding.js?v=mz9k3qp";
+import { account, checkUsernameAvailability, pendingSignup } from "../../core/account.js?v=mz9k3qp";
+import { signInWithGoogleIdToken, loadGsiScript, googleClientId } from "../../core/supabase.js?v=mz9k3qp";
 
 const BENEFITS = [
   "Your subjects, saved to your account",

@@ -6,10 +6,10 @@
  * aggregate would need a shared backend; until one exists the page says so
  * rather than fabricating a number.
  */
-import { esc } from "../dom.js?v=mx2565kz";
-import { chip, sectionCard } from "../components.js?v=mx2565kz";
-import { ROADMAP_ITEMS, STATUS_LABEL, STATUS_ORDER, STATUS_TONE } from "../../data/roadmap.js?v=mx2565kz";
-import { EXCITEMENT_OPTIONS, summariseVotes, optionPercent } from "../../core/excitement.js?v=mx2565kz";
+import { esc } from "../dom.js?v=mz9k3qp";
+import { chip, sectionCard } from "../components.js?v=mz9k3qp";
+import { ROADMAP_ITEMS, STATUS_LABEL, STATUS_ORDER, STATUS_TONE } from "../../data/roadmap.js?v=mz9k3qp";
+import { EXCITEMENT_OPTIONS, summariseVotes, optionPercent } from "../../core/excitement.js?v=mz9k3qp";
 
 function pollSection(ctx) {
   const s = ctx.store.state.settings;

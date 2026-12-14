@@ -7,19 +7,19 @@
  * Signed-in PAID students see the same landing with no buy panel and a
  * "full access" badge instead.
  */
-import { esc, fmtNum } from "../dom.js?v=mx2565kz";
-import { chip } from "../components.js?v=mx2565kz";
-import { brand, TAGLINE } from "../../core/branding.js?v=mx2565kz";
-import { isSignedIn, hasPaidAccess } from "../../core/account.js?v=mx2565kz";
-import { config } from "../../core/config.js?v=mx2565kz";
-import { claimPurchase } from "../../core/entitlement.js?v=mx2565kz";
-import { startCheckout } from "../checkout.js?v=mx2565kz";
-import { ALL_SUBJECT_IDS } from "../../core/subjects.js?v=mx2565kz";
-import { subjectMeta, syllabusTotals, loadPublicCatalogue } from "../../core/subjectCatalog.js?v=mx2565kz";
-import { mascot } from "../mascot.js?v=mx2565kz";
-import { toast } from "../app-toasts.js?v=mx2565kz";
-import { shell } from "../app-state.js?v=mx2565kz";
-import { openModal } from "../app-modals.js?v=mx2565kz";
+import { esc, fmtNum } from "../dom.js?v=mz9k3qp";
+import { chip } from "../components.js?v=mz9k3qp";
+import { brand, TAGLINE } from "../../core/branding.js?v=mz9k3qp";
+import { isSignedIn, hasPaidAccess } from "../../core/account.js?v=mz9k3qp";
+import { config } from "../../core/config.js?v=mz9k3qp";
+import { claimPurchase } from "../../core/entitlement.js?v=mz9k3qp";
+import { startCheckout } from "../checkout.js?v=mz9k3qp";
+import { ALL_SUBJECT_IDS } from "../../core/subjects.js?v=mz9k3qp";
+import { subjectMeta, syllabusTotals, loadPublicCatalogue } from "../../core/subjectCatalog.js?v=mz9k3qp";
+import { mascot } from "../mascot.js?v=mz9k3qp";
+import { toast } from "../app-toasts.js?v=mz9k3qp";
+import { shell } from "../app-state.js?v=mz9k3qp";
+import { openModal } from "../app-modals.js?v=mz9k3qp";
 
 const FEATURES = [
   { ico: "▤", title: "Whole syllabus, mapped", text: "Every CBSE subject, unit and chapter in one checklist." },

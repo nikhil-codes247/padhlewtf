@@ -12,12 +12,12 @@
  *
  * The choice is saved to the student's own account rows in Supabase.
  */
-import { esc } from "../dom.js?v=mx2565kz";
-import { subjectMark } from "../components.js?v=mx2565kz";
-import { account, isSignedIn } from "../../core/account.js?v=mx2565kz";
-import { ALL_SUBJECT_IDS, SUBJECT_MIN } from "../../core/subjects.js?v=mx2565kz";
-import { subjectMeta } from "../../core/subjectCatalog.js?v=mx2565kz";
-import { currentSelection } from "../selection.js?v=mx2565kz";
+import { esc } from "../dom.js?v=mz9k3qp";
+import { subjectMark } from "../components.js?v=mz9k3qp";
+import { account, isSignedIn } from "../../core/account.js?v=mz9k3qp";
+import { ALL_SUBJECT_IDS, SUBJECT_MIN } from "../../core/subjects.js?v=mz9k3qp";
+import { subjectMeta } from "../../core/subjectCatalog.js?v=mz9k3qp";
+import { currentSelection } from "../selection.js?v=mz9k3qp";
 
 /**
  * One subject card.

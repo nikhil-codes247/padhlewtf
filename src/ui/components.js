@@ -3,9 +3,9 @@
  * views stay declarative; interaction is wired once by the app's event layer
  * (`data-act` / `data-*`), never by per-component listeners.
  */
-import { esc, fmtPct, fmtNum, initials, pctTone } from "./dom.js?v=mx2565kz";
-import { deadlineStatus, relative, fmtShort } from "../core/dates.js?v=mx2565kz";
-import { mascot } from "./mascot.js?v=mx2565kz";
+import { esc, fmtPct, fmtNum, initials, pctTone } from "./dom.js?v=mz9k3qp";
+import { deadlineStatus, relative, fmtShort } from "../core/dates.js?v=mz9k3qp";
+import { mascot } from "./mascot.js?v=mz9k3qp";
 
 /* --------------------------------------------------------------- quests --- */
 /**

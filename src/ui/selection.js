@@ -7,14 +7,14 @@
  * cannot drift between the dashboard, syllabus, planner, analytics and the rest
  * of the app.
  */
-import { account, isSignedIn, saveSubjectSelection } from "../core/account.js?v=mx2565kz";
-import { todayISO } from "../core/dates.js?v=mx2565kz";
+import { account, isSignedIn, saveSubjectSelection } from "../core/account.js?v=mz9k3qp";
+import { todayISO } from "../core/dates.js?v=mz9k3qp";
 import {
   ALL_SUBJECT_IDS as ALL_SUBJECTS,
   CORE_SUBJECT_IDS,
   isCoreSubject, isOptionalSubject,
   validateSubjectChoice, visibleSubjectIds,
-} from "../core/subjects.js?v=mx2565kz";
+} from "../core/subjects.js?v=mz9k3qp";
 
 /** The active selection, or null when nothing has been chosen (show all). */
 export function currentSelection(store) {

@@ -10,8 +10,8 @@
  * is shown behind a blur + lock + skeleton overlay (no real data) until they
  * upgrade.
  */
-import { account } from "../core/account.js?v=mx2565kz";
-import { isSignedIn, hasPaidAccess, hasProfile, hasSelection } from "../core/account.js?v=mx2565kz";
+import { account } from "../core/account.js?v=mz9k3qp";
+import { isSignedIn, hasPaidAccess, hasProfile, hasSelection } from "../core/account.js?v=mz9k3qp";
 
 const PUBLIC_ROUTES = new Set(["welcome", "login", "signup", "privacy", "terms"]);
 // Routes that are fully accessible to free (non-paid) students without a lock.

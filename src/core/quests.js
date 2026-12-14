@@ -9,8 +9,8 @@
  *
  * Pure and DOM-free, so it is unit-testable in plain Node.
  */
-import { QUEST_XP, WEEK_QUEST_TARGETS, STREAK_MIN_MINUTES } from "./constants.js?v=mx2565kz";
-import { qualifiesForStreak } from "./streak.js?v=mx2565kz";
+import { QUEST_XP, WEEK_QUEST_TARGETS, STREAK_MIN_MINUTES } from "./constants.js?v=mz9k3qp";
+import { qualifiesForStreak } from "./streak.js?v=mz9k3qp";
 
 const addDays = (iso, n) => {
   if (!iso) return null;

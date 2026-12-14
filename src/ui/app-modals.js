@@ -4,8 +4,8 @@
  * openModal, closeModal, confirm and submitModal. Uses shared state from
  * app-state.js (ctx) for submitModal callbacks.
  */
-import { esc } from "./dom.js?v=mx2565kz";
-import { shell } from "./app-state.js?v=mx2565kz";
+import { esc } from "./dom.js?v=mz9k3qp";
+import { shell } from "./app-state.js?v=mz9k3qp";
 
 let modalSpec = null;
 let modalReturnFocus = null;

@@ -4,15 +4,15 @@
  * Shows the student's identity, the subjects they chose, and a plain-language
  * summary of what is stored against their account.
  */
-import { esc } from "../dom.js?v=mx2565kz";
-import { chip, metricCard } from "../components.js?v=mx2565kz";
-import { account, accountEmail } from "../../core/account.js?v=mx2565kz";
-import { config } from "../../core/config.js?v=mx2565kz";
-import { claimPurchase } from "../../core/entitlement.js?v=mx2565kz";
-import { startCheckout } from "../checkout.js?v=mx2565kz";
-import { CORE_SUBJECT_IDS, selectionSubjectIds } from "../../core/subjects.js?v=mx2565kz";
-import { toast } from "../app-toasts.js?v=mx2565kz";
-import { shell } from "../app-state.js?v=mx2565kz";
+import { esc } from "../dom.js?v=mz9k3qp";
+import { chip, metricCard } from "../components.js?v=mz9k3qp";
+import { account, accountEmail } from "../../core/account.js?v=mz9k3qp";
+import { config } from "../../core/config.js?v=mz9k3qp";
+import { claimPurchase } from "../../core/entitlement.js?v=mz9k3qp";
+import { startCheckout } from "../checkout.js?v=mz9k3qp";
+import { CORE_SUBJECT_IDS, selectionSubjectIds } from "../../core/subjects.js?v=mz9k3qp";
+import { toast } from "../app-toasts.js?v=mz9k3qp";
+import { shell } from "../app-state.js?v=mz9k3qp";
 
 function supabasePanel(ctx) {
   const store = ctx.store;
