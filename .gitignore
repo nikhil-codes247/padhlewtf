@@ -1,5 +1,10 @@
-# Generated at build time — never commit
-config.js
+# config.js IS committed on purpose: Cloudflare Pages deploys straight from
+# this repo (no build step), so if it is missing from git the deployed site
+# has no Supabase URL/anon key and the landing page shows 0 subjects, 0
+# chapters, 0 topics. Its contents are public client-side config — the anon
+# /publishable key is shipped to every browser anyway. Regenerate it from
+# .env with tools/build_config.mjs when the values change.
+# Only real secrets (.env, server keys) stay out of git.
 .env
 .env.local
 .env.*.local
