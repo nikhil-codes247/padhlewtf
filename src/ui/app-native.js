@@ -5,10 +5,10 @@
  * callback for native WebView hosts. Uses shared state from app-state.js
  * (store) and functions from core/reminders.js and core/native.js.
  */
-import { store } from "../core/store.js?v=mzp4v7a";
-import { isNative } from "../core/native.js?v=mzp4v7a";
-import { syncDailyReminder } from "../core/reminders.js?v=mzp4v7a";
-import { renderRoute } from "../app.js?v=mzp4v7a";
+import { store } from "../core/store.js?v=mzr2n9c";
+import { isNative } from "../core/native.js?v=mzr2n9c";
+import { syncDailyReminder } from "../core/reminders.js?v=mzr2n9c";
+import { renderRoute } from "../app.js?v=mzr2n9c";
 
 export function connectNativeShell() {
   // Re-arm the reminder on every open. In a browser this schedules the in-page

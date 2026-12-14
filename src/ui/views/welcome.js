@@ -7,19 +7,19 @@
  * Signed-in PAID students see the same landing with no buy panel and a
  * "full access" badge instead.
  */
-import { esc, fmtNum } from "../dom.js?v=mzp4v7a";
-import { chip } from "../components.js?v=mzp4v7a";
-import { brand, TAGLINE } from "../../core/branding.js?v=mzp4v7a";
-import { isSignedIn, hasPaidAccess } from "../../core/account.js?v=mzp4v7a";
-import { config } from "../../core/config.js?v=mzp4v7a";
-import { claimPurchase } from "../../core/entitlement.js?v=mzp4v7a";
-import { startCheckout } from "../checkout.js?v=mzp4v7a";
-import { ALL_SUBJECT_IDS } from "../../core/subjects.js?v=mzp4v7a";
-import { subjectMeta, syllabusTotals, loadPublicCatalogue } from "../../core/subjectCatalog.js?v=mzp4v7a";
-import { mascot } from "../mascot.js?v=mzp4v7a";
-import { toast } from "../app-toasts.js?v=mzp4v7a";
-import { shell } from "../app-state.js?v=mzp4v7a";
-import { openModal } from "../app-modals.js?v=mzp4v7a";
+import { esc, fmtNum } from "../dom.js?v=mzr2n9c";
+import { chip } from "../components.js?v=mzr2n9c";
+import { brand, TAGLINE } from "../../core/branding.js?v=mzr2n9c";
+import { isSignedIn, hasPaidAccess } from "../../core/account.js?v=mzr2n9c";
+import { config } from "../../core/config.js?v=mzr2n9c";
+import { claimPurchase } from "../../core/entitlement.js?v=mzr2n9c";
+import { startCheckout } from "../checkout.js?v=mzr2n9c";
+import { ALL_SUBJECT_IDS } from "../../core/subjects.js?v=mzr2n9c";
+import { subjectMeta, syllabusTotals, loadPublicCatalogue } from "../../core/subjectCatalog.js?v=mzr2n9c";
+import { mascot } from "../mascot.js?v=mzr2n9c";
+import { toast } from "../app-toasts.js?v=mzr2n9c";
+import { shell } from "../app-state.js?v=mzr2n9c";
+import { openModal } from "../app-modals.js?v=mzr2n9c";
 
 const FEATURES = [
   { ico: "▤", title: "Whole syllabus, mapped", text: "Every CBSE subject, unit and chapter in one checklist." },
@@ -181,7 +181,7 @@ function featurePreviews(paid = false) {
     <h2 class="preview-head">${paid ? "Everything you have" : "Everything you'll unlock"}</h2>
     <div class="preview-grid">
       ${FEATURES.map((f) => `
-        <article class="preview-card${paid ? "" : " locked"}"${paid ? "" : " data-locked"}>
+        <article class="preview-card${paid ? "" : " locked"}"${paid ? "" : ` data-locked role="button" tabindex="0" aria-label="${esc(f.title)} — upgrade to unlock"`}>
           <span class="preview-ico">${f.ico}</span>
           <h3>${esc(f.title)}</h3>
           <p class="preview-text">${esc(f.text)}</p>
@@ -376,13 +376,17 @@ export default {
       });
     }
 
-    // Locked feature cards → open upgrade modal
+    // Locked feature cards → open upgrade modal (click or keyboard)
     document.querySelectorAll('[data-locked]').forEach((el) => {
       if (!el.dataset.lockedWired) {
         el.dataset.lockedWired = "1";
-        el.addEventListener("click", (ev) => {
+        const activate = (ev) => {
           ev.preventDefault();
           openUpgradeModal();
+        };
+        el.addEventListener("click", activate);
+        el.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter" || ev.key === " ") activate(ev);
         });
       }
     });

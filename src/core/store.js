@@ -22,26 +22,26 @@
 import {
   selectRows, insertRows, upsertRows, deleteRows, currentUser,
   SupabaseError,
-} from "./supabase.js?v=mzp4v7a";
-import { DEFAULT_SETTINGS } from "./settings.js?v=mzp4v7a";
-import { computeProgress, aggregateTime, buildNodeIndex } from "./progress.js?v=mzp4v7a";
-import { recommendNext } from "./recommend.js?v=mzp4v7a";
-import { newId } from "./ids.js?v=mzp4v7a";
-import { todayISO, addDays, diffDays } from "./dates.js?v=mzp4v7a";
-import { exportBundle, validateBundle, bundleToStoreMap, SCHEMA_VERSION } from "./exportimport.js?v=mzp4v7a";
-import { requiredName, minutesOrNull, dateOrNull, parseTags, STATUSES, inSet, validateSession, clampSessionMinutes } from "./validate.js?v=mzp4v7a";
-import { buildPlanEntries } from "./planLoader.js?v=mzp4v7a";
-import { computeStreaks, buildDayActivity, qualifiesForStreak, heatmapLevel } from "./streak.js?v=mzp4v7a";
-import { DEFAULT_TAGS, SEED_VERSION } from "./defaultTags.js?v=mzp4v7a";
+} from "./supabase.js?v=mzr2n9c";
+import { DEFAULT_SETTINGS } from "./settings.js?v=mzr2n9c";
+import { computeProgress, aggregateTime, buildNodeIndex } from "./progress.js?v=mzr2n9c";
+import { recommendNext } from "./recommend.js?v=mzr2n9c";
+import { newId } from "./ids.js?v=mzr2n9c";
+import { todayISO, addDays, diffDays } from "./dates.js?v=mzr2n9c";
+import { exportBundle, validateBundle, bundleToStoreMap, SCHEMA_VERSION } from "./exportimport.js?v=mzr2n9c";
+import { requiredName, minutesOrNull, dateOrNull, parseTags, STATUSES, inSet, validateSession, clampSessionMinutes } from "./validate.js?v=mzr2n9c";
+import { buildPlanEntries } from "./planLoader.js?v=mzr2n9c";
+import { computeStreaks, buildDayActivity, qualifiesForStreak, heatmapLevel } from "./streak.js?v=mzr2n9c";
+import { DEFAULT_TAGS, SEED_VERSION } from "./defaultTags.js?v=mzr2n9c";
 import {
   totalPoints, levelForPoints, pointsForSession, remainingChecklistAwards, shouldAwardDailyGoal,
   sessionDedupeKey, itemDedupeKey, revisionDedupeKey, doubtDedupeKey, dailyGoalDedupeKey,
-} from "./gamification.js?v=mzp4v7a";
-import { evaluateAchievements } from "./achievements.js?v=mzp4v7a";
-import { buildQuests, questDedupeKey } from "./quests.js?v=mzp4v7a";
-import { summariseFlashcards, summariseQuestions } from "./revisionStats.js?v=mzp4v7a";
-import { STREAK_MIN_ITEMS, STREAK_MIN_MINUTES, STREAK_MILESTONES, POINTS } from "./constants.js?v=mzp4v7a";
-import { brand } from "./branding.js?v=mzp4v7a";
+} from "./gamification.js?v=mzr2n9c";
+import { evaluateAchievements } from "./achievements.js?v=mzr2n9c";
+import { buildQuests, questDedupeKey } from "./quests.js?v=mzr2n9c";
+import { summariseFlashcards, summariseQuestions } from "./revisionStats.js?v=mzr2n9c";
+import { STREAK_MIN_ITEMS, STREAK_MIN_MINUTES, STREAK_MILESTONES, POINTS } from "./constants.js?v=mzr2n9c";
+import { brand } from "./branding.js?v=mzr2n9c";
 
 /* ----------------------------------------------------------- lazy-loading -- */
 

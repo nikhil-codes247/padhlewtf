@@ -1,10 +1,10 @@
-import { esc, fmtNum, sum, sortBy } from "../dom.js?v=mzp4v7a";
-import { emptyState, metricCard, sectionCard, table, meter, bar } from "../components.js?v=mzp4v7a";
-import { donut, legend, barChart, lineChart, hBars } from "../charts.js?v=mzp4v7a";
-import { addDays, fmtDuration, fmtShort, diffDays } from "../../core/dates.js?v=mzp4v7a";
-import { chapterEstimate } from "../../core/recommend.js?v=mzp4v7a";
-import { summariseFlashcards, summariseQuestions } from "../../core/revisionStats.js?v=mzp4v7a";
-import { scopedTime, scopedScopes, currentSelection, visibleSubjects, visibleChapters, filterBySubject, taskSubjectId, isVisibleSubject } from "../selection.js?v=mzp4v7a";
+import { esc, fmtNum, sum, sortBy } from "../dom.js?v=mzr2n9c";
+import { emptyState, metricCard, sectionCard, table, meter, bar } from "../components.js?v=mzr2n9c";
+import { donut, legend, barChart, lineChart, hBars } from "../charts.js?v=mzr2n9c";
+import { addDays, fmtDuration, fmtShort, diffDays } from "../../core/dates.js?v=mzr2n9c";
+import { chapterEstimate } from "../../core/recommend.js?v=mzr2n9c";
+import { summariseFlashcards, summariseQuestions } from "../../core/revisionStats.js?v=mzr2n9c";
+import { scopedTime, scopedScopes, currentSelection, visibleSubjects, visibleChapters, filterBySubject, taskSubjectId, isVisibleSubject } from "../selection.js?v=mzr2n9c";
 
 const ACTIVITY_COLOR = { learn: "var(--accent)", practice: "var(--accent-2)", revision: "var(--warn)", doubt: "var(--bad)" };
 const ACTIVITY_LABEL = { learn: "Initial learning", practice: "Practice", revision: "Revision", doubt: "Doubt resolution" };

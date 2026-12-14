@@ -9,14 +9,14 @@
  * router, tests and keyboard shortcuts (#nav, #main, #global-search, …) never
  * move.
  */
-import { esc, debounce } from "./dom.js?v=mzp4v7a";
-import { brand, TAGLINE } from "../core/branding.js?v=mzp4v7a";
-import { account, isSignedIn, hasProfile, hasSelection, accountUsername, accountEmail } from "../core/account.js?v=mzp4v7a";
-import { store } from "../core/store.js?v=mzp4v7a";
-import { renderNav } from "./app-nav.js?v=mzp4v7a";
-import { shell, ui } from "./app-state.js?v=mzp4v7a";
-import { inkUnderline } from "./ink.js?v=mzp4v7a";
-import { bootDoodles } from "./boot-doodles.js?v=mzp4v7a";
+import { esc, debounce } from "./dom.js?v=mzr2n9c";
+import { brand, TAGLINE } from "../core/branding.js?v=mzr2n9c";
+import { account, isSignedIn, hasProfile, hasSelection, accountUsername, accountEmail } from "../core/account.js?v=mzr2n9c";
+import { store } from "../core/store.js?v=mzr2n9c";
+import { renderNav } from "./app-nav.js?v=mzr2n9c";
+import { shell, ui } from "./app-state.js?v=mzr2n9c";
+import { inkUnderline } from "./ink.js?v=mzr2n9c";
+import { bootDoodles } from "./boot-doodles.js?v=mzr2n9c";
 
 const PUBLIC_ROUTES = new Set(["welcome", "login", "signup"]);
 const SETUP_ROUTES = new Set(["set-username", "choose-subjects"]);

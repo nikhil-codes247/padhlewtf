@@ -1803,39 +1803,88 @@ body.onb-open { overflow: hidden; }
 [data-theme="dark"] .buy-ribbon { background: color-mix(in srgb, var(--accent-2) 20%, transparent); }
 
 /* -------------------------------------------------------- feature previews -- */
-/* Free users see feature cards but they are visually locked / non-interactive. */
+/* Every feature gets a card: a pastel icon tile, the title, the one-line
+   explanation, and a status pill pinned to the bottom. Locked cards stay
+   fully legible (no dimming or greyscale) and open the upgrade modal when
+   tapped, so the grid reads as a menu of what you get, not a dead preview. */
 .welcome-preview { margin: var(--sp-8) 0 var(--sp-6); }
-.preview-head { font-family: var(--font-display); font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 0 0 var(--sp-5); color: var(--ll-ink); letter-spacing: -0.02em; text-align: center; }
-.preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--sp-5); }
+.preview-head { font-family: var(--font-display); font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 0 0 var(--sp-3); color: var(--ll-ink); letter-spacing: -0.02em; text-align: center; }
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(232px, 1fr));
+  gap: var(--sp-4);
+  align-items: stretch;
+}
 .preview-card {
   position: relative;
-  border-radius: var(--r);
-  padding: var(--sp-5) var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-5);
+  border-radius: 18px;
   background: var(--ll-paper);
   border: 1.6px solid var(--ll-pencil-mark);
-  box-shadow: 3px 3px 0 var(--ink);
-  text-align: center;
-  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 14%, transparent);
+  text-align: left;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
-.preview-card.locked { opacity: 0.62; filter: grayscale(0.35); pointer-events: none; }
-.preview-card:not(.locked):hover { transform: translate(-3px, -3px); box-shadow: 5px 5px 0 var(--ink); border-color: var(--accent); }
-.preview-ico { font-size: 2.2rem; display: block; margin-bottom: var(--sp-3); }
-.preview-card h3 { margin: 0 0 var(--sp-3); font-family: var(--font-heading); font-size: var(--fs-lg); color: var(--ll-ink); }
-.preview-text { margin: 0 0 var(--sp-4); color: var(--muted); font-size: var(--fs-sm); line-height: 1.55; }
+.preview-card.locked { cursor: pointer; }
+.preview-card:hover,
+.preview-card:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow:
+    0 14px 26px -14px color-mix(in srgb, var(--ink) 45%, transparent),
+    4px 4px 0 color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.preview-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--ll-ink);
+  background: color-mix(in srgb, var(--accent) 20%, var(--ll-paper));
+  border: 1.4px solid color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.preview-card:nth-child(4n + 2) .preview-ico { background: color-mix(in srgb, var(--accent-2) 20%, var(--ll-paper)); }
+.preview-card:nth-child(4n + 3) .preview-ico { background: color-mix(in srgb, var(--ok) 18%, var(--ll-paper)); }
+.preview-card:nth-child(4n + 4) .preview-ico { background: color-mix(in srgb, var(--extra) 22%, var(--ll-paper)); }
+.preview-card h3 { margin: 0; font-family: var(--font-heading); font-size: var(--fs-lg); line-height: 1.25; letter-spacing: -0.01em; color: var(--ll-ink); }
+.preview-text { margin: 0; color: var(--muted); font-size: var(--fs-sm); line-height: 1.6; }
 .preview-lock {
-  position: absolute;
-  top: var(--sp-3); right: var(--sp-3);
-  font-size: var(--fs-xs);
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
   font-weight: 800;
-  color: var(--bad);
-  background: color-mix(in srgb, var(--bad) 15%, transparent);
-  border: 1px solid var(--bad);
-  border-radius: var(--r);
-  padding: 2px 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  /* Ink text on a tinted chip stays readable in both themes: the pastel
+     "bad"/"ok" tokens are too light to be used as text colours. */
+  color: var(--ink);
+  background: color-mix(in srgb, var(--bad) 26%, transparent);
+  border: 1px solid color-mix(in srgb, var(--bad) 70%, transparent);
+  border-radius: var(--r-pill);
+  padding: 3px 10px;
+}
+.preview-lock.ok {
+  background: color-mix(in srgb, var(--ok) 26%, transparent);
+  border-color: color-mix(in srgb, var(--ok) 70%, transparent);
 }
 .preview-note { margin: var(--sp-4) 0 0; text-align: center; color: var(--muted); font-size: var(--fs-xs); font-style: italic; }
 
 [data-theme="dark"] .preview-card { background: var(--ll-slate); border-color: var(--ll-pencil-mark); }
+[data-theme="dark"] .preview-ico { border-color: color-mix(in srgb, var(--paper) 16%, transparent); }
+[data-theme="dark"] .preview-card:nth-child(4n + 1) .preview-ico { background: color-mix(in srgb, var(--accent) 26%, var(--ll-slate)); }
+[data-theme="dark"] .preview-card:nth-child(4n + 2) .preview-ico { background: color-mix(in srgb, var(--accent-2) 26%, var(--ll-slate)); }
+[data-theme="dark"] .preview-card:nth-child(4n + 3) .preview-ico { background: color-mix(in srgb, var(--ok) 24%, var(--ll-slate)); }
+[data-theme="dark"] .preview-card:nth-child(4n + 4) .preview-ico { background: color-mix(in srgb, var(--extra) 26%, var(--ll-slate)); }
 
 
 
@@ -1907,44 +1956,6 @@ body.onb-open { overflow: hidden; }
   opacity: 0.9;
 }
 [data-theme="dark"] .buy-card { background: var(--ll-slate); border-color: var(--ll-pencil-mark); }
-
-/* -------------------------------------------------------- feature previews -- */
-/* Free users see feature cards but they are visually locked / non-interactive. */
-.welcome-preview { margin: var(--sp-8) 0 var(--sp-6); }
-.preview-head { font-family: var(--font-display); font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 0 0 var(--sp-5); color: var(--ll-ink); letter-spacing: -0.02em; text-align: center; }
-.preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--sp-5); }
-.preview-card {
-  position: relative;
-  border-radius: var(--r);
-  padding: var(--sp-5) var(--sp-4);
-  background: var(--ll-paper);
-  border: 1.6px solid var(--ll-pencil-mark);
-  box-shadow: 3px 3px 0 var(--ink);
-  text-align: center;
-  transition: transform 0.15s, box-shadow 0.15s;
-}
-.preview-card.locked { opacity: 0.62; filter: grayscale(0.35); pointer-events: none; }
-.preview-card:not(.locked):hover { transform: translate(-3px, -3px); box-shadow: 5px 5px 0 var(--ink); border-color: var(--accent); }
-.preview-ico { font-size: 2.2rem; display: block; margin-bottom: var(--sp-3); }
-.preview-card h3 { margin: 0 0 var(--sp-3); font-family: var(--font-heading); font-size: var(--fs-lg); color: var(--ll-ink); }
-.preview-text { margin: 0 0 var(--sp-4); color: var(--muted); font-size: var(--fs-sm); line-height: 1.55; }
-.preview-lock {
-  position: absolute;
-  top: var(--sp-3); right: var(--sp-3);
-  font-size: var(--fs-xs);
-  font-weight: 800;
-  color: var(--bad);
-  background: color-mix(in srgb, var(--bad) 15%, transparent);
-  border: 1px solid var(--bad);
-  border-radius: var(--r);
-  padding: 2px 8px;
-}
-.preview-lock.ok {
-  color: var(--ok);
-  background: color-mix(in srgb, var(--ok) 15%, transparent);
-  border-color: var(--ok);
-}
-.preview-note { margin: var(--sp-4) 0 0; text-align: center; color: var(--muted); font-size: var(--fs-xs); font-style: italic; }
 
 /* Paid landing: the same page without any buy prompt. */
 .landing-paid-note {
@@ -2115,26 +2126,29 @@ body.onb-open { overflow: hidden; }
   transform: rotate(-3deg);
 }
 
+/* The demo sits in its own rounded "browser card" rather than a full-bleed
+   band, so its corners match the paper UI around it. */
 .landing-supademo-section {
-  padding: var(--sp-8) 0;
+  padding: clamp(10px, 1.6vw, 18px);
   background: var(--surface);
-  border-top: var(--border-w) solid var(--ink);
-  border-bottom: var(--border-w) solid var(--ink);
+  border: var(--border-w) solid var(--ink);
+  border-radius: clamp(20px, 2.6vw, 30px);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
 }
 .landing-supademo-wrap {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 var(--sp-6);
-  display: flex;
-  justify-content: center;
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
 }
 .landing-supademo-frame {
   width: 100%;
-  max-width: 1280px;
-  border: var(--border-w-thick) solid var(--ink);
-  border-radius: 24px;
-  box-shadow: var(--shadow-xl);
+  max-width: none;
   background: var(--ink);
+  border: var(--border-w-thick) solid var(--ink);
+  border-radius: clamp(14px, 2vw, 22px);
   overflow: hidden;
 }
 .landing-supademo-frame iframe {
@@ -2142,13 +2156,15 @@ body.onb-open { overflow: hidden; }
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
+  border-radius: inherit;
+  background: var(--ink);
 }
 @media (max-width: 720px) {
-  .landing-supademo-frame {
-    border-radius: 16px;
-    box-shadow: var(--shadow-lg);
-    max-width: 100%;
+  .landing-supademo-section {
+    padding: 8px;
+    border-radius: 20px;
   }
+  .landing-supademo-frame { border-radius: 14px; }
 }
 
 .landing-marquee {

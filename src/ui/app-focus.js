@@ -5,7 +5,7 @@
  * restoreFocus() puts focus back afterward. Uses shared state from
  * app-state.js (viewEl).
  */
-import { shell } from "./app-state.js?v=mzp4v7a";
+import { shell } from "./app-state.js?v=mzr2n9c";
 
 export function captureFocus() {
   const el = document.activeElement;

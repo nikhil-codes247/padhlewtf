@@ -18,8 +18,8 @@
  *   fits the free time today    +10   doesn't fit  -10
  *   studied in the last 2 days  -15   not touched for 14+ days & done  +10 (revision)
  */
-import { diffDays } from "./dates.js?v=mzp4v7a";
-import { buildNodeIndex, leavesOfChapter } from "./progress.js?v=mzp4v7a";
+import { diffDays } from "./dates.js?v=mzr2n9c";
+import { buildNodeIndex, leavesOfChapter } from "./progress.js?v=mzr2n9c";
 
 export const WEIGHTS = {
   plannedOverdueBase: 100, plannedOverduePerDay: 5, plannedOverdueCap: 40,

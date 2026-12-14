@@ -17,23 +17,23 @@
  * All interactions wired through `data-act` (delegated by app.js).
  */
 
-import { esc } from "../../../ui/dom.js?v=mzp4v7a";
-import { sectionCard, emptyState, bar, chip, metricCard } from "../../../ui/components.js?v=mzp4v7a";
-import { renderMath } from "../math/katex.js?v=mzp4v7a";
+import { esc } from "../../../ui/dom.js?v=mzr2n9c";
+import { sectionCard, emptyState, bar, chip, metricCard } from "../../../ui/components.js?v=mzr2n9c";
+import { renderMath } from "../math/katex.js?v=mzr2n9c";
 import {
   createQuestionState, getCurrentQuestion, getCurrentAnswer, getProgressPct,
   isComplete, recordMastery, revealAnswer, nextQuestion,
   prevQuestion, skipQuestion, getResults, saveSessionSummary, recordTimeSpent,
-} from "../logic/question-flow.js?v=mzp4v7a";
-import { ensureRevisionContent } from "../data/repository.js?v=mzp4v7a";
+} from "../logic/question-flow.js?v=mzr2n9c";
+import { ensureRevisionContent } from "../data/repository.js?v=mzr2n9c";
 import {
   loadCatalogueIndex,
   loadChapterQuestions,
   getSubjects,
   getChaptersForSubject,
   getChapterCounts,
-} from "../data/catalogue.js?v=mzp4v7a";
-import { currentUser } from "../../../core/supabase.js?v=mzp4v7a";
+} from "../data/catalogue.js?v=mzr2n9c";
+import { currentUser } from "../../../core/supabase.js?v=mzr2n9c";
 
 const DIFFICULTY_LEVELS = ["Easy", "Medium", "Hard"];
 

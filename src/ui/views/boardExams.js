@@ -19,15 +19,15 @@
  * Everything is pure HTML strings from data; interaction is via `data-act`.
  */
 
-import { esc } from "../dom.js?v=mzp4v7a";
-import { bar, chip } from "../components.js?v=mzp4v7a";
-import { fmtShort, addDays } from "../../core/dates.js?v=mzp4v7a";
-import { currentSelection } from "../selection.js?v=mzp4v7a";
+import { esc } from "../dom.js?v=mzr2n9c";
+import { bar, chip } from "../components.js?v=mzr2n9c";
+import { fmtShort, addDays } from "../../core/dates.js?v=mzr2n9c";
+import { currentSelection } from "../selection.js?v=mzr2n9c";
 import {
   getExams, getNextExam, getExamsForSelection,
   getCircular, getInstructions, getAnnouncements, getStats,
   EXAM_SCHEDULE_DATA,
-} from "../../core/boardExams.js?v=mzp4v7a";
+} from "../../core/boardExams.js?v=mzr2n9c";
 
 
 function progressForSubject(store, subjectId) {
