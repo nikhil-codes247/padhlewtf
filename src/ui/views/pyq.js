@@ -159,7 +159,10 @@ export default {
     return `<div id="pyq-body">${sectionCard({
       title: "Previous-year question insights",
       subtitle: "Loading subjects…",
-      body: `<p class="small muted" style="margin:0">Loading your past-paper subjects…</p>`,
+      body: `<div class="coming-soon mt-3 mb-4" style="border:1px dashed var(--accent);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,0.03);">
+  <strong style="font-size:1.05rem;color:var(--accent)">🔥 PYQ Insights — dropping soon fr fr ✨</strong>
+  <p class="small muted mt-2" style="margin:0">We're cooking up chapter-wise frequency, topic stats and question mapping. Bestie, it's coming — stay tuned.</p>
+</div>`,
     })}<section class="card"><p class="small muted" style="margin:0">The past-paper library indexes board papers by subject and chapter. Tap any subject below to load its papers and topic statistics on demand.</p></section></div>`;
   },
   async mount(ctx) {

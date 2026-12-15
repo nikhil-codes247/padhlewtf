@@ -32,16 +32,6 @@ const FEATURES = [
   { ico: "❓", title: "Practice questions", text: "Chapter-wise practice questions with scoring and mastery." },
 ];
 
-/* Temporary banner: new registrations are paused (Supabase signups are off
-   for now). Set this to false and redeploy to remove the strip. */
-const SIGNUP_PAUSE_NOTICE = true;
-const PAUSE_NOTICE_LINES = [
-  "new signups are paused for a bit 👀",
-  "existing account? just log in — you're good",
-  "we'll be back soon, no cap",
-  "nothing you saved is lost 🤝",
-];
-
 const STEPS = [
   { n: "01", title: "Pick your subjects", text: "Choose any of the eleven CBSE subjects." },
   { n: "02", title: "Follow a real plan", text: "Load the 60-day plan on day one." },
@@ -104,17 +94,6 @@ async function handleWelcomePay() {
   } finally {
     if (btn) { btn.disabled = false; btn.textContent = prev; }
   }
-}
-
-/** The rolling "signups are paused" strip at the top of the landing page. */
-function signupPauseNotice() {
-  if (!SIGNUP_PAUSE_NOTICE) return "";
-  const half = [...PAUSE_NOTICE_LINES, ...PAUSE_NOTICE_LINES];
-  return `<div class="landing-notice" role="note" aria-label="New signups are paused temporarily. Existing accounts can still log in.">
-    <div class="landing-notice-track" aria-hidden="true">
-      ${[...half, ...half].map((line) => `<span class="landing-notice-item"><span class="landing-notice-spark">✦</span>${esc(line)}</span>`).join("")}
-    </div>
-  </div>`;
 }
 
 function openUpgradeModal() {
@@ -246,7 +225,6 @@ export default {
     </div>`;
 
     return `<div class="landing">
-      ${signupPauseNotice()}
       <div class="landing-orb o1" aria-hidden="true"></div>
       <div class="landing-orb o2" aria-hidden="true"></div>
       <div class="landing-orb o3" aria-hidden="true"></div>
