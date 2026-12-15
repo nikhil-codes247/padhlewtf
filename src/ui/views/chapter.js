@@ -1,10 +1,10 @@
-import { esc, fmtPct } from "../dom.js?v=mzv3p8b";
-import { chip, emptyState, metricCard, progressBlock, sectionCard, statusChip, tagChips, priorityChip, tierChip, scopeChip, deadlineChip } from "../components.js?v=mzv3p8b";
-import { sessionRow, revisionHistory, noteCard } from "./_shared.js?v=mzv3p8b";
-import { fmtDuration, fmtShort } from "../../core/dates.js?v=mzv3p8b";
-import { chapterEstimate } from "../../core/recommend.js?v=mzv3p8b";
-import { STATUSES } from "../../core/validate.js?v=mzv3p8b";
-import { isVisibleSubject } from "../selection.js?v=mzv3p8b";
+import { esc, fmtPct } from "../dom.js?v=do26d1";
+import { chip, emptyState, metricCard, progressBlock, sectionCard, statusChip, tagChips, priorityChip, tierChip, scopeChip, deadlineChip } from "../components.js?v=do26d1";
+import { sessionRow, revisionHistory, noteCard } from "./_shared.js?v=do26d1";
+import { fmtDuration, fmtShort } from "../../core/dates.js?v=do26d1";
+import { chapterEstimate } from "../../core/recommend.js?v=do26d1";
+import { STATUSES } from "../../core/validate.js?v=do26d1";
+import { isVisibleSubject } from "../selection.js?v=do26d1";
 
 export default {
   id: "chapter",

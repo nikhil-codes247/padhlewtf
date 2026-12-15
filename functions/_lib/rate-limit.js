@@ -6,7 +6,7 @@
  *
  * Usage:
  *   import { rateLimit } from "../_lib/rate-limit.js";
- *   const allowed = await rateLimit(env, "create-order", ip, { max: 10, windowMs: 60000 });
+ *   const allowed = await rateLimit(env, "create-checkout-session", ip, { max: 10, windowMs: 60000 });
  *   if (!allowed) return json({ error: "Rate limited." }, 429);
  */
 

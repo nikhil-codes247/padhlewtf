@@ -1,14 +1,14 @@
-import { esc, fmtNum, fmtPct, sum, pluralise } from "../dom.js?v=mzv3p8b";
-import { bar, chip, emptyState, metricCard, meter, questBoard, sectionCard, subjectMark, deadlineChip, priorityChip } from "../components.js?v=mzv3p8b";
-import { donut, legend, barChart, hBars } from "../charts.js?v=mzv3p8b";
-import { fmtDuration, fmtShort, addDays, diffDays, relative } from "../../core/dates.js?v=mzv3p8b";
+import { esc, fmtNum, fmtPct, sum, pluralise } from "../dom.js?v=do26d1";
+import { bar, chip, emptyState, metricCard, meter, questBoard, sectionCard, subjectMark, deadlineChip, priorityChip } from "../components.js?v=do26d1";
+import { donut, legend, barChart, hBars } from "../charts.js?v=do26d1";
+import { fmtDuration, fmtShort, addDays, diffDays, relative } from "../../core/dates.js?v=do26d1";
 import {
   currentSelection, scopedScopes, scopedTime, visibleChapters,
   filterBySubject, taskSubjectId, revisionSubjectId, isVisibleSubject,
-} from "../selection.js?v=mzv3p8b";
-import { getExams } from "../../core/boardExams.js?v=mzv3p8b";
-import { inkUnderline } from "../ink.js?v=mzv3p8b";
-import { mascotBubble } from "../mascot.js?v=mzv3p8b";
+} from "../selection.js?v=do26d1";
+import { getExams } from "../../core/boardExams.js?v=do26d1";
+import { inkUnderline } from "../ink.js?v=do26d1";
+import { mascotBubble } from "../mascot.js?v=do26d1";
 
 const ACTIVITY_COLOR = { learn: "var(--accent)", practice: "var(--accent-2)", revision: "var(--warn)", doubt: "var(--bad)" };
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];

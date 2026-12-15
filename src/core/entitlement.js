@@ -10,8 +10,8 @@
  * Never treat a payment as done unless the server says `paid: true` and the
  * refreshed profile actually reports full access.
  */
-import { account, accessToken, initAccount, hasPaidAccess, isSignedIn } from "./account.js?v=mzv3p8b";
-import { cacheInvalidate } from "./requestCache.js?v=mzv3p8b";
+import { account, accessToken, initAccount, hasPaidAccess, isSignedIn } from "./account.js?v=do26d1";
+import { cacheInvalidate } from "./requestCache.js?v=do26d1";
 
 const PENDING_KEY = "padhle.pending.payment.v1";
 const AUTO_CLAIM_KEY = "padhle.claim.auto.v1";
@@ -100,6 +100,76 @@ async function verifyPayment({ paymentId, orderId }) {
   return body;
 }
 
+/** Query parameters Dodo appends to `return_url` after checkout. */
+const RETURN_PARAMS = ["payment_id", "status", "email", "license_key", "subscription_id"];
+
+/**
+ * Finish a purchase after Dodo redirects the customer back to the site.
+ *
+ * Dodo appends `payment_id`, `status` (and usually `email`) to `return_url`.
+ * The status in the URL is only a hint: access is still granted by the server
+ * after it fetches the payment from Dodo. The one-shot parameters are cleared
+ * from the address bar so a reload never repeats the attempt.
+ *
+ * Returns `{ state }` where state is one of:
+ *   paid | processing | failed | signin | error | none
+ */
+export async function completeCheckoutReturn() {
+  if (typeof location === "undefined") return { state: "none" };
+
+  // Dodo appends to the query string; tolerate a hash-routed URL too.
+  const search = new URLSearchParams(location.search);
+  const hashQuery = location.hash.includes("?")
+    ? new URLSearchParams(location.hash.slice(location.hash.indexOf("?") + 1))
+    : null;
+  const get = (key) => search.get(key) || hashQuery?.get(key) || null;
+
+  const paymentId = get("payment_id");
+  if (!paymentId) return { state: "none" };
+
+  const status = String(get("status") || "").toLowerCase();
+
+  try {
+    const url = new URL(location.href);
+    RETURN_PARAMS.forEach((key) => url.searchParams.delete(key));
+    if (url.hash.includes("?")) {
+      const [hashPath, hashSearch] = url.hash.split("?");
+      const cleaned = new URLSearchParams(hashSearch);
+      RETURN_PARAMS.forEach((key) => cleaned.delete(key));
+      const rest = cleaned.toString();
+      url.hash = rest ? `${hashPath}?${rest}` : hashPath;
+    }
+    history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  } catch { /* history is best-effort */ }
+
+  if (status && status !== "succeeded" && status !== "captured" && status !== "processing") {
+    return { state: "failed", paymentId };
+  }
+
+  if (!isSignedIn()) {
+    // Keep the id so signing in finishes the activation instead of asking to pay again.
+    rememberPendingPayment({ paymentId });
+    return { state: "signin", paymentId };
+  }
+
+  if (status === "processing") {
+    rememberPendingPayment({ paymentId });
+    return { state: "processing", paymentId };
+  }
+
+  try {
+    await activatePaidAccess({ paymentId });
+    return { state: "paid", paymentId };
+  } catch (err) {
+    if (err instanceof PaymentAuthError) {
+      rememberPendingPayment({ paymentId });
+      return { state: "signin", paymentId };
+    }
+    rememberPendingPayment({ paymentId });
+    return { state: "error", paymentId, error: err?.message || "" };
+  }
+}
+
 /** Re-read the profile with the read cache cleared, then report real access. */
 async function reloadEntitlement() {
   // The server wrote the row directly, so the browser's short-lived profile
@@ -158,18 +228,19 @@ export async function retryPendingPayment() {
 }
 
 /**
- * Recover a purchase that was captured but never activated. The server asks
- * Dodo for a captured ₹199 payment on the signed-in account, so no payment id
- * is needed from the student.
+ * Recover a purchase that was captured but never activated. The server checks
+ * the payment against the signed-in account before granting; the payment id is
+ * remembered from the checkout return, so a reload can still restore access.
  */
 export async function claimPurchase() {
   const token = await accessToken();
   if (!token) throw new PaymentAuthError("Sign in first, then restore your purchase.");
 
+  const pending = pendingPayment();
   const res = await fetch("/api/claim-payment", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-    body: "{}",
+    body: JSON.stringify(pending?.paymentId ? { dodo_payment_id: pending.paymentId } : {}),
   });
   const body = await res.json().catch(() => ({}));
   if (!res.ok || !body.paid) {

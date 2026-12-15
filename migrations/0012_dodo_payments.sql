@@ -1,4 +1,4 @@
--- Migration: Replace Razorpay payment grant tracking with Dodo Payments
+-- Migration: Dodo Payments grant tracking
 -- 
 -- Creates the idempotency ledger (payment_grants) and webhook audit trail
 -- (webhook_events) tables used by the Dodo Payments integration.

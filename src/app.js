@@ -10,72 +10,72 @@
  * modules, wires them together in main(), and exports renderRoute for use by
  * split-out modules (clocks, events, shells).
  */
-import { store } from "./core/store.js?v=mzv3p8b";
-import { todayISO } from "./core/dates.js?v=mzv3p8b";
-import { esc, h } from "./ui/dom.js?v=mzv3p8b";
-import { ACTIONS } from "./ui/actions.js?v=mzv3p8b";
+import { store } from "./core/store.js?v=do26d1";
+import { todayISO } from "./core/dates.js?v=do26d1";
+import { esc, h } from "./ui/dom.js?v=do26d1";
+import { ACTIONS } from "./ui/actions.js?v=do26d1";
 Object.assign(ACTIONS, FlashcardActions.ACTIONS, QuestionActions.ACTIONS, BoardExamActions);
-import { brand, TAGLINE } from "./core/branding.js?v=mzv3p8b";
-import { nativeTheme } from "./core/native.js?v=mzv3p8b";
+import { brand, TAGLINE } from "./core/branding.js?v=do26d1";
+import { nativeTheme } from "./core/native.js?v=do26d1";
 import {
   account, initAccount, isSignedIn, subscribeAccount, hasPaidAccess, signOutAccount,
-} from "./core/account.js?v=mzv3p8b";
-import { isPaidRoute } from "./ui/app-router.js?v=mzv3p8b";
-import { recoverPurchase } from "./core/entitlement.js?v=mzv3p8b";
-import { getOAuthError } from "./core/supabase.js?v=mzv3p8b";
-import { startCheckout } from "./ui/checkout.js?v=mzv3p8b";
+} from "./core/account.js?v=do26d1";
+import { isPaidRoute } from "./ui/app-router.js?v=do26d1";
+import { recoverPurchase, completeCheckoutReturn } from "./core/entitlement.js?v=do26d1";
+import { getOAuthError } from "./core/supabase.js?v=do26d1";
+import { startCheckout } from "./ui/checkout.js?v=do26d1";
 /* ------------------------------------------------------------- views --- */
-import dashboardView from "./ui/views/dashboard.js?v=mzv3p8b";
-import syllabusView from "./ui/views/syllabus.js?v=mzv3p8b";
-import curriculumView from "./ui/views/curriculum.js?v=mzv3p8b";
-import subjectView from "./ui/views/subject.js?v=mzv3p8b";
-import chapterView from "./ui/views/chapter.js?v=mzv3p8b";
-import plannerView from "./ui/views/planner.js?v=mzv3p8b";
-import timerView from "./ui/views/timer.js?v=mzv3p8b";
-import FlashcardsView from "./features/revision/ui/flashcards-view.js?v=mzv3p8b";
-import QuestionsView from "./features/revision/ui/questions-view.js?v=mzv3p8b";
-import * as FlashcardActions from "./features/revision/ui/flashcards-view.js?v=mzv3p8b";
-import * as QuestionActions from "./features/revision/ui/questions-view.js?v=mzv3p8b";
-import revisionView from "./ui/views/revision.js?v=mzv3p8b";
-import analyticsView from "./ui/views/analytics.js?v=mzv3p8b";
-import calendarView from "./ui/views/calendar.js?v=mzv3p8b";
-import settingsView from "./ui/views/settings.js?v=mzv3p8b";
-import searchView from "./ui/views/search.js?v=mzv3p8b";
-import profileView from "./ui/views/profile.js?v=mzv3p8b";
-import pyqView from "./ui/views/pyq.js?v=mzv3p8b";
-import roadmapView from "./ui/views/roadmap.js?v=mzv3p8b";
-import accountView from "./ui/views/account.js?v=mzv3p8b";
-import welcomeView from "./ui/views/welcome.js?v=mzv3p8b";
-import authView from "./ui/views/auth.js?v=mzv3p8b";
-import usernameView from "./ui/views/username.js?v=mzv3p8b";
-import chooseSubjectsView from "./ui/views/chooseSubjects.js?v=mzv3p8b";
-import privacyView from "./ui/views/privacy.js?v=mzv3p8b";
-import termsView from "./ui/views/terms.js?v=mzv3p8b";
-import siteNoticeView from "./ui/views/site-notice.js?v=mzv3p8b";
-import boardExamsView, { BoardExamActions } from "./ui/views/boardExams.js?v=mzv3p8b";
-import { renderOnboarding } from "./ui/onboarding.js?v=mzv3p8b";
-import notesView from "./ui/views/notes.js?v=mzv3p8b";
+import dashboardView from "./ui/views/dashboard.js?v=do26d1";
+import syllabusView from "./ui/views/syllabus.js?v=do26d1";
+import curriculumView from "./ui/views/curriculum.js?v=do26d1";
+import subjectView from "./ui/views/subject.js?v=do26d1";
+import chapterView from "./ui/views/chapter.js?v=do26d1";
+import plannerView from "./ui/views/planner.js?v=do26d1";
+import timerView from "./ui/views/timer.js?v=do26d1";
+import FlashcardsView from "./features/revision/ui/flashcards-view.js?v=do26d1";
+import QuestionsView from "./features/revision/ui/questions-view.js?v=do26d1";
+import * as FlashcardActions from "./features/revision/ui/flashcards-view.js?v=do26d1";
+import * as QuestionActions from "./features/revision/ui/questions-view.js?v=do26d1";
+import revisionView from "./ui/views/revision.js?v=do26d1";
+import analyticsView from "./ui/views/analytics.js?v=do26d1";
+import calendarView from "./ui/views/calendar.js?v=do26d1";
+import settingsView from "./ui/views/settings.js?v=do26d1";
+import searchView from "./ui/views/search.js?v=do26d1";
+import profileView from "./ui/views/profile.js?v=do26d1";
+import pyqView from "./ui/views/pyq.js?v=do26d1";
+import roadmapView from "./ui/views/roadmap.js?v=do26d1";
+import accountView from "./ui/views/account.js?v=do26d1";
+import welcomeView from "./ui/views/welcome.js?v=do26d1";
+import authView from "./ui/views/auth.js?v=do26d1";
+import usernameView from "./ui/views/username.js?v=do26d1";
+import chooseSubjectsView from "./ui/views/chooseSubjects.js?v=do26d1";
+import privacyView from "./ui/views/privacy.js?v=do26d1";
+import termsView from "./ui/views/terms.js?v=do26d1";
+import siteNoticeView from "./ui/views/site-notice.js?v=do26d1";
+import boardExamsView, { BoardExamActions } from "./ui/views/boardExams.js?v=do26d1";
+import { renderOnboarding } from "./ui/onboarding.js?v=do26d1";
+import notesView from "./ui/views/notes.js?v=do26d1";
 
 /* ------------------------------------------------------------- ui infra --- */
-import { ui, shell } from "./ui/app-state.js?v=mzv3p8b";
-import { parseHash, gateTarget } from "./ui/app-router.js?v=mzv3p8b";
-import { renderNav } from "./ui/app-nav.js?v=mzv3p8b";
+import { ui, shell } from "./ui/app-state.js?v=do26d1";
+import { parseHash, gateTarget } from "./ui/app-router.js?v=do26d1";
+import { renderNav } from "./ui/app-nav.js?v=do26d1";
 import {
   ensureShell, shellFor, renderAccountGate,
-} from "./ui/app-shell.js?v=mzv3p8b";
-import { openModal, closeModal, confirm } from "./ui/app-modals.js?v=mzv3p8b";
-import { toast } from "./ui/app-toasts.js?v=mzv3p8b";
-import { captureFocus, restoreFocus } from "./ui/app-focus.js?v=mzv3p8b";
-import { tickGlobalTimer, startClocks } from "./ui/app-clocks.js?v=mzv3p8b";
+} from "./ui/app-shell.js?v=do26d1";
+import { openModal, closeModal, confirm } from "./ui/app-modals.js?v=do26d1";
+import { toast } from "./ui/app-toasts.js?v=do26d1";
+import { captureFocus, restoreFocus } from "./ui/app-focus.js?v=do26d1";
+import { tickGlobalTimer, startClocks } from "./ui/app-clocks.js?v=do26d1";
 import {
   hydrateRemoteSettings, scheduleSettingsPush, resetSettingsSync, remoteSettingsReady,
-} from "./ui/app-settings-sync.js?v=mzv3p8b";
-import { connectNativeShell } from "./ui/app-native.js?v=mzv3p8b";
-import { renderFatal } from "./ui/app-fatal.js?v=mzv3p8b";
-import { initEvents } from "./ui/app-events.js?v=mzv3p8b";
-import { initSkin } from "./ui/app-skin.js?v=mzv3p8b";
-import { initDelight, resetDelight } from "./ui/app-delight.js?v=mzv3p8b";
-import { resetMoments } from "./ui/app-moments.js?v=mzv3p8b";
+} from "./ui/app-settings-sync.js?v=do26d1";
+import { connectNativeShell } from "./ui/app-native.js?v=do26d1";
+import { renderFatal } from "./ui/app-fatal.js?v=do26d1";
+import { initEvents } from "./ui/app-events.js?v=do26d1";
+import { initSkin } from "./ui/app-skin.js?v=do26d1";
+import { initDelight, resetDelight } from "./ui/app-delight.js?v=do26d1";
+import { resetMoments } from "./ui/app-moments.js?v=do26d1";
 
 /* --------------------------------------------------------------- boot ----- */
 const ROUTES = {
@@ -195,6 +195,22 @@ async function main() {
       // instead of silently dropping the student on the welcome page.
       const oauthError = getOAuthError();
       if (oauthError) toast(oauthError, "err");
+      // Dodo sends the customer back with ?payment_id=…&status=…; finish the
+      // activation server-side before rendering the account screen.
+      const checkoutReturn = await completeCheckoutReturn();
+      if (checkoutReturn.state === "paid") {
+        toast("Payment received — full access activated ✓", "ok");
+        if (location.hash !== "#/account") location.hash = "#/account";
+      } else if (checkoutReturn.state === "processing") {
+        toast("Payment is processing. Access unlocks automatically once it settles.", "warn");
+      } else if (checkoutReturn.state === "failed") {
+        toast("That payment did not complete. Nothing was activated.", "err");
+      } else if (checkoutReturn.state === "signin") {
+        toast("Sign in to finish activating your payment.", "warn");
+        location.hash = "#/login";
+      } else if (checkoutReturn.state === "error") {
+        toast(checkoutReturn.error || "Could not activate your payment. Press Restore access on the Account page.", "err");
+      }
       await hydrateRemoteSettings();
       syncAccountProfile();
       renderRoute("account");

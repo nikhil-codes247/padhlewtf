@@ -1,13 +1,14 @@
 # PADHLE.WTF — Cloudflare Pages Deployment
 
-This folder contains the complete, deployable SaaS: the static website plus the Razorpay payment backend (Cloudflare Pages Functions).
+This folder contains the complete, deployable SaaS: the static website plus the Dodo Payments backend (Cloudflare Pages Functions).
 
 ## What's inside
 - `config.js`, `index.html`, `src/`, `fonts/`, `404.html` — the built website (synced from `build-src/dist/`)
-- `functions/api/create-order.js` — Creates the ₹199 Razorpay order (Cloudflare Function)
-- `functions/api/verify-payment.js` — Verifies payment signature & activates access (Cloudflare Function)
-- `functions/api/claim-payment.js` — Recovers captured ₹199 payment by email match (Cloudflare Function)
-- `functions/api/health.js` — Public health check (env status, Supabase, Razorpay)
+- `functions/api/create-checkout-session.js` — Creates the ₹199 Dodo Payments checkout session (Cloudflare Function)
+- `functions/api/verify-payment.js` — Retrieves the payment from Dodo and activates access (Cloudflare Function)
+- `functions/api/dodo-webhook.js` — Verifies Dodo webhooks and grants access on `payment.succeeded` (Cloudflare Function)
+- `functions/api/claim-payment.js` — Recovers a captured ₹199 payment bound to the signed-in account (Cloudflare Function)
+- `functions/api/health.js` — Public health check (env status, Supabase, Dodo)
 - `functions/_lib/grant.js` — Shared profile grant helper (update/insert/create row)
 - `wrangler.toml` — Cloudflare Pages configuration
 - `package.json` — Project metadata
@@ -22,7 +23,7 @@ You're already logged into Cloudflare in your browser.
 
 ### 1. Push this folder to GitHub
 
-Cloudflare Pages deploys from a Git repository. Plain drag-and-drop uploads will show the website, but the Razorpay payment buttons will NOT work (there's no server to run the Functions).
+Cloudflare Pages deploys from a Git repository. Plain drag-and-drop uploads will show the website, but the payment buttons will NOT work (there's no server to run the Functions).
 
 1. Create a new repository on GitHub (e.g., `padhle`)
 2. Copy **everything inside** this `cloudflare/` folder into that repository
@@ -58,10 +59,13 @@ Click **Save and Deploy**.
 
 | Variable | Value | Environment |
 |---|---|---|
-| `RAZORPAY_KEY_ID` | `rzp_test_<your-test-key-id>` | Production |
-| `RAZORPAY_KEY_SECRET` | `<your-test-key-secret>` | Production |
+| `DODO_PAYMENTS_API_KEY` | `sk_test_<your-test-api-key>` | Production |
+| `DODO_PAYMENTS_WEBHOOK_KEY` | `whsec_<your-webhook-secret>` | Production |
+| `DODO_PAYMENTS_ENVIRONMENT` | `test_mode` | Production |
+| `DODO_PRODUCT_ID` | `pdt_<your-dodo-product-id>` | Production |
 | `PADHLE_SUPABASE_URL` | `https://<your-project-ref>.supabase.co` | Production |
 | `PADHLE_SUPABASE_ANON_KEY` | `sb_publishable_<your-anon-key>` | Production |
+| `PADHLE_SUPABASE_SERVICE_KEY` | `<your-service-role-key>` | Production |
 | `PADHLE_SITE_URL` | `https://<your-site>.pages.dev` | Production |
 | `PADHLE_ENV` | `production` | Production |
 
@@ -106,16 +110,23 @@ $$;
 grant execute on function public.has_paid_access() to authenticated;
 ```
 
+Then run **`migrations/0012_dodo_payments.sql`** once. It creates the
+`payment_grants` idempotency ledger (keyed by `dodo_payment_id`) and the
+`webhook_events` audit table used by the Dodo webhook.
+
 ### 6. Test it
 
 1. Open your Cloudflare Pages site URL
 2. Sign up / sign in and complete the onboarding tour
 3. Go to **Account**
 4. You'll see **"Buy full access — ₹199"** (only shown after onboarding finishes)
-5. Click it, complete the Razorpay test payment
-6. The panel flips to **"Full access until 10 March 2027"**
+5. Click it, complete the **Dodo Payments test-mode** checkout
+6. Dodo redirects you back to `/?payment_id=…&status=succeeded`; the server verifies the payment and the panel flips to **"Full access until 10 March 2027"**
 
-These are Razorpay **test** keys, so no real money moves. Use a test card (e.g. `4111 1111 1111 1111`, any future expiry, any CVV, OTP `123456`) in the modal.
+Test mode moves no real money. Use Dodo's test payment details from the
+dashboard (Test mode → any success test card/UPI). The webhook
+(`https://padhle.wtf/api/dodo-webhook`) also grants access independently of the
+redirect, so closing the tab after paying still unlocks the account.
 
 ---
 
@@ -146,7 +157,7 @@ New accounts complete the full onboarding tour (Welcome → Profile → Subjects
 Free users see the whole nav bar and interface. When they click a paid tab (dashboard, planner, revision, flashcards, practice questions, etc.):
 - The tab content is covered by a **glassmorphism lock overlay** (blur + frosted glass card)
 - A **hand-drawn SVG lock icon** appears in the center
-- An **"Upgrade to access"** button opens Razorpay checkout
+- An **"Upgrade to access"** button starts the Dodo Payments checkout session
 - The lock covers only the tab content — navbar, header, and footer stay visible
 
 ---
@@ -168,10 +179,13 @@ PATCH their own `plan` column directly.
    `"supabaseServiceKey": true`.
 4. Run one test purchase end-to-end; the profile should flip to
    `plan = full_access` and a second browser should see the unlocked UI.
-5. Replace `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` with your **live**
-   Razorpay keys in Cloudflare environment variables, then redeploy.
-6. Replace the test `razorpayKeyId` in the build config with the live public
-   key id (the secret stays server-side).
+5. Configure the Dodo Payments webhook (Developer → Webhooks) for
+   `https://padhle.wtf/api/dodo-webhook`, subscribing to `payment.succeeded`,
+   then copy its signing secret into `DODO_PAYMENTS_WEBHOOK_KEY`.
+6. When you are ready for real money, create live-mode keys and product, switch
+   `DODO_PAYMENTS_ENVIRONMENT` to `live_mode`, set the live
+   `DODO_PAYMENTS_API_KEY` / `DODO_PRODUCT_ID`, and add a live-mode webhook with
+   the live `DODO_PAYMENTS_WEBHOOK_KEY`.
 
 ### Supabase Auth URL configuration (required for Google sign-in)
 
@@ -217,9 +231,9 @@ Use disclosure. Verify ownership of `padhle.wtf` in Google Search Console
 
 ## Important security notes
 
-- `RAZORPAY_KEY_SECRET` never reaches the browser. It lives only in Cloudflare environment variables and is used inside the Pages Functions.
+- `DODO_PAYMENTS_API_KEY` and `DODO_PAYMENTS_WEBHOOK_KEY` never reach the browser. They live only in Cloudflare environment variables and are used inside the Pages Functions.
 - `PADHLE_SUPABASE_SERVICE_KEY` is server-side only and is used solely by the payment functions to write the entitlement.
-- The built `config.js` contains only the public `RAZORPAY_KEY_ID`.
+- The browser config contains only `paymentsEnabled` (a public on/off flag), never a payment secret.
 - The student's own JWT is never trusted to grant paid access once migration
   `0011_lock_entitlement.sql` is applied.
 - `.env` is a template only — never commit real secrets.

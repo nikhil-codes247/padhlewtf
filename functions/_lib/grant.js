@@ -10,9 +10,9 @@
  * must never be lost because a row was missing.
  *
  * Idempotency: before granting, we check `public.payment_grants` for the
- * `dodo_payment_id` (or legacy `razorpay_payment_id`). If it already exists,
- * we return the existing grant without re-writing the profile. This prevents
- * double-granting and provides an audit trail.
+ * `dodo_payment_id`. If it already exists, we return the existing grant without
+ * re-writing the profile. This prevents double-granting and provides an audit
+ * trail.
  */
 
 export const PLAN = "full_access";
@@ -62,7 +62,6 @@ export async function grantPaidAccess({ env, token, uid, email, paymentId, order
 
   // ── Idempotency check ──
   // If this payment was already granted, return success without re-writing.
-  // Check both dodo_payment_id (new) and razorpay_payment_id (legacy).
   if (paymentId && serviceKey) {
     try {
       const existing = await fetch(
@@ -189,13 +188,13 @@ async function recordGrant({ env, uid, paymentId, orderId, plan, expiresAt }) {
   if (!serviceKey) return;
 
   try {
-    await fetch(`${base}/rest/v1/payment_grants`, {
+    await fetch(`${base}/rest/v1/payment_grants?on_conflict=dodo_payment_id`, {
       method: "POST",
       headers: {
         apikey: serviceKey,
         Authorization: `Bearer ${serviceKey}`,
         "Content-Type": "application/json",
-        Prefer: "resolution=merge-duplicates",
+        Prefer: "resolution=ignore-duplicates",
       },
       body: JSON.stringify({
         user_id: uid,

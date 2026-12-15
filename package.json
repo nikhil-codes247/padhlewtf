@@ -2,7 +2,7 @@
   "name": "padhle-wtf-cloudflare",
   "version": "1.0.0",
   "private": true,
-  "description": "PADHLE.WTF — Deploy-ready Cloudflare Pages folder (static site + Razorpay payment functions)",
+  "description": "PADHLE.WTF — Deploy-ready Cloudflare Pages folder (static site + Dodo Payments functions)",
   "devDependencies": {
     "@dodopayments/opencode-plugin": "^0.8.0"
   }

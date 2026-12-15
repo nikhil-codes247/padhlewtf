@@ -16,7 +16,9 @@ const DEFAULT_CONFIG = Object.freeze({
   supabaseAnonKey: "",
   siteUrl: "",
   environment: "development",
-  dodoPaymentsApiKey: "",
+  // Public feature flag only. The Dodo Payments secret key is server-side and
+  // must never be handed to the browser.
+  paymentsEnabled: false,
   googleClientId: "",
 });
 
@@ -63,7 +65,7 @@ export function readConfig(raw = {}) {
     supabaseAnonKey,
     siteUrl,
     environment: String(raw.environment || DEFAULT_CONFIG.environment),
-    dodoPaymentsApiKey: String(raw.dodoPaymentsApiKey ?? "").trim(),
+    paymentsEnabled: raw.paymentsEnabled === true || raw.paymentsEnabled === "true",
     googleClientId: String(raw.googleClientId ?? "").trim(),
     errors,
   };

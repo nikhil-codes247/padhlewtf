@@ -3,52 +3,57 @@
  *
  * The server creates a checkout session (the amount is fixed there), the browser
  * only redirects to the Dodo checkout URL, and `/api/verify-payment` decides
- * whether access is granted. Callers pass `onPaid` for whatever should happen
- * after the grant succeeds (rerender a panel, close the onboarding tour,
- * navigate).
+ * whether access is granted when Dodo sends the customer back. Callers may pass
+ * `onPaid`, but a redirect leaves the page, so activation is finished by
+ * `completeCheckoutReturn()` on the next boot instead.
  *
- * Every failure is surfaced. A Dodo checkout redirect is not a grant: the
- * handler waits for `activatePaidAccess` to confirm the plan really changed.
+ * Every failure is surfaced. A Dodo checkout redirect is not a grant: access is
+ * only activated after the server confirms the payment.
  */
-import { config } from "../core/config.js?v=mzv3p8b";
-import { account, accountEmail, signOutAccount } from "../core/account.js?v=mzv3p8b";
-import { activatePaidAccess, PaymentAuthError } from "../core/entitlement.js?v=mzv3p8b";
-import { toast } from "./app-toasts.js?v=mzv3p8b";
+import { config } from "../core/config.js?v=do26d1";
+import { accessToken } from "../core/account.js?v=do26d1";
+import { toast } from "./app-toasts.js?v=do26d1";
 
 /**
- * Open Dodo Payments Checkout for the ₹199 full-access purchase.
- * Resolves `true` once Checkout is opened; the payment itself finishes in the
- * webhook / verify-payment flow and reports through `onPaid` or a toast.
+ * Create a Dodo checkout session and send the browser to the hosted checkout.
+ * Resolves `false` only when payments are disabled; every other failure throws
+ * with a message that is safe to show.
  */
 export async function startCheckout({ receipt = "padhle", onPaid } = {}) {
-  const keyId = config.dodoPaymentsApiKey;
-  if (!keyId) {
+  if (!config.paymentsEnabled) {
     toast("Payments are not configured on this deployment.", "err");
+    return false;
+  }
+
+  const token = await accessToken();
+  if (!token) {
+    toast("Sign in first, then buy full access.", "warn");
+    location.hash = "#/login";
     return false;
   }
 
   const res = await fetch("/api/create-checkout-session", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
     body: JSON.stringify({ receipt: `${receipt}_${Date.now()}` }),
   });
   const payload = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(payload?.error || "Could not create the checkout session.");
+  if (!res.ok) {
+    if (payload?.authRequired) {
+      location.hash = "#/login";
+      throw new Error(payload?.error || "Your sign-in expired. Sign in again, then retry.");
+    }
+    throw new Error(payload?.error || "Could not create the checkout session.");
+  }
   if (!payload?.checkout_url) throw new Error("The checkout session came back empty.");
 
-  // Redirect the customer to Dodo's hosted checkout page.
-  // Dodo posts a webhook on completion; /api/verify-payment can also be used
-  // after the return_url redirect to confirm the grant server-side.
+  // Hand the customer to Dodo's hosted checkout. Dodo returns them to
+  // `return_url` with `payment_id`/`status` in the query string, where
+  // completeCheckoutReturn() finishes the activation.
+  void onPaid;
   location.href = payload.checkout_url;
-  return true;
-}
-
-async function requireSignIn(err) {
-  if (!(err instanceof PaymentAuthError)) return false;
-  toast(err.message, "warn");
-  // The payment is tracked server-side via webhook, so signing in again
-  // lets the webhook grant finish normally.
-  try { await signOutAccount(); } catch { /* local state is cleared regardless */ }
-  location.hash = "#/login";
   return true;
 }

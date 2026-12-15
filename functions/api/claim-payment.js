@@ -7,10 +7,10 @@
  * Safety comes from Dodo metadata, not from the browser: at checkout session
  * creation time we bind the session to the Supabase uid in `metadata.uid`.
  * Claim looks up the payment by `dodo_payment_id` and only grants when the
- * metadata uid matches the signed-in account.
+ * metadata uid matches the signed-in account (older payments fall back to the
+ * customer email).
  *
- * Body (optional): { dodo_payment_id }
- * When not provided, returns 400 (no email-scan fallback).
+ * Body: { dodo_payment_id }
  *
  * Environment variables:
  *   DODO_PAYMENTS_API_KEY
@@ -21,6 +21,9 @@
  */
 import { grantPaidAccess, PLAN, EXPIRES_AT } from "../_lib/grant.js";
 import { rateLimit, clientIp } from "../_lib/rate-limit.js";
+
+const AMOUNT_MINOR = 19900;
+const CURRENCY = "INR";
 
 const json = (body, status = 200) =>
   Response.json(body, {
@@ -33,9 +36,6 @@ const json = (body, status = 200) =>
     },
   });
 
-const AMOUNT_MINOR = 19900;
-const CURRENCY = "INR";
-
 export async function onRequestPost({ request, env }) {
   const apiKey = env.DODO_PAYMENTS_API_KEY;
   const environment = env.DODO_PAYMENTS_ENVIRONMENT || "test_mode";
@@ -46,7 +46,7 @@ export async function onRequestPost({ request, env }) {
   if (!supabaseUrl || !supabaseAnonKey) return json({ error: "The deployment is not connected to Supabase." }, 500);
 
   const token = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();
-  if (!token) return json({ error: "Sign in first, then restore your purchase." }, 401);
+  if (!token) return json({ error: "Sign in first, then restore your purchase.", authRequired: true }, 401);
 
   const base = supabaseUrl.replace(/\/$/, "");
 
@@ -61,7 +61,6 @@ export async function onRequestPost({ request, env }) {
   const user = await userRes.json().catch(() => ({}));
   const email = user?.email;
   const uid = user?.id;
-  if (!email) return json({ error: "Your account has no email address to match a payment against." }, 400);
   if (!uid) return json({ error: "Your account has no user id to grant access to." }, 400);
 
   let body = {};
@@ -73,37 +72,55 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Rate limit exceeded. Try again later." }, 429);
   }
 
-  // 2. Find a captured ₹199 Dodo payment for this account.
-  // We bind checkout session → uid at creation time (metadata.uid), so we look
-  // up the payment by dodo_payment_id and check metadata.uid matches.
-  let payment = null;
-  const baseUrl = environment === "live_mode" ? "https://live.dodopayments.com" : "https://test.dodopayments.com";
-
-  if (body?.dodo_payment_id) {
-    const payRes = await fetch(`${baseUrl}/payments/${encodeURIComponent(body.dodo_payment_id)}`, {
-      headers: { Authorization: `Bearer ${apiKey}` },
-    });
-    if (!payRes.ok) return json({ error: "That payment id was not found in Dodo Payments." }, 404);
-    payment = await payRes.json();
-  } else {
-    return json({ error: "Provide dodo_payment_id to restore your purchase." }, 400);
+  const paymentId = body?.dodo_payment_id;
+  if (!paymentId) {
+    // 404 keeps the automatic recovery quiet: there is simply nothing saved on
+    // this browser to restore. A payment made elsewhere was already granted by
+    // the webhook.
+    return json({ error: "No saved payment to restore on this browser. If you paid, reload the Account page." }, 404);
   }
 
-  // Check the payment's metadata.uid matches the signed-in account.
-  const metadata = payment?.metadata || {};
-  if (metadata?.uid && metadata.uid !== uid) {
-    return json({ error: "That payment was made with a different account. Sign in with the account you paid with." }, 403);
+  // 2. Fetch the payment from Dodo. The browser only supplies the id.
+  const baseUrl = environment === "live_mode"
+    ? "https://live.dodopayments.com"
+    : "https://test.dodopayments.com";
+
+  const payRes = await fetch(`${baseUrl}/payments/${encodeURIComponent(paymentId)}`, {
+    headers: { Authorization: `Bearer ${apiKey}` },
+  });
+  if (!payRes.ok) return json({ error: "That payment id was not found in Dodo Payments." }, 404);
+  const payment = await payRes.json().catch(() => ({}));
+
+  // 3. Confirm the payment belongs to the signed-in account.
+  const metadataUid = payment?.metadata?.uid;
+  const payerEmail = String(payment?.customer?.email || "").toLowerCase();
+  if (metadataUid) {
+    if (metadataUid !== uid) {
+      return json({ error: "That payment was made with a different account. Sign in with the account you paid with." }, 403);
+    }
+  } else if (!payerEmail || !email || payerEmail !== String(email).toLowerCase()) {
+    return json({ error: "That payment is not linked to your account." }, 403);
   }
 
-  if (payment.amount !== AMOUNT_MINOR || payment.currency !== CURRENCY) {
+  const amount = Number(payment?.total_amount ?? payment?.amount ?? 0);
+  const currency = String(payment?.currency || CURRENCY);
+  if (amount !== AMOUNT_MINOR || currency !== CURRENCY) {
     return json({ error: "That payment is not the ₹199 full-access purchase." }, 400);
   }
-  if (payment.status !== "succeeded" && payment.status !== "captured") {
-    return json({ error: `That payment is "${payment.status}", not captured. Nothing to activate yet.` }, 400);
+  if (payment?.status !== "succeeded" && payment?.status !== "captured") {
+    return json({ error: `That payment is "${payment?.status || "unknown"}", not captured. Nothing to activate yet.` }, 400);
   }
 
-  // 3. Grant access. This also creates a missing profile row.
-  const grant = await grantPaidAccess({ env, token, uid, email, paymentId: payment.id, orderId: payment.order_id || null });
+  // 4. Grant access. This also creates a missing profile row.
+  const confirmedPaymentId = payment?.payment_id || payment?.id || paymentId;
+  const grant = await grantPaidAccess({
+    env,
+    token,
+    uid,
+    email,
+    paymentId: confirmedPaymentId,
+    orderId: payment?.order_id || null,
+  });
   if (!grant.paid) {
     const status = grant.status === 401 ? 401 : grant.status === 409 ? 409 : 502;
     return json(
@@ -117,6 +134,6 @@ export async function onRequestPost({ request, env }) {
     paid: true,
     plan: PLAN,
     expiresAt: EXPIRES_AT,
-    paymentId: payment.id,
+    paymentId: confirmedPaymentId,
   });
 }

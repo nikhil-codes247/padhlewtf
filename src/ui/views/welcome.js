@@ -7,19 +7,19 @@
  * Signed-in PAID students see the same landing with no buy panel and a
  * "full access" badge instead.
  */
-import { esc, fmtNum } from "../dom.js?v=mzv3p8b";
-import { chip } from "../components.js?v=mzv3p8b";
-import { brand, TAGLINE } from "../../core/branding.js?v=mzv3p8b";
-import { isSignedIn, hasPaidAccess } from "../../core/account.js?v=mzv3p8b";
-import { config } from "../../core/config.js?v=mzv3p8b";
-import { claimPurchase } from "../../core/entitlement.js?v=mzv3p8b";
-import { startCheckout } from "../checkout.js?v=mzv3p8b";
-import { ALL_SUBJECT_IDS } from "../../core/subjects.js?v=mzv3p8b";
-import { subjectMeta, syllabusTotals, loadPublicCatalogue } from "../../core/subjectCatalog.js?v=mzv3p8b";
-import { mascot } from "../mascot.js?v=mzv3p8b";
-import { toast } from "../app-toasts.js?v=mzv3p8b";
-import { shell } from "../app-state.js?v=mzv3p8b";
-import { openModal } from "../app-modals.js?v=mzv3p8b";
+import { esc, fmtNum } from "../dom.js?v=do26d1";
+import { chip } from "../components.js?v=do26d1";
+import { brand, TAGLINE } from "../../core/branding.js?v=do26d1";
+import { isSignedIn, hasPaidAccess } from "../../core/account.js?v=do26d1";
+import { config } from "../../core/config.js?v=do26d1";
+import { claimPurchase } from "../../core/entitlement.js?v=do26d1";
+import { startCheckout } from "../checkout.js?v=do26d1";
+import { ALL_SUBJECT_IDS } from "../../core/subjects.js?v=do26d1";
+import { subjectMeta, syllabusTotals, loadPublicCatalogue } from "../../core/subjectCatalog.js?v=do26d1";
+import { mascot } from "../mascot.js?v=do26d1";
+import { toast } from "../app-toasts.js?v=do26d1";
+import { shell } from "../app-state.js?v=do26d1";
+import { openModal } from "../app-modals.js?v=do26d1";
 
 const FEATURES = [
   { ico: "▤", title: "Whole syllabus, mapped", text: "Every CBSE subject, unit and chapter in one checklist." },
@@ -127,7 +127,7 @@ function openUpgradeModal() {
     location.hash = "#/signup";
     return;
   }
-  const configured = Boolean(config.dodoPaymentsApiKey);
+  const configured = Boolean(config.paymentsEnabled);
   const expiry = "10 March 2027";
 
   openModal({
@@ -166,7 +166,7 @@ function buyPanel(signedIn = true) {
   const paid = hasPaidAccess();
   if (paid) return "";
 
-  const configured = Boolean(config.dodoPaymentsApiKey);
+  const configured = Boolean(config.paymentsEnabled);
   const expiry = "10 March 2027";
 
   return `

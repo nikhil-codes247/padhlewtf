@@ -4,15 +4,15 @@
  * Shows the student's identity, the subjects they chose, and a plain-language
  * summary of what is stored against their account.
  */
-import { esc } from "../dom.js?v=mzv3p8b";
-import { chip, metricCard } from "../components.js?v=mzv3p8b";
-import { account, accountEmail } from "../../core/account.js?v=mzv3p8b";
-import { config } from "../../core/config.js?v=mzv3p8b";
-import { claimPurchase } from "../../core/entitlement.js?v=mzv3p8b";
-import { startCheckout } from "../checkout.js?v=mzv3p8b";
-import { CORE_SUBJECT_IDS, selectionSubjectIds } from "../../core/subjects.js?v=mzv3p8b";
-import { toast } from "../app-toasts.js?v=mzv3p8b";
-import { shell } from "../app-state.js?v=mzv3p8b";
+import { esc } from "../dom.js?v=do26d1";
+import { chip, metricCard } from "../components.js?v=do26d1";
+import { account, accountEmail } from "../../core/account.js?v=do26d1";
+import { config } from "../../core/config.js?v=do26d1";
+import { claimPurchase } from "../../core/entitlement.js?v=do26d1";
+import { startCheckout } from "../checkout.js?v=do26d1";
+import { CORE_SUBJECT_IDS, selectionSubjectIds } from "../../core/subjects.js?v=do26d1";
+import { toast } from "../app-toasts.js?v=do26d1";
+import { shell } from "../app-state.js?v=do26d1";
 
 function supabasePanel(ctx) {
   const store = ctx.store;
@@ -151,7 +151,7 @@ function planPanel(ctx) {
     </section>`;
   }
 
-  const buyButton = !config.dodoPaymentsApiKey
+  const buyButton = !config.paymentsEnabled
     ? `<button class="btn" type="button" disabled>Payments not configured</button>`
     : `<button class="btn primary" type="button" data-plan-pay>Buy full access — ₹199</button>`;
 
@@ -173,7 +173,7 @@ function planPanel(ctx) {
 }
 
 async function handlePay(ctx) {
-  if (!config.dodoPaymentsApiKey) {
+  if (!config.paymentsEnabled) {
     toast("Payments are not configured on this deployment.", "err");
     return;
   }

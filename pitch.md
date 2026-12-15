@@ -82,7 +82,7 @@ A calendar view of your 60-day plan and daily planner tasks. Move tasks, change 
 - **Frontend:** Vanilla JavaScript (ES modules), HTML5, CSS. No framework, no build step, no npm install required to run the site.
 - **Hosting:** Cloudflare Pages (static + edge Functions).
 - **Backend / DB:** Supabase (PostgreSQL + Auth).
-- **Payments:** Razorpay — one-time ₹199 purchase (cards, UPI, net banking, wallets).
+- **Payments:** Dodo Payments — one-time ₹199 purchase (cards, UPI, net banking, wallets).
 - **Login:** Email/password + Continue with Google.
 - **Deploys:** Push to GitHub → Cloudflare Pages auto-deploys.
 
@@ -91,7 +91,7 @@ A calendar view of your 60-day plan and daily planner tasks. Move tasks, change 
 ## where things are right now (build-in-public honesty)
 
 - ✅ Landing page, syllabus map, subject selection, and all feature views are built.
-- ✅ Payments work end-to-end (Razorpay order → verify → grant access until 10 March 2027).
+- ✅ Payments work end-to-end (Dodo Payments checkout → verified webhook → grant access until 10 March 2027).
 - ✅ Security headers, CSP, rate limiting, and idempotent payment grants are in place.
 - ⏸️ **New signups are currently paused** — I flipped Supabase's "Allow new users to sign up" off for a moment while I stabilize onboarding and fix a few edge cases. Existing accounts can still log in and use everything normally. There's a rolling banner on the welcome page explaining this.
 

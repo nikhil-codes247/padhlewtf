@@ -6,14 +6,14 @@
  * returning student. Every answer the student gives here is written straight into
  * the same local database the rest of the app uses — there is no throwaway state.
  */
-import { esc } from "./dom.js?v=mzv3p8b";
-import { subjectMark } from "./components.js?v=mzv3p8b";
-import { todayISO } from "../core/dates.js?v=mzv3p8b";
-import { brand, TAGLINE } from "../core/branding.js?v=mzv3p8b";
-import { account, isSignedIn, accountEmail, hasPaidAccess } from "../core/account.js?v=mzv3p8b";
-import { config } from "../core/config.js?v=mzv3p8b";
-import { ALL_SUBJECT_IDS, CORE_SUBJECT_IDS, SUBJECT_MIN } from "../core/subjects.js?v=mzv3p8b";
-import { currentSelection } from "./selection.js?v=mzv3p8b";
+import { esc } from "./dom.js?v=do26d1";
+import { subjectMark } from "./components.js?v=do26d1";
+import { todayISO } from "../core/dates.js?v=do26d1";
+import { brand, TAGLINE } from "../core/branding.js?v=do26d1";
+import { account, isSignedIn, accountEmail, hasPaidAccess } from "../core/account.js?v=do26d1";
+import { config } from "../core/config.js?v=do26d1";
+import { ALL_SUBJECT_IDS, CORE_SUBJECT_IDS, SUBJECT_MIN } from "../core/subjects.js?v=do26d1";
+import { currentSelection } from "./selection.js?v=do26d1";
 
 /** The four base stages, plus a final unlock stage for signed-in free students. */
 export const ONBOARDING_STEPS = 4;
@@ -192,7 +192,7 @@ const UNLOCK_POINTS = [
 
 function stepUpgrade() {
   const total = onboardingSteps().length;
-  const configured = Boolean(config.dodoPaymentsApiKey);
+  const configured = Boolean(config.paymentsEnabled);
   return `<div class="onb-stage onb-upgrade" data-stage="upgrade">
     <div class="onb-step">Step ${total} of ${total} · last step</div>
     <h1 class="onb-title">You're set up. <span class="onb-accent">Now unlock it all.</span></h1>

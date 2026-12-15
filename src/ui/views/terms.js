@@ -47,8 +47,8 @@ export default {
       <section class="card">
         <h2>4. Paid access</h2>
         <ul class="small muted" style="margin:8px 0 0;padding-left:18px">
-          <li>Full access is a one-time purchase of ₹199 processed by Razorpay.</li>
-          <li>Payment is processed by Razorpay; PADHLE.WTF does not store your card details.</li>
+          <li>Full access is a one-time purchase of ₹199 processed by Dodo Payments.</li>
+          <li>Payment is processed by Dodo Payments; PADHLE.WTF does not store your card details.</li>
           <li>Upon successful payment, full access is activated on your account until 10 March 2027.</li>
           <li>All sales are final. Refunds are considered only in cases of duplicate payment or technical failure.</li>
           <li>To request a refund, contact us at <b>billing@padhle.wtf</b> with your payment details.</li>
