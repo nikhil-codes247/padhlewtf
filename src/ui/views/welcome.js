@@ -127,7 +127,7 @@ function openUpgradeModal() {
     location.hash = "#/signup";
     return;
   }
-  const configured = Boolean(config.razorpayKeyId);
+  const configured = Boolean(config.dodoPaymentsApiKey);
   const expiry = "10 March 2027";
 
   openModal({
@@ -166,7 +166,7 @@ function buyPanel(signedIn = true) {
   const paid = hasPaidAccess();
   if (paid) return "";
 
-  const configured = Boolean(config.razorpayKeyId);
+  const configured = Boolean(config.dodoPaymentsApiKey);
   const expiry = "10 March 2027";
 
   return `
@@ -380,7 +380,7 @@ export default {
       restore.addEventListener("click", async () => {
         const prev = restore.textContent;
         restore.disabled = true;
-        restore.textContent = "Checking Razorpay…";
+        restore.textContent = "Restoring access…";
         try {
           await claimPurchase();
           shell.ctx?.rerender?.();

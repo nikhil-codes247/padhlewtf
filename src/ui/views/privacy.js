@@ -30,7 +30,7 @@ export default {
           <li><b>Account information:</b> your email address, chosen username, display name and avatar. Google Sign-In also shares your Google name, email, profile picture URL and account identifier.</li>
           <li><b>Study data:</b> subjects, chapters and topics you choose, planner tasks, study sessions, revisions, notes, doubts, flashcard progress and practice question attempts.</li>
           <li><b>Preferences:</b> theme (light/dark), reminder settings, daily study targets and calendar preferences.</li>
-          <li><b>Payment information:</b> a Razorpay payment/order identifier, amount, status and contact details. We never store card numbers, CVV, UPI PINs or bank credentials.</li>
+          <li><b>Payment information:</b> a Dodo Payments payment/order identifier, amount, status and contact details. We never store card numbers, CVV, UPI PINs or bank credentials.</li>
           <li><b>Technical data:</b> IP address, browser type, device information and error logs, used for security and abuse prevention — never for advertising or profiling.</li>
         </ul>
       </section>
@@ -59,12 +59,12 @@ export default {
 
       <section class="card">
         <h2>5. Payments</h2>
-        <p class="small muted">Full access is a one-time purchase of ₹199 processed by Razorpay, a PCI-DSS compliant payment processor. PADHLE.WTF does not store your card number or payment credentials. After a successful payment, Razorpay notifies our server, which verifies the signature and activates full access on your account until 10 March 2027.</p>
+        <p class="small muted">Full access is a one-time purchase of ₹199 processed by Dodo Payments. PADHLE.WTF does not store your card number or payment credentials. After a successful payment, Dodo Payments notifies our server via webhook, which verifies the signature and activates full access on your account until 10 March 2027.</p>
       </section>
 
       <section class="card">
         <h2>6. Who processes your data</h2>
-        <p class="small muted">Supabase (authentication and database), Cloudflare Pages (hosting and payment-verification functions), Razorpay (payments), Google (only if you choose Google Sign-In) and Zoho Mail (support email). They process data on our instructions and under their own security terms.</p>
+        <p class="small muted">Supabase (authentication and database), Cloudflare Pages (hosting and payment-verification functions), Dodo Payments (payments), Google (only if you choose Google Sign-In) and Zoho Mail (support email). They process data on our instructions and under their own security terms.</p>
       </section>
 
       <section class="card">

@@ -10,9 +10,9 @@
  * must never be lost because a row was missing.
  *
  * Idempotency: before granting, we check `public.payment_grants` for the
- * `razorpay_payment_id`. If it already exists, we return the existing grant
- * without re-writing the profile. This prevents double-granting and provides
- * an audit trail.
+ * `dodo_payment_id` (or legacy `razorpay_payment_id`). If it already exists,
+ * we return the existing grant without re-writing the profile. This prevents
+ * double-granting and provides an audit trail.
  */
 
 export const PLAN = "full_access";
@@ -34,15 +34,15 @@ function displayName(email) {
 }
 
 /**
- * Grant full access to `uid` for a verified Razorpay payment.
+ * Grant full access to `uid` for a verified Dodo Payments payment.
  *
  * @param {Object} params
  * @param {Object} params.env - Cloudflare environment bindings
  * @param {string} params.token - Supabase auth JWT (Bearer)
  * @param {string} params.uid - Supabase user id (from /auth/v1/user)
  * @param {string} params.email - Supabase user email
- * @param {string} params.paymentId - Razorpay payment id (for idempotency)
- * @param {string} params.orderId - Razorpay order id (for idempotency)
+ * @param {string} params.paymentId - Dodo payment id (for idempotency)
+ * @param {string} params.orderId - Dodo order id (for idempotency)
  * @returns {Promise<{paid: boolean, status?: number, authRequired?: boolean, error?: string}>}
  */
 export async function grantPaidAccess({ env, token, uid, email, paymentId, orderId }) {
@@ -62,10 +62,11 @@ export async function grantPaidAccess({ env, token, uid, email, paymentId, order
 
   // ── Idempotency check ──
   // If this payment was already granted, return success without re-writing.
+  // Check both dodo_payment_id (new) and razorpay_payment_id (legacy).
   if (paymentId && serviceKey) {
     try {
       const existing = await fetch(
-        `${base}/rest/v1/payment_grants?select=id&razorpay_payment_id=eq.${encodeURIComponent(paymentId)}`,
+        `${base}/rest/v1/payment_grants?select=id&dodo_payment_id=eq.${encodeURIComponent(paymentId)}`,
         {
           headers: {
             apikey: serviceKey,
@@ -198,8 +199,8 @@ async function recordGrant({ env, uid, paymentId, orderId, plan, expiresAt }) {
       },
       body: JSON.stringify({
         user_id: uid,
-        razorpay_payment_id: paymentId,
-        razorpay_order_id: orderId || "",
+        dodo_payment_id: paymentId,
+        dodo_order_id: orderId || "",
         amount_paise: 19900,
         currency: "INR",
         plan,

@@ -16,7 +16,7 @@ const DEFAULT_CONFIG = Object.freeze({
   supabaseAnonKey: "",
   siteUrl: "",
   environment: "development",
-  razorpayKeyId: "",
+  dodoPaymentsApiKey: "",
   googleClientId: "",
 });
 
@@ -63,7 +63,7 @@ export function readConfig(raw = {}) {
     supabaseAnonKey,
     siteUrl,
     environment: String(raw.environment || DEFAULT_CONFIG.environment),
-    razorpayKeyId: String(raw.razorpayKeyId ?? "").trim(),
+    dodoPaymentsApiKey: String(raw.dodoPaymentsApiKey ?? "").trim(),
     googleClientId: String(raw.googleClientId ?? "").trim(),
     errors,
   };

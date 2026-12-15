@@ -192,7 +192,7 @@ const UNLOCK_POINTS = [
 
 function stepUpgrade() {
   const total = onboardingSteps().length;
-  const configured = Boolean(config.razorpayKeyId);
+  const configured = Boolean(config.dodoPaymentsApiKey);
   return `<div class="onb-stage onb-upgrade" data-stage="upgrade">
     <div class="onb-step">Step ${total} of ${total} · last step</div>
     <h1 class="onb-title">You're set up. <span class="onb-accent">Now unlock it all.</span></h1>

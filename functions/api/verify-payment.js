@@ -1,14 +1,15 @@
 /**
  * Cloudflare Pages Function: POST /api/verify-payment
  *
- * Verifies a Razorpay payment signature and, when valid, activates full access
- * for the signed-in caller until 10 March 2027.
+ * Verifies a Dodo Payments payment by retrieving it server-side and checking
+ * that its status is "succeeded". When valid, activates full access for the
+ * signed-in caller until 10 March 2027.
  *
- * Runs on Cloudflare's edge — RAZORPAY_KEY_SECRET never reaches the browser.
+ * Runs on Cloudflare's edge — DODO_PAYMENTS_API_KEY never reaches the browser.
  *
  * Environment variables (set in Cloudflare dashboard):
- *   RAZORPAY_KEY_ID
- *   RAZORPAY_KEY_SECRET
+ *   DODO_PAYMENTS_API_KEY
+ *   DODO_PAYMENTS_ENVIRONMENT   (test_mode | live_mode)
  *   PADHLE_SUPABASE_URL
  *   PADHLE_SUPABASE_ANON_KEY
  *   PADHLE_SUPABASE_SERVICE_KEY   (optional; makes the grant independent of RLS)
@@ -27,31 +28,15 @@ const json = (body, status = 200) =>
     },
   });
 
-/** Razorpay signature algorithm: HMAC-SHA256(order_id + "|" + payment_id, key_secret). */
-async function validSignature(orderId, paymentId, signature, keySecret) {
-  const key = await crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(keySecret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"],
-  );
-  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${orderId}|${paymentId}`));
-  const expected = Array.from(new Uint8Array(sig))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
-  return expected === signature;
-}
-
 export async function onRequestPost(context) {
   const { request, env } = context;
 
-  const keyId = env.RAZORPAY_KEY_ID;
-  const keySecret = env.RAZORPAY_KEY_SECRET;
+  const apiKey = env.DODO_PAYMENTS_API_KEY;
+  const environment = env.DODO_PAYMENTS_ENVIRONMENT || "test_mode";
   const supabaseUrl = env.PADHLE_SUPABASE_URL;
   const supabaseAnonKey = env.PADHLE_SUPABASE_ANON_KEY;
 
-  if (!keyId || !keySecret) {
+  if (!apiKey) {
     return json({ error: "Payments are not configured on this deployment." }, 500);
   }
   if (!supabaseUrl || !supabaseAnonKey) {
@@ -71,23 +56,49 @@ export async function onRequestPost(context) {
     return json({ error: "Rate limit exceeded. Try again later." }, 429);
   }
 
-  const { razorpay_payment_id: paymentId, razorpay_order_id: orderId, razorpay_signature: signature } = body;
-  if (!paymentId || !orderId || !signature) {
+  const { dodo_payment_id: paymentId, dodo_order_id: orderId } = body;
+  if (!paymentId) {
     return json(
-      { error: "razorpay_payment_id, razorpay_order_id and razorpay_signature are all required." },
+      { error: "dodo_payment_id is required." },
       { status: 400 },
     );
   }
 
-  // Verify the Razorpay signature server-side.
-  if (!(await validSignature(orderId, paymentId, signature, keySecret))) {
+  // Verify the payment server-side by retrieving it from Dodo.
+  // Never trust the frontend's claim of success.
+  const baseUrl = environment === "live_mode" ? "https://live.dodopayments.com" : "https://test.dodopayments.com";
+  const payRes = await fetch(`${baseUrl}/payments/${encodeURIComponent(paymentId)}`, {
+    headers: { Authorization: `Bearer ${apiKey}` },
+  });
+
+  if (!payRes.ok) {
     return json(
-      { error: "Payment signature did not match. This payment was not authorised." },
+      { error: "Could not verify the payment with Dodo Payments." },
       { status: 400 },
     );
   }
 
-  // Signature is valid. Who is signed in? Ask Supabase, which validates the token.
+  const payment = await payRes.json();
+
+  // Confirm the payment actually succeeded.
+  if (payment.status !== "succeeded" && payment.status !== "captured") {
+    return json(
+      { error: `Payment status is "${payment.status}", not succeeded. No access granted.` },
+      { status: 400 },
+    );
+  }
+
+  // Confirm the amount is correct (₹199 = 19900 minor units for INR).
+  const amount = payment.amount || payment.amount_minor || 0;
+  const currency = payment.currency || "INR";
+  if (amount !== 19900 || currency !== "INR") {
+    return json(
+      { error: "That payment is not the ₹199 full-access purchase." },
+      { status: 400 },
+    );
+  }
+
+  // Who is signed in? Ask Supabase, which validates the token.
   const token = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();
   if (!token) {
     return json({ error: "Sign in first, then verify your payment." }, 401);

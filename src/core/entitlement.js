@@ -1,16 +1,14 @@
 /**
- * entitlement.js — turn a completed Razorpay checkout into paid access.
+ * entitlement.js — turn a completed Dodo Payments checkout into paid access.
  *
  * The signature check must happen on the server, so this module only orchestrates
  * the browser-side steps:
- *   1. ask /api/verify-payment to check the signature and grant access;
+ *   1. ask /api/verify-payment to check the payment status and grant access;
  *   2. fail loudly when the server verified the payment but could not save it;
  *   3. remember the payment so an expired session can never lose it.
  *
- * The old code stopped at `ok`, which the server returns even when the grant
- * failed — so the UI said "unlocked" while the profile stayed on `free`. Never
- * treat a payment as done unless the server says `paid: true` and the refreshed
- * profile actually reports access.
+ * Never treat a payment as done unless the server says `paid: true` and the
+ * refreshed profile actually reports full access.
  */
 import { account, accessToken, initAccount, hasPaidAccess, isSignedIn } from "./account.js?v=mzv3p8b";
 import { cacheInvalidate } from "./requestCache.js?v=mzv3p8b";
@@ -53,7 +51,7 @@ export function pendingPayment() {
     const raw = storage()?.getItem(PENDING_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    return parsed?.paymentId && parsed?.orderId && parsed?.signature ? parsed : null;
+    return parsed?.paymentId ? parsed : null;
   } catch {
     return null;
   }
@@ -63,7 +61,7 @@ export function forgetPendingPayment() {
   try { storage()?.removeItem(PENDING_KEY); } catch { /* private mode */ }
 }
 
-async function verifyPayment({ paymentId, orderId, signature }) {
+async function verifyPayment({ paymentId, orderId }) {
   const token = await accessToken();
   if (!token) {
     throw new PaymentAuthError(
@@ -75,9 +73,8 @@ async function verifyPayment({ paymentId, orderId, signature }) {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
     body: JSON.stringify({
-      razorpay_payment_id: paymentId,
-      razorpay_order_id: orderId,
-      razorpay_signature: signature,
+      dodo_payment_id: paymentId,
+      dodo_order_id: orderId,
     }),
   });
   const body = await res.json().catch(() => ({}));
@@ -116,8 +113,8 @@ async function reloadEntitlement() {
  * Verify a checkout response and grant access. Throws unless the refreshed
  * profile really reports full access.
  */
-export async function activatePaidAccess({ paymentId, orderId, signature }) {
-  const payment = { paymentId, orderId, signature };
+export async function activatePaidAccess({ paymentId, orderId }) {
+  const payment = { paymentId, orderId };
   rememberPendingPayment(payment);
   await verifyPayment(payment);
 
@@ -162,7 +159,7 @@ export async function retryPendingPayment() {
 
 /**
  * Recover a purchase that was captured but never activated. The server asks
- * Razorpay for a captured ₹199 payment on the signed-in email, so no payment id
+ * Dodo for a captured ₹199 payment on the signed-in account, so no payment id
  * is needed from the student.
  */
 export async function claimPurchase() {
@@ -213,7 +210,7 @@ export async function recoverPurchase() {
 /**
  * One automatic recovery attempt per account. A student whose payment was
  * captured before this fix should not have to hunt for a button; the first
- * boot after signing in checks Razorpay once and restores access if a matching
+ * boot after signing in checks Dodo once and restores access if a matching
  * captured payment exists. A normal free student gets a quiet 404 and is not
  * checked again on this browser.
  */

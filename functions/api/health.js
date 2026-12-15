@@ -21,8 +21,7 @@ async function check(env) {
   const anon = env.PADHLE_SUPABASE_ANON_KEY;
   const out = {
     env: {
-      razorpayKeyId: Boolean(env.RAZORPAY_KEY_ID),
-      razorpayKeySecret: Boolean(env.RAZORPAY_KEY_SECRET),
+      dodoPaymentsApiKey: Boolean(env.DODO_PAYMENTS_API_KEY),
       supabaseUrl: Boolean(url),
       supabaseAnonKey: Boolean(anon),
       supabaseServiceKey: Boolean(env.PADHLE_SUPABASE_SERVICE_KEY),
@@ -44,19 +43,20 @@ async function check(env) {
     out.services.supabase = "error:not-configured";
   }
 
-  // Check Razorpay reachability
-  if (env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET) {
+  // Check Dodo Payments reachability
+  if (env.DODO_PAYMENTS_API_KEY) {
     try {
-      const basic = btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`);
-      const res = await fetch("https://api.razorpay.com/v1/payments?count=1", {
-        headers: { Authorization: `Basic ${basic}` },
+      const environment = env.DODO_PAYMENTS_ENVIRONMENT || "test_mode";
+      const baseUrl = environment === "live_mode" ? "https://live.dodopayments.com" : "https://test.dodopayments.com";
+      const res = await fetch(`${baseUrl}/payments?count=1`, {
+        headers: { Authorization: `Bearer ${env.DODO_PAYMENTS_API_KEY}` },
       });
-      out.services.razorpay = res.ok ? "ok" : `error:${res.status}`;
+      out.services.dodo = res.ok ? "ok" : `error:${res.status}`;
     } catch {
-      out.services.razorpay = "error:unreachable";
+      out.services.dodo = "error:unreachable";
     }
   } else {
-    out.services.razorpay = "error:not-configured";
+    out.services.dodo = "error:not-configured";
   }
 
   return out;

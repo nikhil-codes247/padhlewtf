@@ -151,7 +151,7 @@ function planPanel(ctx) {
     </section>`;
   }
 
-  const buyButton = !config.razorpayKeyId
+  const buyButton = !config.dodoPaymentsApiKey
     ? `<button class="btn" type="button" disabled>Payments not configured</button>`
     : `<button class="btn primary" type="button" data-plan-pay>Buy full access — ₹199</button>`;
 
@@ -167,13 +167,13 @@ function planPanel(ctx) {
         <button class="btn ghost sm" type="button" data-plan-restore>Already paid? Restore access</button>
       </div>
     </div>
-    <p class="small muted mt-4" style="margin:0">Powered by Razorpay. Your card details are handled by Razorpay; PADHLE.WTF never sees them.</p>
+    <p class="small muted mt-4" style="margin:0">Powered by Dodo Payments. Your card details are handled by Dodo; PADHLE.WTF never sees them.</p>
     <p class="small muted mt-2">Payment or invoice questions? Email <b>billing@padhle.wtf</b>.</p>
   </section>`;
 }
 
 async function handlePay(ctx) {
-  if (!config.razorpayKeyId) {
+  if (!config.dodoPaymentsApiKey) {
     toast("Payments are not configured on this deployment.", "err");
     return;
   }
@@ -216,7 +216,7 @@ export default {
       restore.addEventListener("click", async () => {
         const prev = restore.textContent;
         restore.disabled = true;
-        restore.textContent = "Checking Razorpay…";
+        restore.textContent = "Restoring access…";
         try {
           await claimPurchase();
           ctx.rerender();
