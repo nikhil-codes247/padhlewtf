@@ -23,7 +23,7 @@
  * Environment variables (set in Cloudflare dashboard):
  *   DODO_PAYMENTS_WEBHOOK_KEY
  *   DODO_PAYMENTS_API_KEY
- *   DODO_PAYMENTS_ENVIRONMENT      (test_mode | live_mode; keep test_mode)
+ *   DODO_PAYMENTS_ENVIRONMENT      (test_mode | live_mode)
  *   PADHLE_SUPABASE_URL
  *   PADHLE_SUPABASE_ANON_KEY
  *   PADHLE_SUPABASE_SERVICE_KEY    (required for the ledger + profile grant)

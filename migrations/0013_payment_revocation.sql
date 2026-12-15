@@ -11,7 +11,7 @@
 --
 -- Apply in the Supabase SQL Editor after 0012_dodo_payments.sql, then deploy.
 --
--- Environment: TEST MODE
+-- Environment: test_mode or live_mode (set via DODO_PAYMENTS_ENVIRONMENT)
 
 -- Revocation audit trail. Null means the grant is still in force.
 alter table public.payment_grants add column if not exists revoked_at timestamptz;

@@ -62,9 +62,9 @@ Click **Save and Deploy**.
 
 | Variable | Value | Environment |
 |---|---|---|
-| `DODO_PAYMENTS_API_KEY` | `sk_test_<your-test-api-key>` | Production |
+| `DODO_PAYMENTS_API_KEY` | `sk_test_<your-test-api-key>` or `dodo_live_<your-live-key>` | Production |
 | `DODO_PAYMENTS_WEBHOOK_KEY` | `whsec_<your-webhook-secret>` | Production |
-| `DODO_PAYMENTS_ENVIRONMENT` | `test_mode` | Production |
+| `DODO_PAYMENTS_ENVIRONMENT` | `test_mode` or `live_mode` | Production |
 | `DODO_PRODUCT_ID` | `pdt_<your-dodo-product-id>` | Production |
 | `PADHLE_SUPABASE_URL` | `https://<your-project-ref>.supabase.co` | Production |
 | `PADHLE_SUPABASE_ANON_KEY` | `sb_publishable_<your-anon-key>` | Production |
@@ -133,11 +133,13 @@ verified payment backs it.
 2. Sign up / sign in and complete the onboarding tour
 3. Go to **Account**
 4. You'll see **"Buy full access — ₹199"** (only shown after onboarding finishes)
-5. Click it, complete the **Dodo Payments test-mode** checkout
+5. Click it, complete the **Dodo Payments** checkout (test-mode by default;
+   set `DODO_PAYMENTS_ENVIRONMENT=live_mode` for real money)
 6. Dodo redirects you back to `/?payment_id=…&status=succeeded`; the server verifies the payment and the panel flips to **"Full access until 10 March 2027"**
 
 Test mode moves no real money. Use Dodo's test payment details from the
-dashboard (Test mode → any success test card/UPI). The webhook
+dashboard (Test mode → any success test card/UPI). In live mode the checkout
+charges real money. The webhook
 (`https://padhle.wtf/api/dodo-webhook`) also grants access independently of the
 redirect, so closing the tab after paying still unlocks the account.
 

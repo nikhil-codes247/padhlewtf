@@ -5,8 +5,8 @@
  * Runs on Cloudflare's edge — DODO_PAYMENTS_API_KEY never reaches the browser.
  *
  * Environment variables (set in Cloudflare dashboard):
- *   DODO_PAYMENTS_API_KEY          (test-mode secret key)
- *   DODO_PAYMENTS_ENVIRONMENT      (test_mode | live_mode; keep test_mode)
+ *   DODO_PAYMENTS_API_KEY          (Dodo secret key; sk_test_… for test, dodo_live_… for live)
+ *   DODO_PAYMENTS_ENVIRONMENT      (test_mode | live_mode)
  *   DODO_PRODUCT_ID                (pdt_… for the Padhle.wtf ₹199 product)
  *   PADHLE_SUPABASE_URL
  *   PADHLE_SUPABASE_ANON_KEY

@@ -5,7 +5,7 @@
 --
 -- Run this in your Supabase SQL Editor before deploying the Dodo integration.
 --
--- Environment: TEST MODE
+-- Environment: test_mode or live_mode (set via DODO_PAYMENTS_ENVIRONMENT)
 
 -- Idempotency ledger: prevents double-granting for the same payment.
 -- Before granting full access, grant.js checks whether a row already exists
