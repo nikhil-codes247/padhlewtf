@@ -9,10 +9,10 @@
  * The structure is fetched from Supabase (`curriculum_chapters` +
  * `curriculum_nodes`, seeded once by the deployment).
  */
-import { esc, fmtNum } from "../dom.js?v=pyqrun";
-import { chip, sectionCard } from "../components.js?v=pyqrun";
-import { visibleIds } from "../selection.js?v=pyqrun";
-import { selectRows } from "../../core/supabase.js?v=pyqrun";
+import { esc, fmtNum } from "../dom.js?v=pyqrun2";
+import { chip, sectionCard } from "../components.js?v=pyqrun2";
+import { visibleIds } from "../selection.js?v=pyqrun2";
+import { selectRows } from "../../core/supabase.js?v=pyqrun2";
 
 const SCOPE_LABEL = { optional: "not in board paper", internal: "formative / practical" };
 

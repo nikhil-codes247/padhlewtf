@@ -8,10 +8,10 @@
  * integration test counts `#nav > a` (eleven items), so grouping is expressed
  * with data attributes and CSS separators rather than wrapper elements.
  */
-import { esc } from "./dom.js?v=pyqrun";
-import { store } from "../core/store.js?v=pyqrun";
-import { todayISO } from "../core/dates.js?v=pyqrun";
-import { parseHash } from "./app-router.js?v=pyqrun";
+import { esc } from "./dom.js?v=pyqrun2";
+import { store } from "../core/store.js?v=pyqrun2";
+import { todayISO } from "../core/dates.js?v=pyqrun2";
+import { parseHash } from "./app-router.js?v=pyqrun2";
 
 export const NAV = [
   { hash: "#/dashboard", label: "Dashboard", ico: "◧", routes: ["dashboard"], group: "Overview" },

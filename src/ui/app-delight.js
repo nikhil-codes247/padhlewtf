@@ -9,8 +9,8 @@
  * Motion is opt-in: with reduced motion enabled the same moment is announced
  * by a toast instead of confetti.
  */
-import { store } from "../core/store.js?v=pyqrun";
-import { toast } from "./app-toasts.js?v=pyqrun";
+import { store } from "../core/store.js?v=pyqrun2";
+import { toast } from "./app-toasts.js?v=pyqrun2";
 
 const CONFETTI_COLOURS = [
   "var(--ll-sticky-yellow)",

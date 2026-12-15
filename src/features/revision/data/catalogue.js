@@ -10,8 +10,8 @@
  * this module only reads.
  */
 
-import { callRpc } from "../../../core/supabase.js?v=pyqrun";
-import { listFlashcards, listQuestions } from "./repository.js?v=pyqrun";
+import { callRpc } from "../../../core/supabase.js?v=pyqrun2";
+import { listFlashcards, listQuestions } from "./repository.js?v=pyqrun2";
 
 let indexCache = null;
 let indexLoadedAt = 0;

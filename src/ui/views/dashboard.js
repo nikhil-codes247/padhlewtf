@@ -1,14 +1,14 @@
-import { esc, fmtNum, fmtPct, sum, pluralise } from "../dom.js?v=pyqrun";
-import { bar, chip, emptyState, metricCard, meter, questBoard, sectionCard, subjectMark, deadlineChip, priorityChip } from "../components.js?v=pyqrun";
-import { donut, legend, barChart, hBars } from "../charts.js?v=pyqrun";
-import { fmtDuration, fmtShort, addDays, diffDays, relative } from "../../core/dates.js?v=pyqrun";
+import { esc, fmtNum, fmtPct, sum, pluralise } from "../dom.js?v=pyqrun2";
+import { bar, chip, emptyState, metricCard, meter, questBoard, sectionCard, subjectMark, deadlineChip, priorityChip } from "../components.js?v=pyqrun2";
+import { donut, legend, barChart, hBars } from "../charts.js?v=pyqrun2";
+import { fmtDuration, fmtShort, addDays, diffDays, relative } from "../../core/dates.js?v=pyqrun2";
 import {
   currentSelection, scopedScopes, scopedTime, visibleChapters,
   filterBySubject, taskSubjectId, revisionSubjectId, isVisibleSubject,
-} from "../selection.js?v=pyqrun";
-import { getExams } from "../../core/boardExams.js?v=pyqrun";
-import { inkUnderline } from "../ink.js?v=pyqrun";
-import { mascotBubble } from "../mascot.js?v=pyqrun";
+} from "../selection.js?v=pyqrun2";
+import { getExams } from "../../core/boardExams.js?v=pyqrun2";
+import { inkUnderline } from "../ink.js?v=pyqrun2";
+import { mascotBubble } from "../mascot.js?v=pyqrun2";
 
 const ACTIVITY_COLOR = { learn: "var(--accent)", practice: "var(--accent-2)", revision: "var(--warn)", doubt: "var(--bad)" };
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];

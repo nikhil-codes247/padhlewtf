@@ -1,8 +1,8 @@
-import { esc, fmtPct, groupBy } from "../dom.js?v=pyqrun";
-import { emptyState, sectionCard, table, deadlineChip } from "../components.js?v=pyqrun";
-import { chapterFiltersHtml, chapterRow, filterChapters, scopeNote, subjectSummary } from "./_shared.js?v=pyqrun";
-import { fmtDuration, fmtShort } from "../../core/dates.js?v=pyqrun";
-import { isVisibleSubject } from "../selection.js?v=pyqrun";
+import { esc, fmtPct, groupBy } from "../dom.js?v=pyqrun2";
+import { emptyState, sectionCard, table, deadlineChip } from "../components.js?v=pyqrun2";
+import { chapterFiltersHtml, chapterRow, filterChapters, scopeNote, subjectSummary } from "./_shared.js?v=pyqrun2";
+import { fmtDuration, fmtShort } from "../../core/dates.js?v=pyqrun2";
+import { isVisibleSubject } from "../selection.js?v=pyqrun2";
 
 function outsideSelection() {
   return emptyState({

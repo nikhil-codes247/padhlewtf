@@ -9,14 +9,14 @@
  * router, tests and keyboard shortcuts (#nav, #main, #global-search, …) never
  * move.
  */
-import { esc, debounce } from "./dom.js?v=pyqrun";
-import { brand, TAGLINE } from "../core/branding.js?v=pyqrun";
-import { account, isSignedIn, hasProfile, hasSelection, accountUsername, accountEmail } from "../core/account.js?v=pyqrun";
-import { store } from "../core/store.js?v=pyqrun";
-import { renderNav } from "./app-nav.js?v=pyqrun";
-import { shell, ui } from "./app-state.js?v=pyqrun";
-import { inkUnderline } from "./ink.js?v=pyqrun";
-import { bootDoodles } from "./boot-doodles.js?v=pyqrun";
+import { esc, debounce } from "./dom.js?v=pyqrun2";
+import { brand, TAGLINE } from "../core/branding.js?v=pyqrun2";
+import { account, isSignedIn, hasProfile, hasSelection, accountUsername, accountEmail } from "../core/account.js?v=pyqrun2";
+import { store } from "../core/store.js?v=pyqrun2";
+import { renderNav } from "./app-nav.js?v=pyqrun2";
+import { shell, ui } from "./app-state.js?v=pyqrun2";
+import { inkUnderline } from "./ink.js?v=pyqrun2";
+import { bootDoodles } from "./boot-doodles.js?v=pyqrun2";
 
 const PUBLIC_ROUTES = new Set(["welcome", "login", "signup"]);
 const SETUP_ROUTES = new Set(["set-username", "choose-subjects"]);

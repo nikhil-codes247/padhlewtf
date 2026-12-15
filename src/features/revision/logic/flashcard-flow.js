@@ -6,9 +6,9 @@
  * Pure logic — no DOM, no framework. Can be unit-tested independently.
  */
 
-import { makeFlashcardProgress, makeFlashcardSession } from "../data/models.js?v=pyqrun";
-import { upsertFlashcardProgress, saveFlashcardSession } from "../data/repository.js?v=pyqrun";
-import { currentUser } from "../../../core/supabase.js?v=pyqrun";
+import { makeFlashcardProgress, makeFlashcardSession } from "../data/models.js?v=pyqrun2";
+import { upsertFlashcardProgress, saveFlashcardSession } from "../data/repository.js?v=pyqrun2";
+import { currentUser } from "../../../core/supabase.js?v=pyqrun2";
 
 const ACTIONS = { KNOW_IT: "knowIt", NEED_PRACTICE: "needPractice", MARK_REVIEW: "markReview" };
 

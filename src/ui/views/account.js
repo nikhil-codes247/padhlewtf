@@ -4,15 +4,15 @@
  * Shows the student's identity, the subjects they chose, and a plain-language
  * summary of what is stored against their account.
  */
-import { esc } from "../dom.js?v=pyqrun";
-import { chip, metricCard } from "../components.js?v=pyqrun";
-import { account, accountEmail } from "../../core/account.js?v=pyqrun";
-import { config } from "../../core/config.js?v=pyqrun";
-import { claimPurchase } from "../../core/entitlement.js?v=pyqrun";
-import { startCheckout } from "../checkout.js?v=pyqrun";
-import { CORE_SUBJECT_IDS, selectionSubjectIds } from "../../core/subjects.js?v=pyqrun";
-import { toast } from "../app-toasts.js?v=pyqrun";
-import { shell } from "../app-state.js?v=pyqrun";
+import { esc } from "../dom.js?v=pyqrun2";
+import { chip, metricCard } from "../components.js?v=pyqrun2";
+import { account, accountEmail } from "../../core/account.js?v=pyqrun2";
+import { config } from "../../core/config.js?v=pyqrun2";
+import { claimPurchase } from "../../core/entitlement.js?v=pyqrun2";
+import { startCheckout } from "../checkout.js?v=pyqrun2";
+import { CORE_SUBJECT_IDS, selectionSubjectIds } from "../../core/subjects.js?v=pyqrun2";
+import { toast } from "../app-toasts.js?v=pyqrun2";
+import { shell } from "../app-state.js?v=pyqrun2";
 
 function supabasePanel(ctx) {
   const store = ctx.store;

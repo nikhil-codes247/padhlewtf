@@ -1,8 +1,8 @@
-import { esc, fmtNum, attrs } from "../dom.js?v=pyqrun";
-import { chip, emptyState, metricCard, sectionCard, table } from "../components.js?v=pyqrun";
-import { noteCard } from "./_shared.js?v=pyqrun";
-import { fmtShort, diffDays } from "../../core/dates.js?v=pyqrun";
-import { filterBySubject, visibleSubjects } from "../selection.js?v=pyqrun";
+import { esc, fmtNum, attrs } from "../dom.js?v=pyqrun2";
+import { chip, emptyState, metricCard, sectionCard, table } from "../components.js?v=pyqrun2";
+import { noteCard } from "./_shared.js?v=pyqrun2";
+import { fmtShort, diffDays } from "../../core/dates.js?v=pyqrun2";
+import { filterBySubject, visibleSubjects } from "../selection.js?v=pyqrun2";
 
 const KINDS = [
   { value: "all", label: "Everything" },

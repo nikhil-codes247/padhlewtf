@@ -10,10 +10,10 @@
  * Frequency describes papers already read — it is never presented as a prediction,
  * and where there is no per-question data the page says so.
  */
-import { esc, fmtNum } from "../dom.js?v=pyqrun";
-import { chip, sectionCard } from "../components.js?v=pyqrun";
-import { FREQUENCY_LABEL } from "../../core/constants.js?v=pyqrun";
-import { selectRows } from "../../core/supabase.js?v=pyqrun";
+import { esc, fmtNum } from "../dom.js?v=pyqrun2";
+import { chip, sectionCard } from "../components.js?v=pyqrun2";
+import { FREQUENCY_LABEL } from "../../core/constants.js?v=pyqrun2";
+import { selectRows } from "../../core/supabase.js?v=pyqrun2";
 
 const cache = new Map();
 
@@ -156,23 +156,27 @@ export default {
   id: "pyq",
   title: "PYQ Insights",
   render(ctx) {
-    return `<div id="pyq-body">${sectionCard({
-      title: "Previous-year question insights",
-      subtitle: "Loading subjects…",
-      body: `<div class="coming-soon mt-3 mb-4" style="border:1px dashed var(--accent);border-radius:16px;padding:12px 16px;background:rgba(255,255,255,0.03);overflow:hidden;">
-  <div class="running-banner">
-    <span style="color:var(--accent);font-weight:700;margin-right:20px;">🔥 PYQ Insights dropping soon fr fr ✨</span>
-    <span style="color:var(--accent);font-weight:700;margin-right:20px;">chapter-wise frequency, topic stats, question mapping — we're cooking it up bestie</span>
-    <span style="color:var(--accent);font-weight:700;margin-right:20px;">stay tuned, it lands hot ☕</span>
-    <span style="color:var(--accent);font-weight:700;margin-right:20px;">nothing you saved is lost 🤝</span>
-    <span style="color:var(--accent);font-weight:700;margin-right:40px;">✦ ✦ ✦</span>
-  </div>
-</div>`,
-    })}<section class="card"><p class="small muted" style="margin:0">The past-paper library indexes board papers by subject and chapter. Tap any subject below to load its papers and topic statistics on demand.</p></section></div>`;
+    return `<div id="pyq-body">
+      <!-- Constant coming-soon banner at the top of the PYQ tab -->
+      <div class="coming-soon mt-3 mb-4" style="border:1px dashed var(--accent);border-radius:16px;padding:12px 16px;background:rgba(255,255,255,0.03);overflow:hidden;">
+        <div class="running-banner">
+          <span style="color:var(--accent);font-weight:700;margin-right:20px;">🔥 PYQ Insights dropping soon fr fr ✨</span>
+          <span style="color:var(--accent);font-weight:700;margin-right:20px;">chapter-wise frequency, topic stats, question mapping — we're cooking it up bestie</span>
+          <span style="color:var(--accent);font-weight:700;margin-right:20px;">stay tuned, it lands hot ☕</span>
+          <span style="color:var(--accent);font-weight:700;margin-right:20px;">nothing you saved is lost 🤝</span>
+          <span style="color:var(--accent);font-weight:700;margin-right:40px;">✦ ✦ ✦</span>
+        </div>
+      </div>
+      <div id="pyq-content">${sectionCard({
+        title: "Previous-year question insights",
+        subtitle: "Loading subjects…",
+        body: `<p class="small muted" style="margin:0">Loading your past-paper subjects…</p>`,
+      })}</div>
+    </div>`;
   },
   async mount(ctx) {
-    const body = document.getElementById("pyq-body");
-    if (!body) return;
+    const content = document.getElementById("pyq-content");
+    if (!content) return;
 
     try {
       const meta = await loadLibraryMeta();
@@ -188,7 +192,7 @@ export default {
       }
 
       if (!bySubject.length) {
-        body.innerHTML = `${sectionCard({
+        content.innerHTML = `${sectionCard({
           title: "Past-paper library",
           subtitle: "Not available",
           body: `<p class="small muted">There are no past-paper subjects for your selection yet.</p>`,
@@ -217,10 +221,10 @@ export default {
         return subjectPlaceholder(nameObj, count);
       }).join("");
 
-      body.innerHTML = head + `<section class="card"><div class="stack gap-3">${subjectList}</div></section>`;
+      content.innerHTML = head + `<section class="card"><div class="stack gap-3">${subjectList}</div></section>`;
 
       // Wire lazy loading per subject
-      body.querySelectorAll('details[data-subject-slug]').forEach((details) => {
+      content.querySelectorAll('details[data-subject-slug]').forEach((details) => {
         if (details.dataset.pyqWired) return;
         details.dataset.pyqWired = "1";
         details.addEventListener("toggle", async () => {
@@ -229,8 +233,8 @@ export default {
           if (pending.has(subjectSlug)) return;
           pending.set(subjectSlug, true);
 
-          const content = details.querySelector(".pyq-subject-content");
-          if (!content) return;
+          const subjectContent = details.querySelector(".pyq-subject-content");
+          if (!subjectContent) return;
 
           try {
             const data = await loadSubjectPyq(subjectSlug);
@@ -243,7 +247,7 @@ export default {
             );
           } catch (err) {
             console.error("[padhle] pyq subject load", err);
-            content.innerHTML = `<p class="small muted mt-3">Could not load past papers for this subject.</p>`;
+            subjectContent.innerHTML = `<p class="small muted mt-3">Could not load past papers for this subject.</p>`;
           } finally {
             pending.delete(subjectSlug);
           }
@@ -251,7 +255,7 @@ export default {
       });
     } catch (err) {
       console.error("[padhle] pyq insights", err);
-      body.innerHTML = `${sectionCard({
+      content.innerHTML = `${sectionCard({
         title: "Past-paper library",
         subtitle: "Could not load",
         body: `<p class="small muted">The past-paper insights could not be loaded. Everything else in the app is unaffected.</p>`,

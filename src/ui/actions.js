@@ -3,28 +3,28 @@
  * Views declare intent with `data-act`; this module owns the behaviour, so the
  * views stay declarative and there is exactly one code path per action.
  */
-import { esc, option } from "./dom.js?v=pyqrun";
-import { store } from "../core/store.js?v=pyqrun";
-import { exportBundle, validateBundle, downloadJson, downloadCsv, readJsonFile } from "../core/exportimport.js?v=pyqrun";
-import { todayISO, fmtShort, fmtDuration } from "../core/dates.js?v=pyqrun";
-import { PRIORITIES, ACTIVITIES } from "../core/validate.js?v=pyqrun";
-import { isNative } from "../core/native.js?v=pyqrun";
+import { esc, option } from "./dom.js?v=pyqrun2";
+import { store } from "../core/store.js?v=pyqrun2";
+import { exportBundle, validateBundle, downloadJson, downloadCsv, readJsonFile } from "../core/exportimport.js?v=pyqrun2";
+import { todayISO, fmtShort, fmtDuration } from "../core/dates.js?v=pyqrun2";
+import { PRIORITIES, ACTIVITIES } from "../core/validate.js?v=pyqrun2";
+import { isNative } from "../core/native.js?v=pyqrun2";
 import {
   syncTimerAlarm, syncDailyReminder, clearTimerEndAlarm,
   requestReminderPermission, sendTestReminder,
-} from "../core/reminders.js?v=pyqrun";
-import { buildShareCard, shareCardKinds } from "../core/shareCard.js?v=pyqrun";
-import { renderCardPng, renderCardGif } from "./shareRender.js?v=pyqrun";
-import { onboardingSteps, readProfileStep } from "./onboarding.js?v=pyqrun";
-import { startCheckout } from "./checkout.js?v=pyqrun";
+} from "../core/reminders.js?v=pyqrun2";
+import { buildShareCard, shareCardKinds } from "../core/shareCard.js?v=pyqrun2";
+import { renderCardPng, renderCardGif } from "./shareRender.js?v=pyqrun2";
+import { onboardingSteps, readProfileStep } from "./onboarding.js?v=pyqrun2";
+import { startCheckout } from "./checkout.js?v=pyqrun2";
 import {
   signUpAccount, signInAccount, signInWithGoogleOAuth, signOutAccount, createProfile,
   hasProfile, initAccount, setPendingEmail, clearPendingEmail,
   validateUsername, checkUsernameAvailability, resetAccountData, deleteAccount,
   isSignedIn, account, resetPassword,
-} from "../core/account.js?v=pyqrun";
-import { validateSubjectChoice, CORE_SUBJECT_IDS } from "../core/subjects.js?v=pyqrun";
-import { currentSelection, saveSelection } from "./selection.js?v=pyqrun";
+} from "../core/account.js?v=pyqrun2";
+import { validateSubjectChoice, CORE_SUBJECT_IDS } from "../core/subjects.js?v=pyqrun2";
+import { currentSelection, saveSelection } from "./selection.js?v=pyqrun2";
 
 /** Write a form-level error where the view provided a slot for it. */
 function formError(form, message) {

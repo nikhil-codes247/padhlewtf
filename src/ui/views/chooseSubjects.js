@@ -12,12 +12,12 @@
  *
  * The choice is saved to the student's own account rows in Supabase.
  */
-import { esc } from "../dom.js?v=pyqrun";
-import { subjectMark } from "../components.js?v=pyqrun";
-import { account, isSignedIn } from "../../core/account.js?v=pyqrun";
-import { ALL_SUBJECT_IDS, SUBJECT_MIN } from "../../core/subjects.js?v=pyqrun";
-import { subjectMeta } from "../../core/subjectCatalog.js?v=pyqrun";
-import { currentSelection } from "../selection.js?v=pyqrun";
+import { esc } from "../dom.js?v=pyqrun2";
+import { subjectMark } from "../components.js?v=pyqrun2";
+import { account, isSignedIn } from "../../core/account.js?v=pyqrun2";
+import { ALL_SUBJECT_IDS, SUBJECT_MIN } from "../../core/subjects.js?v=pyqrun2";
+import { subjectMeta } from "../../core/subjectCatalog.js?v=pyqrun2";
+import { currentSelection } from "../selection.js?v=pyqrun2";
 
 /**
  * One subject card.

@@ -6,10 +6,10 @@
  * aggregate would need a shared backend; until one exists the page says so
  * rather than fabricating a number.
  */
-import { esc } from "../dom.js?v=pyqrun";
-import { chip, sectionCard } from "../components.js?v=pyqrun";
-import { ROADMAP_ITEMS, STATUS_LABEL, STATUS_ORDER, STATUS_TONE } from "../../data/roadmap.js?v=pyqrun";
-import { EXCITEMENT_OPTIONS, summariseVotes, optionPercent } from "../../core/excitement.js?v=pyqrun";
+import { esc } from "../dom.js?v=pyqrun2";
+import { chip, sectionCard } from "../components.js?v=pyqrun2";
+import { ROADMAP_ITEMS, STATUS_LABEL, STATUS_ORDER, STATUS_TONE } from "../../data/roadmap.js?v=pyqrun2";
+import { EXCITEMENT_OPTIONS, summariseVotes, optionPercent } from "../../core/excitement.js?v=pyqrun2";
 
 function pollSection(ctx) {
   const s = ctx.store.state.settings;

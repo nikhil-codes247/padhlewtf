@@ -1,10 +1,10 @@
-import { esc, sum } from "../dom.js?v=pyqrun";
-import { bar, sectionCard, subjectMark } from "../components.js?v=pyqrun";
-import { fmtDuration, fmtShort, monthGrid, monthName, weekdayName } from "../../core/dates.js?v=pyqrun";
+import { esc, sum } from "../dom.js?v=pyqrun2";
+import { bar, sectionCard, subjectMark } from "../components.js?v=pyqrun2";
+import { fmtDuration, fmtShort, monthGrid, monthName, weekdayName } from "../../core/dates.js?v=pyqrun2";
 import {
   scopedTime, filterBySubject, taskSubjectId, isVisibleSubject,
-} from "../selection.js?v=pyqrun";
-import { getExams } from "../../core/boardExams.js?v=pyqrun";
+} from "../selection.js?v=pyqrun2";
+import { getExams } from "../../core/boardExams.js?v=pyqrun2";
 
 const DOW = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 

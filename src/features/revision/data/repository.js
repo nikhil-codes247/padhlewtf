@@ -17,9 +17,9 @@
 
 import {
   selectRows, upsertRows, deleteRows, currentUser,
-} from "../../../core/supabase.js?v=pyqrun";
-import { config } from "../../../core/config.js?v=pyqrun";
-import { normalizeDifficulty } from "./models.js?v=pyqrun";
+} from "../../../core/supabase.js?v=pyqrun2";
+import { config } from "../../../core/config.js?v=pyqrun2";
+import { normalizeDifficulty } from "./models.js?v=pyqrun2";
 
 /* --------------------------------------------------------------- helpers --- */
 

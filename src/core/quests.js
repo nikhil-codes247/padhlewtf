@@ -9,8 +9,8 @@
  *
  * Pure and DOM-free, so it is unit-testable in plain Node.
  */
-import { QUEST_XP, WEEK_QUEST_TARGETS, STREAK_MIN_MINUTES } from "./constants.js?v=pyqrun";
-import { qualifiesForStreak } from "./streak.js?v=pyqrun";
+import { QUEST_XP, WEEK_QUEST_TARGETS, STREAK_MIN_MINUTES } from "./constants.js?v=pyqrun2";
+import { qualifiesForStreak } from "./streak.js?v=pyqrun2";
 
 const addDays = (iso, n) => {
   if (!iso) return null;

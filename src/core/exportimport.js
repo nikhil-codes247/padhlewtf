@@ -73,7 +73,7 @@ export function bundleToStoreMap(bundle) {
 }
 
 /* ----------------------------------------------------- browser / native io -- */
-import { saveTextFile } from "./native.js?v=pyqrun";
+import { saveTextFile } from "./native.js?v=pyqrun2";
 
 /**
  * Saves the bundle as a file.

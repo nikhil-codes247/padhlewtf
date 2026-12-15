@@ -1,7 +1,7 @@
 /** _shared.js — pieces used by the syllabus, subject and chapter views. */
-import { esc, fmtPct, sum } from "../dom.js?v=pyqrun";
-import { bar, chip, deadlineChip, priorityChip, scopeChip, statusChip, tagChips, tierChip, iconBtn } from "../components.js?v=pyqrun";
-import { fmtDuration, fmtShort } from "../../core/dates.js?v=pyqrun";
+import { esc, fmtPct, sum } from "../dom.js?v=pyqrun2";
+import { bar, chip, deadlineChip, priorityChip, scopeChip, statusChip, tagChips, tierChip, iconBtn } from "../components.js?v=pyqrun2";
+import { fmtDuration, fmtShort } from "../../core/dates.js?v=pyqrun2";
 
 export const SORTS = [
   { value: "order", label: "Syllabus order" },

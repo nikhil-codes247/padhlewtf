@@ -13,7 +13,7 @@
  * upstream failures) so a brief spike doesn't permanently fail a user's action.
  *
  * Usage:
- *   import { enqueue } from "./requestQueue.js?v=pyqrun";
+ *   import { enqueue } from "./requestQueue.js?v=pyqrun2";
  *   await enqueue(() => fetchJson(url, opts));
  */
 

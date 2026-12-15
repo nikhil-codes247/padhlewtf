@@ -10,72 +10,72 @@
  * modules, wires them together in main(), and exports renderRoute for use by
  * split-out modules (clocks, events, shells).
  */
-import { store } from "./core/store.js?v=pyqrun";
-import { todayISO } from "./core/dates.js?v=pyqrun";
-import { esc, h } from "./ui/dom.js?v=pyqrun";
-import { ACTIONS } from "./ui/actions.js?v=pyqrun";
+import { store } from "./core/store.js?v=pyqrun2";
+import { todayISO } from "./core/dates.js?v=pyqrun2";
+import { esc, h } from "./ui/dom.js?v=pyqrun2";
+import { ACTIONS } from "./ui/actions.js?v=pyqrun2";
 Object.assign(ACTIONS, FlashcardActions.ACTIONS, QuestionActions.ACTIONS, BoardExamActions);
-import { brand, TAGLINE } from "./core/branding.js?v=pyqrun";
-import { nativeTheme } from "./core/native.js?v=pyqrun";
+import { brand, TAGLINE } from "./core/branding.js?v=pyqrun2";
+import { nativeTheme } from "./core/native.js?v=pyqrun2";
 import {
   account, initAccount, isSignedIn, subscribeAccount, hasPaidAccess, signOutAccount,
-} from "./core/account.js?v=pyqrun";
-import { isPaidRoute } from "./ui/app-router.js?v=pyqrun";
-import { recoverPurchase, completeCheckoutReturn, verifyEntitlement } from "./core/entitlement.js?v=pyqrun";
-import { getOAuthError } from "./core/supabase.js?v=pyqrun";
-import { startCheckout } from "./ui/checkout.js?v=pyqrun";
+} from "./core/account.js?v=pyqrun2";
+import { isPaidRoute } from "./ui/app-router.js?v=pyqrun2";
+import { recoverPurchase, completeCheckoutReturn, verifyEntitlement } from "./core/entitlement.js?v=pyqrun2";
+import { getOAuthError } from "./core/supabase.js?v=pyqrun2";
+import { startCheckout } from "./ui/checkout.js?v=pyqrun2";
 /* ------------------------------------------------------------- views --- */
-import dashboardView from "./ui/views/dashboard.js?v=pyqrun";
-import syllabusView from "./ui/views/syllabus.js?v=pyqrun";
-import curriculumView from "./ui/views/curriculum.js?v=pyqrun";
-import subjectView from "./ui/views/subject.js?v=pyqrun";
-import chapterView from "./ui/views/chapter.js?v=pyqrun";
-import plannerView from "./ui/views/planner.js?v=pyqrun";
-import timerView from "./ui/views/timer.js?v=pyqrun";
-import FlashcardsView from "./features/revision/ui/flashcards-view.js?v=pyqrun";
-import QuestionsView from "./features/revision/ui/questions-view.js?v=pyqrun";
-import * as FlashcardActions from "./features/revision/ui/flashcards-view.js?v=pyqrun";
-import * as QuestionActions from "./features/revision/ui/questions-view.js?v=pyqrun";
-import revisionView from "./ui/views/revision.js?v=pyqrun";
-import analyticsView from "./ui/views/analytics.js?v=pyqrun";
-import calendarView from "./ui/views/calendar.js?v=pyqrun";
-import settingsView from "./ui/views/settings.js?v=pyqrun";
-import searchView from "./ui/views/search.js?v=pyqrun";
-import profileView from "./ui/views/profile.js?v=pyqrun";
-import pyqView from "./ui/views/pyq.js?v=pyqrun";
-import roadmapView from "./ui/views/roadmap.js?v=pyqrun";
-import accountView from "./ui/views/account.js?v=pyqrun";
-import welcomeView from "./ui/views/welcome.js?v=pyqrun";
-import authView from "./ui/views/auth.js?v=pyqrun";
-import usernameView from "./ui/views/username.js?v=pyqrun";
-import chooseSubjectsView from "./ui/views/chooseSubjects.js?v=pyqrun";
-import privacyView from "./ui/views/privacy.js?v=pyqrun";
-import termsView from "./ui/views/terms.js?v=pyqrun";
-import siteNoticeView from "./ui/views/site-notice.js?v=pyqrun";
-import boardExamsView, { BoardExamActions } from "./ui/views/boardExams.js?v=pyqrun";
-import { renderOnboarding } from "./ui/onboarding.js?v=pyqrun";
-import notesView from "./ui/views/notes.js?v=pyqrun";
+import dashboardView from "./ui/views/dashboard.js?v=pyqrun2";
+import syllabusView from "./ui/views/syllabus.js?v=pyqrun2";
+import curriculumView from "./ui/views/curriculum.js?v=pyqrun2";
+import subjectView from "./ui/views/subject.js?v=pyqrun2";
+import chapterView from "./ui/views/chapter.js?v=pyqrun2";
+import plannerView from "./ui/views/planner.js?v=pyqrun2";
+import timerView from "./ui/views/timer.js?v=pyqrun2";
+import FlashcardsView from "./features/revision/ui/flashcards-view.js?v=pyqrun2";
+import QuestionsView from "./features/revision/ui/questions-view.js?v=pyqrun2";
+import * as FlashcardActions from "./features/revision/ui/flashcards-view.js?v=pyqrun2";
+import * as QuestionActions from "./features/revision/ui/questions-view.js?v=pyqrun2";
+import revisionView from "./ui/views/revision.js?v=pyqrun2";
+import analyticsView from "./ui/views/analytics.js?v=pyqrun2";
+import calendarView from "./ui/views/calendar.js?v=pyqrun2";
+import settingsView from "./ui/views/settings.js?v=pyqrun2";
+import searchView from "./ui/views/search.js?v=pyqrun2";
+import profileView from "./ui/views/profile.js?v=pyqrun2";
+import pyqView from "./ui/views/pyq.js?v=pyqrun2";
+import roadmapView from "./ui/views/roadmap.js?v=pyqrun2";
+import accountView from "./ui/views/account.js?v=pyqrun2";
+import welcomeView from "./ui/views/welcome.js?v=pyqrun2";
+import authView from "./ui/views/auth.js?v=pyqrun2";
+import usernameView from "./ui/views/username.js?v=pyqrun2";
+import chooseSubjectsView from "./ui/views/chooseSubjects.js?v=pyqrun2";
+import privacyView from "./ui/views/privacy.js?v=pyqrun2";
+import termsView from "./ui/views/terms.js?v=pyqrun2";
+import siteNoticeView from "./ui/views/site-notice.js?v=pyqrun2";
+import boardExamsView, { BoardExamActions } from "./ui/views/boardExams.js?v=pyqrun2";
+import { renderOnboarding } from "./ui/onboarding.js?v=pyqrun2";
+import notesView from "./ui/views/notes.js?v=pyqrun2";
 
 /* ------------------------------------------------------------- ui infra --- */
-import { ui, shell } from "./ui/app-state.js?v=pyqrun";
-import { parseHash, gateTarget } from "./ui/app-router.js?v=pyqrun";
-import { renderNav } from "./ui/app-nav.js?v=pyqrun";
+import { ui, shell } from "./ui/app-state.js?v=pyqrun2";
+import { parseHash, gateTarget } from "./ui/app-router.js?v=pyqrun2";
+import { renderNav } from "./ui/app-nav.js?v=pyqrun2";
 import {
   ensureShell, shellFor, renderAccountGate,
-} from "./ui/app-shell.js?v=pyqrun";
-import { openModal, closeModal, confirm } from "./ui/app-modals.js?v=pyqrun";
-import { toast } from "./ui/app-toasts.js?v=pyqrun";
-import { captureFocus, restoreFocus } from "./ui/app-focus.js?v=pyqrun";
-import { tickGlobalTimer, startClocks } from "./ui/app-clocks.js?v=pyqrun";
+} from "./ui/app-shell.js?v=pyqrun2";
+import { openModal, closeModal, confirm } from "./ui/app-modals.js?v=pyqrun2";
+import { toast } from "./ui/app-toasts.js?v=pyqrun2";
+import { captureFocus, restoreFocus } from "./ui/app-focus.js?v=pyqrun2";
+import { tickGlobalTimer, startClocks } from "./ui/app-clocks.js?v=pyqrun2";
 import {
   hydrateRemoteSettings, scheduleSettingsPush, resetSettingsSync, remoteSettingsReady,
-} from "./ui/app-settings-sync.js?v=pyqrun";
-import { connectNativeShell } from "./ui/app-native.js?v=pyqrun";
-import { renderFatal } from "./ui/app-fatal.js?v=pyqrun";
-import { initEvents } from "./ui/app-events.js?v=pyqrun";
-import { initSkin } from "./ui/app-skin.js?v=pyqrun";
-import { initDelight, resetDelight } from "./ui/app-delight.js?v=pyqrun";
-import { resetMoments } from "./ui/app-moments.js?v=pyqrun";
+} from "./ui/app-settings-sync.js?v=pyqrun2";
+import { connectNativeShell } from "./ui/app-native.js?v=pyqrun2";
+import { renderFatal } from "./ui/app-fatal.js?v=pyqrun2";
+import { initEvents } from "./ui/app-events.js?v=pyqrun2";
+import { initSkin } from "./ui/app-skin.js?v=pyqrun2";
+import { initDelight, resetDelight } from "./ui/app-delight.js?v=pyqrun2";
+import { resetMoments } from "./ui/app-moments.js?v=pyqrun2";
 
 /* --------------------------------------------------------------- boot ----- */
 let revocationNotified = false;

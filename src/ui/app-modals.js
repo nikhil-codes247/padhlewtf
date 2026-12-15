@@ -4,8 +4,8 @@
  * openModal, closeModal, confirm and submitModal. Uses shared state from
  * app-state.js (ctx) for submitModal callbacks.
  */
-import { esc } from "./dom.js?v=pyqrun";
-import { shell } from "./app-state.js?v=pyqrun";
+import { esc } from "./dom.js?v=pyqrun2";
+import { shell } from "./app-state.js?v=pyqrun2";
 
 let modalSpec = null;
 let modalReturnFocus = null;

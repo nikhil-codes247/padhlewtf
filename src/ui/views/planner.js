@@ -1,9 +1,9 @@
-import { esc, fmtNum, sum } from "../dom.js?v=pyqrun";
-import { bar, emptyState, metricCard, sectionCard, subjectMark, priorityChip, iconBtn } from "../components.js?v=pyqrun";
-import { addDays, fmtDuration, fmtShort, weekdayName, diffDays, weekDates, relative } from "../../core/dates.js?v=pyqrun";
+import { esc, fmtNum, sum } from "../dom.js?v=pyqrun2";
+import { bar, emptyState, metricCard, sectionCard, subjectMark, priorityChip, iconBtn } from "../components.js?v=pyqrun2";
+import { addDays, fmtDuration, fmtShort, weekdayName, diffDays, weekDates, relative } from "../../core/dates.js?v=pyqrun2";
 import {
   currentSelection, scopedTime, filterBySubject, taskSubjectId,
-} from "../selection.js?v=pyqrun";
+} from "../selection.js?v=pyqrun2";
 
 export default {
   id: "planner",

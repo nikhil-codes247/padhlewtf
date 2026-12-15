@@ -17,23 +17,23 @@
  * All interactions wired through `data-act` (delegated by app.js).
  */
 
-import { esc } from "../../../ui/dom.js?v=pyqrun";
-import { sectionCard, emptyState, bar, chip, metricCard } from "../../../ui/components.js?v=pyqrun";
-import { renderMath } from "../math/katex.js?v=pyqrun";
+import { esc } from "../../../ui/dom.js?v=pyqrun2";
+import { sectionCard, emptyState, bar, chip, metricCard } from "../../../ui/components.js?v=pyqrun2";
+import { renderMath } from "../math/katex.js?v=pyqrun2";
 import {
   createQuestionState, getCurrentQuestion, getCurrentAnswer, getProgressPct,
   isComplete, recordMastery, revealAnswer, nextQuestion,
   prevQuestion, skipQuestion, getResults, saveSessionSummary, recordTimeSpent,
-} from "../logic/question-flow.js?v=pyqrun";
-import { ensureRevisionContent } from "../data/repository.js?v=pyqrun";
+} from "../logic/question-flow.js?v=pyqrun2";
+import { ensureRevisionContent } from "../data/repository.js?v=pyqrun2";
 import {
   loadCatalogueIndex,
   loadChapterQuestions,
   getSubjects,
   getChaptersForSubject,
   getChapterCounts,
-} from "../data/catalogue.js?v=pyqrun";
-import { currentUser } from "../../../core/supabase.js?v=pyqrun";
+} from "../data/catalogue.js?v=pyqrun2";
+import { currentUser } from "../../../core/supabase.js?v=pyqrun2";
 
 const DIFFICULTY_LEVELS = ["Easy", "Medium", "Hard"];
 
