@@ -1,8 +1,8 @@
-import { esc, fmtNum, attrs } from "../dom.js?v=do26d1";
-import { chip, emptyState, metricCard, sectionCard, table } from "../components.js?v=do26d1";
-import { noteCard } from "./_shared.js?v=do26d1";
-import { fmtShort, diffDays } from "../../core/dates.js?v=do26d1";
-import { filterBySubject, visibleSubjects } from "../selection.js?v=do26d1";
+import { esc, fmtNum, attrs } from "../dom.js?v=rev19c";
+import { chip, emptyState, metricCard, sectionCard, table } from "../components.js?v=rev19c";
+import { noteCard } from "./_shared.js?v=rev19c";
+import { fmtShort, diffDays } from "../../core/dates.js?v=rev19c";
+import { filterBySubject, visibleSubjects } from "../selection.js?v=rev19c";
 
 const KINDS = [
   { value: "all", label: "Everything" },

@@ -12,8 +12,8 @@ import {
   parseClock, notificationState as nativeNotificationState,
   requestNotifications as nativeRequestNotifications,
   notify as nativeNotify,
-} from "./native.js?v=do26d1";
-import { todayISO } from "./dates.js?v=do26d1";
+} from "./native.js?v=rev19c";
+import { todayISO } from "./dates.js?v=rev19c";
 
 /**
  * Clearing the end-of-block alarm is a plain mechanism, but the callers are all

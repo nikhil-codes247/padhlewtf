@@ -6,10 +6,13 @@ This folder contains the complete, deployable SaaS: the static website plus the 
 - `config.js`, `index.html`, `src/`, `fonts/`, `404.html` — the built website (synced from `build-src/dist/`)
 - `functions/api/create-checkout-session.js` — Creates the ₹199 Dodo Payments checkout session (Cloudflare Function)
 - `functions/api/verify-payment.js` — Retrieves the payment from Dodo and activates access (Cloudflare Function)
-- `functions/api/dodo-webhook.js` — Verifies Dodo webhooks and grants access on `payment.succeeded` (Cloudflare Function)
+- `functions/api/dodo-webhook.js` — Verifies Dodo webhooks; grants on `payment.succeeded` and revokes on refunds/disputes (Cloudflare Function)
 - `functions/api/claim-payment.js` — Recovers a captured ₹199 payment bound to the signed-in account (Cloudflare Function)
+- `functions/api/entitlement.js` — Reconciles the signed-in student's plan with Dodo on boot (Cloudflare Function)
 - `functions/api/health.js` — Public health check (env status, Supabase, Dodo)
-- `functions/_lib/grant.js` — Shared profile grant helper (update/insert/create row)
+- `functions/_lib/dodo.js` — Dodo API base URL, payment lookup, refund/dispute rules
+- `functions/_lib/grant.js` — Shared profile grant/revoke helper (update/insert/create row)
+- `functions/_lib/entitlement.js` — Per-student and per-payment reconciliation with Dodo
 - `wrangler.toml` — Cloudflare Pages configuration
 - `package.json` — Project metadata
 - `.env.example` — Template of variables to add in Cloudflare dashboard
@@ -114,6 +117,16 @@ Then run **`migrations/0012_dodo_payments.sql`** once. It creates the
 `payment_grants` idempotency ledger (keyed by `dodo_payment_id`) and the
 `webhook_events` audit table used by the Dodo webhook.
 
+Then run **`migrations/0013_payment_revocation.sql`** once. It adds
+`revoked_at` / `revoke_reason` to the ledger, the service-role UPDATE policy
+needed to revoke a grant, and the indexes the entitlement sync uses. Both files
+are safe to re-run.
+
+After that, **`profiles.plan` is only a cache**: `/api/entitlement` re-reads
+every grant from Dodo on boot. A refund or a lost dispute revokes access, and a
+`plan = 'full_access'` row edited by hand in the SQL editor is reset when no
+verified payment backs it.
+
 ### 6. Test it
 
 1. Open your Cloudflare Pages site URL
@@ -181,7 +194,12 @@ PATCH their own `plan` column directly.
    `plan = full_access` and a second browser should see the unlocked UI.
 5. Configure the Dodo Payments webhook (Developer → Webhooks) for
    `https://padhle.wtf/api/dodo-webhook`, subscribing to `payment.succeeded`,
-   then copy its signing secret into `DODO_PAYMENTS_WEBHOOK_KEY`.
+   `refund.succeeded`, `refund.failed` and the `dispute.*` events, then copy its
+   signing secret into `DODO_PAYMENTS_WEBHOOK_KEY`. Refund and dispute payloads
+   only identify the payment; access is decided from `GET /payments/{id}`.
+   A **full refund** or an **open/lost dispute** revokes access on the next
+   webhook or page load; a **won/cancelled dispute** or a **failed refund**
+   restores it.
 6. When you are ready for real money, create live-mode keys and product, switch
    `DODO_PAYMENTS_ENVIRONMENT` to `live_mode`, set the live
    `DODO_PAYMENTS_API_KEY` / `DODO_PRODUCT_ID`, and add a live-mode webhook with
@@ -236,4 +254,7 @@ Use disclosure. Verify ownership of `padhle.wtf` in Google Search Console
 - The browser config contains only `paymentsEnabled` (a public on/off flag), never a payment secret.
 - The student's own JWT is never trusted to grant paid access once migration
   `0011_lock_entitlement.sql` is applied.
+- Access follows Dodo, not the database: a refund or lost dispute revokes it,
+  and a hand-edited `profiles.plan` is corrected by `/api/entitlement` on the
+  next boot because no verified payment backs it.
 - `.env` is a template only — never commit real secrets.

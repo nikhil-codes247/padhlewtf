@@ -6,9 +6,9 @@
  * Pure logic — no DOM, no framework. Can be unit-tested independently.
  */
 
-import { makeFlashcardProgress, makeFlashcardSession } from "../data/models.js?v=do26d1";
-import { upsertFlashcardProgress, saveFlashcardSession } from "../data/repository.js?v=do26d1";
-import { currentUser } from "../../../core/supabase.js?v=do26d1";
+import { makeFlashcardProgress, makeFlashcardSession } from "../data/models.js?v=rev19c";
+import { upsertFlashcardProgress, saveFlashcardSession } from "../data/repository.js?v=rev19c";
+import { currentUser } from "../../../core/supabase.js?v=rev19c";
 
 const ACTIONS = { KNOW_IT: "knowIt", NEED_PRACTICE: "needPractice", MARK_REVIEW: "markReview" };
 

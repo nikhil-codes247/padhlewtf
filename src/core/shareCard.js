@@ -15,7 +15,7 @@
  * card always shows meaningful work rather than a single number. The `kind`
  * only changes the headline, accent and caption.
  */
-import { STREAK_MILESTONES } from "./constants.js?v=do26d1";
+import { STREAK_MILESTONES } from "./constants.js?v=rev19c";
 
 export const SHARE_CARD_KIND_LABEL = {
   SNAPSHOT: "Full snapshot",

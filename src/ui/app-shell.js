@@ -9,14 +9,14 @@
  * router, tests and keyboard shortcuts (#nav, #main, #global-search, …) never
  * move.
  */
-import { esc, debounce } from "./dom.js?v=do26d1";
-import { brand, TAGLINE } from "../core/branding.js?v=do26d1";
-import { account, isSignedIn, hasProfile, hasSelection, accountUsername, accountEmail } from "../core/account.js?v=do26d1";
-import { store } from "../core/store.js?v=do26d1";
-import { renderNav } from "./app-nav.js?v=do26d1";
-import { shell, ui } from "./app-state.js?v=do26d1";
-import { inkUnderline } from "./ink.js?v=do26d1";
-import { bootDoodles } from "./boot-doodles.js?v=do26d1";
+import { esc, debounce } from "./dom.js?v=rev19c";
+import { brand, TAGLINE } from "../core/branding.js?v=rev19c";
+import { account, isSignedIn, hasProfile, hasSelection, accountUsername, accountEmail } from "../core/account.js?v=rev19c";
+import { store } from "../core/store.js?v=rev19c";
+import { renderNav } from "./app-nav.js?v=rev19c";
+import { shell, ui } from "./app-state.js?v=rev19c";
+import { inkUnderline } from "./ink.js?v=rev19c";
+import { bootDoodles } from "./boot-doodles.js?v=rev19c";
 
 const PUBLIC_ROUTES = new Set(["welcome", "login", "signup"]);
 const SETUP_ROUTES = new Set(["set-username", "choose-subjects"]);

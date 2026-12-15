@@ -19,10 +19,8 @@
  *   PADHLE_SUPABASE_SERVICE_KEY   (optional; makes the grant independent of RLS)
  */
 import { grantPaidAccess, PLAN, EXPIRES_AT } from "../_lib/grant.js";
+import { fetchPayment, isFullAccessPurchase, paymentEntitlement } from "../_lib/dodo.js";
 import { rateLimit, clientIp } from "../_lib/rate-limit.js";
-
-const AMOUNT_MINOR = 19900;
-const CURRENCY = "INR";
 
 const json = (body, status = 200) =>
   Response.json(body, {
@@ -39,7 +37,6 @@ export async function onRequestPost(context) {
   const { request, env } = context;
 
   const apiKey = env.DODO_PAYMENTS_API_KEY;
-  const environment = env.DODO_PAYMENTS_ENVIRONMENT || "test_mode";
   const supabaseUrl = env.PADHLE_SUPABASE_URL;
   const supabaseAnonKey = env.PADHLE_SUPABASE_ANON_KEY;
 
@@ -94,34 +91,31 @@ export async function onRequestPost(context) {
 
   // Verify the payment server-side by retrieving it from Dodo.
   // Never trust the frontend's claim of success.
-  const baseUrl = environment === "live_mode"
-    ? "https://live.dodopayments.com"
-    : "https://test.dodopayments.com";
-
-  const payRes = await fetch(`${baseUrl}/payments/${encodeURIComponent(paymentId)}`, {
-    headers: { Authorization: `Bearer ${apiKey}` },
-  });
-
-  if (!payRes.ok) {
-    const errText = await payRes.text().catch(() => "");
-    console.error("[padhle] Dodo payment lookup failed", payRes.status, errText.slice(0, 500));
+  const payment = await fetchPayment(env, paymentId);
+  if (!payment) {
+    console.error("[padhle] Dodo payment lookup failed for", paymentId);
     return json({ error: "Could not verify the payment with Dodo Payments." }, 400);
   }
 
-  const payment = await payRes.json().catch(() => ({}));
+  // Refunds and disputes are decided from Dodo's records, not the browser.
+  const state = paymentEntitlement(payment);
 
-  // Confirm the payment actually succeeded.
-  if (payment?.status !== "succeeded" && payment?.status !== "captured") {
+  if (!state.active && String(state.reason).startsWith("payment_")) {
+    const status = String(payment?.status || "unknown");
     return json(
-      { error: `Payment status is "${payment?.status || "unknown"}", not succeeded. No access granted.` },
+      { error: `Payment status is "${status}", not succeeded. No access granted.` },
       400,
     );
   }
+  if (state.reason === "refunded") {
+    return json({ error: "That payment was refunded, so full access cannot be activated." }, 409);
+  }
+  if (String(state.reason).startsWith("disputed")) {
+    return json({ error: "That payment is under dispute. Full access stays on hold until it is resolved." }, 409);
+  }
 
   // Confirm the amount and currency are the ₹199 full-access purchase.
-  const amount = Number(payment?.total_amount ?? payment?.amount ?? 0);
-  const currency = String(payment?.currency || CURRENCY);
-  if (amount !== AMOUNT_MINOR || currency !== CURRENCY) {
+  if (!isFullAccessPurchase(payment)) {
     return json({ error: "That payment is not the ₹199 full-access purchase." }, 400);
   }
 
@@ -137,8 +131,9 @@ export async function onRequestPost(context) {
     return json({ error: "That payment is not linked to your account." }, 403);
   }
 
-  // Grant entitlement to the signed-in caller.
-  const grant = await grantPaidAccess({ env, token, uid, email, paymentId, orderId });
+  // Grant entitlement to the signed-in caller. The payment was just verified
+  // from Dodo, so an older revocation (a won dispute) can be cleared.
+  const grant = await grantPaidAccess({ env, token, uid, email, paymentId, orderId, restoreRevoked: true });
 
   return json({
     ok: true,

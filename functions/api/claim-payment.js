@@ -20,10 +20,8 @@
  *   PADHLE_SUPABASE_SERVICE_KEY   (optional)
  */
 import { grantPaidAccess, PLAN, EXPIRES_AT } from "../_lib/grant.js";
+import { fetchPayment, isFullAccessPurchase, paymentEntitlement } from "../_lib/dodo.js";
 import { rateLimit, clientIp } from "../_lib/rate-limit.js";
-
-const AMOUNT_MINOR = 19900;
-const CURRENCY = "INR";
 
 const json = (body, status = 200) =>
   Response.json(body, {
@@ -38,7 +36,6 @@ const json = (body, status = 200) =>
 
 export async function onRequestPost({ request, env }) {
   const apiKey = env.DODO_PAYMENTS_API_KEY;
-  const environment = env.DODO_PAYMENTS_ENVIRONMENT || "test_mode";
   const supabaseUrl = env.PADHLE_SUPABASE_URL;
   const supabaseAnonKey = env.PADHLE_SUPABASE_ANON_KEY;
 
@@ -81,15 +78,8 @@ export async function onRequestPost({ request, env }) {
   }
 
   // 2. Fetch the payment from Dodo. The browser only supplies the id.
-  const baseUrl = environment === "live_mode"
-    ? "https://live.dodopayments.com"
-    : "https://test.dodopayments.com";
-
-  const payRes = await fetch(`${baseUrl}/payments/${encodeURIComponent(paymentId)}`, {
-    headers: { Authorization: `Bearer ${apiKey}` },
-  });
-  if (!payRes.ok) return json({ error: "That payment id was not found in Dodo Payments." }, 404);
-  const payment = await payRes.json().catch(() => ({}));
+  const payment = await fetchPayment(env, paymentId);
+  if (!payment) return json({ error: "That payment id was not found in Dodo Payments." }, 404);
 
   // 3. Confirm the payment belongs to the signed-in account.
   const metadataUid = payment?.metadata?.uid;
@@ -102,13 +92,19 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "That payment is not linked to your account." }, 403);
   }
 
-  const amount = Number(payment?.total_amount ?? payment?.amount ?? 0);
-  const currency = String(payment?.currency || CURRENCY);
-  if (amount !== AMOUNT_MINOR || currency !== CURRENCY) {
+  if (!isFullAccessPurchase(payment)) {
     return json({ error: "That payment is not the ₹199 full-access purchase." }, 400);
   }
-  if (payment?.status !== "succeeded" && payment?.status !== "captured") {
+
+  const state = paymentEntitlement(payment);
+  if (!state.active && String(state.reason).startsWith("payment_")) {
     return json({ error: `That payment is "${payment?.status || "unknown"}", not captured. Nothing to activate yet.` }, 400);
+  }
+  if (state.reason === "refunded") {
+    return json({ error: "That payment was refunded, so full access cannot be restored." }, 409);
+  }
+  if (String(state.reason).startsWith("disputed")) {
+    return json({ error: "That payment is under dispute. Full access stays on hold until it is resolved." }, 409);
   }
 
   // 4. Grant access. This also creates a missing profile row.
@@ -120,6 +116,7 @@ export async function onRequestPost({ request, env }) {
     email,
     paymentId: confirmedPaymentId,
     orderId: payment?.order_id || null,
+    restoreRevoked: true,
   });
   if (!grant.paid) {
     const status = grant.status === 401 ? 401 : grant.status === 409 ? 409 : 502;

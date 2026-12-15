@@ -5,10 +5,10 @@
  * startClocks() starts the 1-second tick and the midnight date check.
  * Uses shared state from app-state.js (store, ctx).
  */
-import { store } from "../core/store.js?v=do26d1";
-import { todayISO } from "../core/dates.js?v=do26d1";
-import { shell } from "./app-state.js?v=do26d1";
-import { renderRoute } from "../app.js?v=do26d1";
+import { store } from "../core/store.js?v=rev19c";
+import { todayISO } from "../core/dates.js?v=rev19c";
+import { shell } from "./app-state.js?v=rev19c";
+import { renderRoute } from "../app.js?v=rev19c";
 
 export function clock(ms) {
   const total = Math.max(0, Math.floor(ms / 1000));

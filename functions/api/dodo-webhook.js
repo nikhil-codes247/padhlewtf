@@ -2,7 +2,13 @@
  * Cloudflare Pages Function: POST /api/dodo-webhook
  *
  * Receives Dodo Payments webhooks, verifies the Standard Webhooks signature,
- * and grants entitlement for `payment.succeeded` events.
+ * and keeps full access in sync with the payment's real state in Dodo:
+ *   · `payment.succeeded`  → grant access;
+ *   · `refund.succeeded`   → revoke access after Dodo confirms a full refund;
+ *   · `dispute.*`          → revoke access while the money is contested;
+ *   · `refund.failed` / `dispute.won` → restore access.
+ * Every refund/dispute decision is re-read from `GET /payments/{id}`; the event
+ * body only says which payment changed, so a local flag can never drive access.
  *
  * Signature (per Dodo docs):
  *   1. signed content = `${webhook-id}.${webhook-timestamp}.${raw body}`
@@ -11,7 +17,7 @@
  *   4. `webhook-signature` carries space-separated `v1,<base64>` entries
  *
  * Idempotency: the `webhook-id` header is recorded in `webhook_events`; a
- * duplicate delivery is acknowledged without granting twice. `payment_grants`
+ * duplicate delivery is acknowledged without acting twice. `payment_grants`
  * (keyed by dodo_payment_id) is the second line of defence in grant.js.
  *
  * Environment variables (set in Cloudflare dashboard):
@@ -24,10 +30,10 @@
  */
 
 import { grantPaidAccess, PLAN, EXPIRES_AT } from "../_lib/grant.js";
+import { reconcilePayment } from "../_lib/entitlement.js";
+import { fetchPayment, isFullAccessPurchase, paymentEntitlement } from "../_lib/dodo.js";
 import { rateLimit, clientIp } from "../_lib/rate-limit.js";
 
-const AMOUNT_MINOR = 19900;
-const CURRENCY = "INR";
 const TIMESTAMP_TOLERANCE_S = 5 * 60;
 
 const json = (body, status = 200) =>
@@ -111,19 +117,6 @@ async function validWebhookSignature(rawBody, headers, secret) {
   }
 }
 
-/** Look up a payment from Dodo, used when the webhook body omits metadata. */
-async function fetchPayment(env, paymentId) {
-  const environment = env.DODO_PAYMENTS_ENVIRONMENT || "test_mode";
-  const baseUrl = environment === "live_mode"
-    ? "https://live.dodopayments.com"
-    : "https://test.dodopayments.com";
-  const res = await fetch(`${baseUrl}/payments/${encodeURIComponent(paymentId)}`, {
-    headers: { Authorization: `Bearer ${env.DODO_PAYMENTS_API_KEY}` },
-  });
-  if (!res.ok) return null;
-  return res.json().catch(() => null);
-}
-
 async function recordWebhookEvent({ env, webhookId, eventType, status, paymentId, uid, payload }) {
   const serviceKey = env.PADHLE_SUPABASE_SERVICE_KEY;
   if (!webhookId || !serviceKey) return;
@@ -147,7 +140,7 @@ async function recordWebhookEvent({ env, webhookId, eventType, status, paymentId
       }),
     });
   } catch {
-    // Non-fatal: the grant already happened or the event is informational.
+    // Non-fatal: the grant/revoke already happened.
   }
 }
 
@@ -197,8 +190,9 @@ export async function onRequestPost(context) {
   const webhookId = headers.get("webhook-id");
   const eventType = String(event?.type || event?.event_type || "");
   const data = event?.data || {};
+  const paymentId = data?.payment_id || data?.id || null;
 
-  // Duplicate delivery? Acknowledge without granting twice.
+  // Duplicate delivery? Acknowledge without acting twice.
   if (webhookId) {
     try {
       const base = supabaseUrl.replace(/\/$/, "");
@@ -225,39 +219,86 @@ export async function onRequestPost(context) {
     (String(data?.status).toLowerCase() === "succeeded" && eventType.includes("payment"));
 
   if (!isPaymentSucceeded) {
+    // Refunds, disputes and later payment states are reconciled from Dodo. The
+    // event body only identifies the payment; it never decides access.
+    const isStateChange =
+      /^(refund|dispute)\./i.test(eventType) || eventType.startsWith("payment.");
+
+    if (isStateChange && paymentId) {
+      const result = await reconcilePayment({ env, paymentId });
+      const status = !result.known
+        ? "ignored_unknown_payment"
+        : result.error
+          ? "error"
+          : !result.confirmed
+            ? "unconfirmed"
+            : result.paid
+              ? "restored"
+              : "revoked";
+
+      await recordWebhookEvent({
+        env,
+        webhookId,
+        eventType,
+        status,
+        paymentId,
+        uid: null,
+        payload: data,
+      });
+
+      // A revocation that could not be written must make Dodo retry rather
+      // than silently leave the refunded account active.
+      if (result.error) {
+        return json({ error: result.error }, 500);
+      }
+
+      return json({
+        received: true,
+        known: result.known,
+        confirmed: result.confirmed,
+        ...(result.paid !== undefined ? { paid: result.paid } : {}),
+        ...(result.revoked ? { revoked: true } : {}),
+        ...(result.state ? { state: result.state } : {}),
+      });
+    }
+
     await recordWebhookEvent({
       env,
       webhookId,
       eventType,
       status: "ignored",
-      paymentId: data?.payment_id || data?.id || null,
+      paymentId,
       uid: data?.metadata?.uid || null,
       payload: data,
     });
     return json({ received: true, ignored: true });
   }
 
-  let paymentId = data?.payment_id || data?.id || null;
   if (!paymentId) {
     return json({ error: "No payment id in webhook payload." }, 400);
   }
 
-  let amount = Number(data?.total_amount ?? data?.amount ?? 0);
-  let currency = String(data?.currency || CURRENCY);
-  let metadata = data?.metadata || {};
+  let payment = {
+    payment_id: paymentId,
+    status: data?.status,
+    total_amount: data?.total_amount ?? data?.amount,
+    currency: data?.currency,
+    metadata: data?.metadata || {},
+    customer: data?.customer,
+    order_id: data?.order_id,
+  };
+  let metadata = payment.metadata || {};
   let uid = metadata?.uid;
   let email = data?.customer?.email || data?.customer_email || "";
 
   // Fall back to the API for payments that predate metadata or carry none.
-  if (!uid || !amount) {
-    const payment = await fetchPayment(env, paymentId);
-    if (payment) {
-      paymentId = payment.payment_id || payment.id || paymentId;
-      amount = Number(payment.total_amount ?? payment.amount ?? amount ?? 0);
-      currency = String(payment.currency || currency);
-      metadata = payment.metadata || metadata;
+  if (!uid || !payment.total_amount) {
+    const fresh = await fetchPayment(env, paymentId);
+    if (fresh) {
+      payment = fresh;
+      metadata = fresh.metadata || metadata;
       uid = uid || metadata?.uid;
-      email = email || payment.customer?.email || "";
+      email = email || fresh.customer?.email || "";
     }
   }
 
@@ -265,7 +306,7 @@ export async function onRequestPost(context) {
     console.error("[padhle] Dodo webhook has no uid metadata for payment", paymentId);
     return json({ error: "Cannot determine the account for this payment." }, 400);
   }
-  if (amount !== AMOUNT_MINOR || currency !== CURRENCY) {
+  if (!isFullAccessPurchase(payment)) {
     await recordWebhookEvent({
       env,
       webhookId,
@@ -278,13 +319,30 @@ export async function onRequestPost(context) {
     return json({ received: true, ignored: true, reason: "not_full_access_purchase" });
   }
 
+  const state = paymentEntitlement(payment);
+  if (!state.active) {
+    // A succeeded event for a payment that is already refunded or disputed must
+    // not grant access.
+    await recordWebhookEvent({
+      env,
+      webhookId,
+      eventType,
+      status: "ignored_inactive",
+      paymentId,
+      uid,
+      payload: data,
+    });
+    return json({ received: true, ignored: true, reason: state.reason });
+  }
+
   const grant = await grantPaidAccess({
     env,
     token: null, // no user JWT here; grant.js uses the service key
     uid,
     email,
     paymentId,
-    orderId: data?.order_id || null,
+    orderId: data?.order_id || payment?.order_id || null,
+    restoreRevoked: true,
   });
 
   if (!grant.paid) {

@@ -12,11 +12,11 @@
  *   #/practice-questions      → Practice Questions interface
  */
 
-import { esc, fmtNum } from "../dom.js?v=do26d1";
-import { bar, chip, emptyState, metricCard, sectionCard, subjectMark, deadlineChip } from "../components.js?v=do26d1";
-import { addDays, fmtDuration, fmtShort, diffDays, relative, todayISO } from "../../core/dates.js?v=do26d1";
-import { visibleChapters, filterBySubject, revisionSubjectId } from "../selection.js?v=do26d1";
-import { REVISION_LADDER_DAYS } from "../../core/constants.js?v=do26d1";
+import { esc, fmtNum } from "../dom.js?v=rev19c";
+import { bar, chip, emptyState, metricCard, sectionCard, subjectMark, deadlineChip } from "../components.js?v=rev19c";
+import { addDays, fmtDuration, fmtShort, diffDays, relative, todayISO } from "../../core/dates.js?v=rev19c";
+import { visibleChapters, filterBySubject, revisionSubjectId } from "../selection.js?v=rev19c";
+import { REVISION_LADDER_DAYS } from "../../core/constants.js?v=rev19c";
 
 /** The researched ladder: gaps between consecutive revision rounds. */
 const NEXT_GAP_DAYS = REVISION_LADDER_DAYS;

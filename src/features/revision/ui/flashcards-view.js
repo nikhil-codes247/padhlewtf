@@ -14,22 +14,22 @@
  * All interactions wired through `data-act` (delegated by app.js).
  */
 
-import { esc } from "../../../ui/dom.js?v=do26d1";
-import { sectionCard, emptyState, bar, chip, metricCard } from "../../../ui/components.js?v=do26d1";
-import { renderMath } from "../math/katex.js?v=do26d1";
+import { esc } from "../../../ui/dom.js?v=rev19c";
+import { sectionCard, emptyState, bar, chip, metricCard } from "../../../ui/components.js?v=rev19c";
+import { renderMath } from "../math/katex.js?v=rev19c";
 import {
   createFlashcardState, getCurrentCard, getProgressPct,
   isComplete, flipCard, prevCard, assessCard, saveSessionSummary,
-} from "../logic/flashcard-flow.js?v=do26d1";
-import { ensureRevisionContent } from "../data/repository.js?v=do26d1";
+} from "../logic/flashcard-flow.js?v=rev19c";
+import { ensureRevisionContent } from "../data/repository.js?v=rev19c";
 import {
   loadCatalogueIndex,
   loadChapterFlashcards,
   getSubjects,
   getChaptersForSubject,
   getChapterCounts,
-} from "../data/catalogue.js?v=do26d1";
-import { currentUser } from "../../../core/supabase.js?v=do26d1";
+} from "../data/catalogue.js?v=rev19c";
+import { currentUser } from "../../../core/supabase.js?v=rev19c";
 
 const DIFFICULTY_LEVELS = ["Easy", "Medium", "Hard"];
 

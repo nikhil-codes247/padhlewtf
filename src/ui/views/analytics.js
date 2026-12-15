@@ -1,10 +1,10 @@
-import { esc, fmtNum, sum, sortBy } from "../dom.js?v=do26d1";
-import { emptyState, metricCard, sectionCard, table, meter, bar } from "../components.js?v=do26d1";
-import { donut, legend, barChart, lineChart, hBars } from "../charts.js?v=do26d1";
-import { addDays, fmtDuration, fmtShort, diffDays } from "../../core/dates.js?v=do26d1";
-import { chapterEstimate } from "../../core/recommend.js?v=do26d1";
-import { summariseFlashcards, summariseQuestions } from "../../core/revisionStats.js?v=do26d1";
-import { scopedTime, scopedScopes, currentSelection, visibleSubjects, visibleChapters, filterBySubject, taskSubjectId, isVisibleSubject } from "../selection.js?v=do26d1";
+import { esc, fmtNum, sum, sortBy } from "../dom.js?v=rev19c";
+import { emptyState, metricCard, sectionCard, table, meter, bar } from "../components.js?v=rev19c";
+import { donut, legend, barChart, lineChart, hBars } from "../charts.js?v=rev19c";
+import { addDays, fmtDuration, fmtShort, diffDays } from "../../core/dates.js?v=rev19c";
+import { chapterEstimate } from "../../core/recommend.js?v=rev19c";
+import { summariseFlashcards, summariseQuestions } from "../../core/revisionStats.js?v=rev19c";
+import { scopedTime, scopedScopes, currentSelection, visibleSubjects, visibleChapters, filterBySubject, taskSubjectId, isVisibleSubject } from "../selection.js?v=rev19c";
 
 const ACTIVITY_COLOR = { learn: "var(--accent)", practice: "var(--accent-2)", revision: "var(--warn)", doubt: "var(--bad)" };
 const ACTIVITY_LABEL = { learn: "Initial learning", practice: "Practice", revision: "Revision", doubt: "Doubt resolution" };

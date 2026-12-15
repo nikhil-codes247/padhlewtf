@@ -1,10 +1,10 @@
-import { esc, fmtPct } from "../dom.js?v=do26d1";
-import { chip, emptyState, metricCard, progressBlock, sectionCard, statusChip, tagChips, priorityChip, tierChip, scopeChip, deadlineChip } from "../components.js?v=do26d1";
-import { sessionRow, revisionHistory, noteCard } from "./_shared.js?v=do26d1";
-import { fmtDuration, fmtShort } from "../../core/dates.js?v=do26d1";
-import { chapterEstimate } from "../../core/recommend.js?v=do26d1";
-import { STATUSES } from "../../core/validate.js?v=do26d1";
-import { isVisibleSubject } from "../selection.js?v=do26d1";
+import { esc, fmtPct } from "../dom.js?v=rev19c";
+import { chip, emptyState, metricCard, progressBlock, sectionCard, statusChip, tagChips, priorityChip, tierChip, scopeChip, deadlineChip } from "../components.js?v=rev19c";
+import { sessionRow, revisionHistory, noteCard } from "./_shared.js?v=rev19c";
+import { fmtDuration, fmtShort } from "../../core/dates.js?v=rev19c";
+import { chapterEstimate } from "../../core/recommend.js?v=rev19c";
+import { STATUSES } from "../../core/validate.js?v=rev19c";
+import { isVisibleSubject } from "../selection.js?v=rev19c";
 
 export default {
   id: "chapter",

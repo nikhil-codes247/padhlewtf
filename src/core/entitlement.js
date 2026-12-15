@@ -10,8 +10,8 @@
  * Never treat a payment as done unless the server says `paid: true` and the
  * refreshed profile actually reports full access.
  */
-import { account, accessToken, initAccount, hasPaidAccess, isSignedIn } from "./account.js?v=do26d1";
-import { cacheInvalidate } from "./requestCache.js?v=do26d1";
+import { account, accessToken, initAccount, hasPaidAccess, isSignedIn } from "./account.js?v=rev19c";
+import { cacheInvalidate } from "./requestCache.js?v=rev19c";
 
 const PENDING_KEY = "padhle.pending.payment.v1";
 const AUTO_CLAIM_KEY = "padhle.claim.auto.v1";
@@ -306,4 +306,71 @@ export async function autoClaimOnce() {
     if (err instanceof PaymentAuthError) throw err;
     return false;
   }
+}
+
+/*
+ * Dodo is the authority for access, not the local plan column.
+ *
+ * `profiles.plan` is a cache. This asks the server to re-read every grant from
+ * Dodo, so a refund or a lost dispute revokes access on the next boot and a
+ * plan row edited by hand in Supabase is reset unless a verified payment backs
+ * it. One check per account per minute keeps boot cheap.
+ */
+let entitlementCheck = { uid: null, at: 0 };
+let entitlementInFlight = null;
+
+/**
+ * Reconcile the local plan with Dodo through /api/entitlement.
+ *
+ * Returns `{ state }` where state is:
+ *   paid | free | anon | unknown | cached
+ * plus `revoked` (paid → free), `restored` (free → paid) and `reason`.
+ * `unknown` means the server could not confirm anything; keep what you had.
+ */
+export function verifyEntitlement({ force = false } = {}) {
+  if (!isSignedIn()) return Promise.resolve({ state: "anon" });
+
+  const uid = currentUid();
+  if (entitlementInFlight) return entitlementInFlight;
+  if (!force && entitlementCheck.uid === uid && Date.now() - entitlementCheck.at < 60_000) {
+    return Promise.resolve({ state: "cached" });
+  }
+  entitlementCheck = { uid, at: Date.now() };
+
+  entitlementInFlight = (async () => {
+    try {
+      const token = await accessToken();
+      if (!token) return { state: "anon" };
+
+      const res = await fetch("/api/entitlement", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || body?.verified !== true) return { state: "unknown", reason: body?.reason || null };
+
+      const wasPaid = hasPaidAccess();
+      const nowPaid = Boolean(body.paid);
+      if (wasPaid === nowPaid) {
+        return { state: nowPaid ? "paid" : "free", reason: body.reason || null };
+      }
+
+      // The server changed the row; re-read it so the UI reflects reality.
+      const refreshed = await reloadEntitlement();
+      return {
+        state: refreshed ? "paid" : "free",
+        // Only a Dodo refund/dispute counts as a revocation worth announcing; a
+        // hand-edited plan being reset is the server quietly correcting a row.
+        revoked: wasPaid && !refreshed && body.revoked === true,
+        restored: !wasPaid && refreshed,
+        reason: body.reason || null,
+      };
+    } catch {
+      return { state: "unknown" };
+    } finally {
+      entitlementInFlight = null;
+    }
+  })();
+
+  return entitlementInFlight;
 }
