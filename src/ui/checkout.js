@@ -10,9 +10,9 @@
  * Every failure is surfaced. A Dodo checkout redirect is not a grant: access is
  * only activated after the server confirms the payment.
  */
-import { config } from "../core/config.js?v=rev19c";
-import { accessToken } from "../core/account.js?v=rev19c";
-import { toast } from "./app-toasts.js?v=rev19c";
+import { config } from "../core/config.js?v=pyqrun";
+import { accessToken } from "../core/account.js?v=pyqrun";
+import { toast } from "./app-toasts.js?v=pyqrun";
 
 /**
  * Create a Dodo checkout session and send the browser to the hosted checkout.

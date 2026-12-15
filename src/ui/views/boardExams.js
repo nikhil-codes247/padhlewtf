@@ -19,15 +19,15 @@
  * Everything is pure HTML strings from data; interaction is via `data-act`.
  */
 
-import { esc } from "../dom.js?v=rev19c";
-import { bar, chip } from "../components.js?v=rev19c";
-import { fmtShort, addDays } from "../../core/dates.js?v=rev19c";
-import { currentSelection } from "../selection.js?v=rev19c";
+import { esc } from "../dom.js?v=pyqrun";
+import { bar, chip } from "../components.js?v=pyqrun";
+import { fmtShort, addDays } from "../../core/dates.js?v=pyqrun";
+import { currentSelection } from "../selection.js?v=pyqrun";
 import {
   getExams, getNextExam, getExamsForSelection,
   getCircular, getInstructions, getAnnouncements, getStats,
   EXAM_SCHEDULE_DATA,
-} from "../../core/boardExams.js?v=rev19c";
+} from "../../core/boardExams.js?v=pyqrun";
 
 
 function progressForSubject(store, subjectId) {

@@ -14,22 +14,22 @@
  * All interactions wired through `data-act` (delegated by app.js).
  */
 
-import { esc } from "../../../ui/dom.js?v=rev19c";
-import { sectionCard, emptyState, bar, chip, metricCard } from "../../../ui/components.js?v=rev19c";
-import { renderMath } from "../math/katex.js?v=rev19c";
+import { esc } from "../../../ui/dom.js?v=pyqrun";
+import { sectionCard, emptyState, bar, chip, metricCard } from "../../../ui/components.js?v=pyqrun";
+import { renderMath } from "../math/katex.js?v=pyqrun";
 import {
   createFlashcardState, getCurrentCard, getProgressPct,
   isComplete, flipCard, prevCard, assessCard, saveSessionSummary,
-} from "../logic/flashcard-flow.js?v=rev19c";
-import { ensureRevisionContent } from "../data/repository.js?v=rev19c";
+} from "../logic/flashcard-flow.js?v=pyqrun";
+import { ensureRevisionContent } from "../data/repository.js?v=pyqrun";
 import {
   loadCatalogueIndex,
   loadChapterFlashcards,
   getSubjects,
   getChaptersForSubject,
   getChapterCounts,
-} from "../data/catalogue.js?v=rev19c";
-import { currentUser } from "../../../core/supabase.js?v=rev19c";
+} from "../data/catalogue.js?v=pyqrun";
+import { currentUser } from "../../../core/supabase.js?v=pyqrun";
 
 const DIFFICULTY_LEVELS = ["Easy", "Medium", "Hard"];
 

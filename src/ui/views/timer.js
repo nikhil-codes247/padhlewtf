@@ -1,9 +1,9 @@
-import { esc, fmtNum, sum } from "../dom.js?v=rev19c";
-import { bar, emptyState, metricCard, sectionCard, subjectMark } from "../components.js?v=rev19c";
-import { sessionRow } from "./_shared.js?v=rev19c";
-import { fmtDuration, fmtShort, addDays } from "../../core/dates.js?v=rev19c";
-import { ACTIVITIES } from "../../core/validate.js?v=rev19c";
-import { filterBySubject, visibleSubjects, isVisibleSubject, scopedTime } from "../selection.js?v=rev19c";
+import { esc, fmtNum, sum } from "../dom.js?v=pyqrun";
+import { bar, emptyState, metricCard, sectionCard, subjectMark } from "../components.js?v=pyqrun";
+import { sessionRow } from "./_shared.js?v=pyqrun";
+import { fmtDuration, fmtShort, addDays } from "../../core/dates.js?v=pyqrun";
+import { ACTIVITIES } from "../../core/validate.js?v=pyqrun";
+import { filterBySubject, visibleSubjects, isVisibleSubject, scopedTime } from "../selection.js?v=pyqrun";
 
 export default {
   id: "timer",

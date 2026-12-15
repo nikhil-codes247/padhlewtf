@@ -5,13 +5,13 @@
  * and the runAction dispatcher. All UI interactions flow through data-act
  * attributes handled here.
  */
-import { ACTIONS, handleFormSubmit } from "./actions.js?v=rev19c";
-import { toast } from "./app-toasts.js?v=rev19c";
-import { afterAction } from "./app-moments.js?v=rev19c";
-import { closeModal, submitModal } from "./app-modals.js?v=rev19c";
-import { ui, shell } from "./app-state.js?v=rev19c";
-import { renderRoute } from "../app.js?v=rev19c";
-import { store } from "../core/store.js?v=rev19c";
+import { ACTIONS, handleFormSubmit } from "./actions.js?v=pyqrun";
+import { toast } from "./app-toasts.js?v=pyqrun";
+import { afterAction } from "./app-moments.js?v=pyqrun";
+import { closeModal, submitModal } from "./app-modals.js?v=pyqrun";
+import { ui, shell } from "./app-state.js?v=pyqrun";
+import { renderRoute } from "../app.js?v=pyqrun";
+import { store } from "../core/store.js?v=pyqrun";
 
 /** Minimal context for shell actions clicked before a route sets shell.ctx. */
 const shellFallbackCtx = {

@@ -12,8 +12,8 @@ import {
   parseClock, notificationState as nativeNotificationState,
   requestNotifications as nativeRequestNotifications,
   notify as nativeNotify,
-} from "./native.js?v=rev19c";
-import { todayISO } from "./dates.js?v=rev19c";
+} from "./native.js?v=pyqrun";
+import { todayISO } from "./dates.js?v=pyqrun";
 
 /**
  * Clearing the end-of-block alarm is a plain mechanism, but the callers are all

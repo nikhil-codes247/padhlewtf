@@ -22,26 +22,26 @@
 import {
   selectRows, insertRows, upsertRows, deleteRows, currentUser,
   SupabaseError,
-} from "./supabase.js?v=rev19c";
-import { DEFAULT_SETTINGS } from "./settings.js?v=rev19c";
-import { computeProgress, aggregateTime, buildNodeIndex } from "./progress.js?v=rev19c";
-import { recommendNext } from "./recommend.js?v=rev19c";
-import { newId } from "./ids.js?v=rev19c";
-import { todayISO, addDays, diffDays } from "./dates.js?v=rev19c";
-import { exportBundle, validateBundle, bundleToStoreMap, SCHEMA_VERSION } from "./exportimport.js?v=rev19c";
-import { requiredName, minutesOrNull, dateOrNull, parseTags, STATUSES, inSet, validateSession, clampSessionMinutes } from "./validate.js?v=rev19c";
-import { buildPlanEntries } from "./planLoader.js?v=rev19c";
-import { computeStreaks, buildDayActivity, qualifiesForStreak, heatmapLevel } from "./streak.js?v=rev19c";
-import { DEFAULT_TAGS, SEED_VERSION } from "./defaultTags.js?v=rev19c";
+} from "./supabase.js?v=pyqrun";
+import { DEFAULT_SETTINGS } from "./settings.js?v=pyqrun";
+import { computeProgress, aggregateTime, buildNodeIndex } from "./progress.js?v=pyqrun";
+import { recommendNext } from "./recommend.js?v=pyqrun";
+import { newId } from "./ids.js?v=pyqrun";
+import { todayISO, addDays, diffDays } from "./dates.js?v=pyqrun";
+import { exportBundle, validateBundle, bundleToStoreMap, SCHEMA_VERSION } from "./exportimport.js?v=pyqrun";
+import { requiredName, minutesOrNull, dateOrNull, parseTags, STATUSES, inSet, validateSession, clampSessionMinutes } from "./validate.js?v=pyqrun";
+import { buildPlanEntries } from "./planLoader.js?v=pyqrun";
+import { computeStreaks, buildDayActivity, qualifiesForStreak, heatmapLevel } from "./streak.js?v=pyqrun";
+import { DEFAULT_TAGS, SEED_VERSION } from "./defaultTags.js?v=pyqrun";
 import {
   totalPoints, levelForPoints, pointsForSession, remainingChecklistAwards, shouldAwardDailyGoal,
   sessionDedupeKey, itemDedupeKey, revisionDedupeKey, doubtDedupeKey, dailyGoalDedupeKey,
-} from "./gamification.js?v=rev19c";
-import { evaluateAchievements } from "./achievements.js?v=rev19c";
-import { buildQuests, questDedupeKey } from "./quests.js?v=rev19c";
-import { summariseFlashcards, summariseQuestions } from "./revisionStats.js?v=rev19c";
-import { STREAK_MIN_ITEMS, STREAK_MIN_MINUTES, STREAK_MILESTONES, POINTS } from "./constants.js?v=rev19c";
-import { brand } from "./branding.js?v=rev19c";
+} from "./gamification.js?v=pyqrun";
+import { evaluateAchievements } from "./achievements.js?v=pyqrun";
+import { buildQuests, questDedupeKey } from "./quests.js?v=pyqrun";
+import { summariseFlashcards, summariseQuestions } from "./revisionStats.js?v=pyqrun";
+import { STREAK_MIN_ITEMS, STREAK_MIN_MINUTES, STREAK_MILESTONES, POINTS } from "./constants.js?v=pyqrun";
+import { brand } from "./branding.js?v=pyqrun";
 
 /* ----------------------------------------------------------- lazy-loading -- */
 

@@ -10,14 +10,14 @@
  * achievements → quests → rewards → share studio. The card always wears the
  * Looseleaf design, the same one the app ships.
  */
-import { esc, fmtNum } from "../dom.js?v=rev19c";
-import { bar, chip, emptyState, metricCard, questBoard, sectionCard } from "../components.js?v=rev19c";
-import { fmtDuration } from "../../core/dates.js?v=rev19c";
-import { POINT_RULES_TEXT } from "../../core/gamification.js?v=rev19c";
-import { HEATMAP_BUCKETS, STREAK_MILESTONES } from "../../core/constants.js?v=rev19c";
-import { buildShareCard, shareCardKinds, SHARE_CARD_KIND_LABEL } from "../../core/shareCard.js?v=rev19c";
-import { SHARE_THEME_SPECS, SHARE_FORMATS, SHARE_FORMAT_SPECS } from "../../core/shareThemes.js?v=rev19c";
-import { drawCard, shareIntents } from "../shareRender.js?v=rev19c";
+import { esc, fmtNum } from "../dom.js?v=pyqrun";
+import { bar, chip, emptyState, metricCard, questBoard, sectionCard } from "../components.js?v=pyqrun";
+import { fmtDuration } from "../../core/dates.js?v=pyqrun";
+import { POINT_RULES_TEXT } from "../../core/gamification.js?v=pyqrun";
+import { HEATMAP_BUCKETS, STREAK_MILESTONES } from "../../core/constants.js?v=pyqrun";
+import { buildShareCard, shareCardKinds, SHARE_CARD_KIND_LABEL } from "../../core/shareCard.js?v=pyqrun";
+import { SHARE_THEME_SPECS, SHARE_FORMATS, SHARE_FORMAT_SPECS } from "../../core/shareThemes.js?v=pyqrun";
+import { drawCard, shareIntents } from "../shareRender.js?v=pyqrun";
 
 const TONE_CLASS = { info: "info", ok: "ok", accent: "acc", bad: "bad", warn: "warn" };
 

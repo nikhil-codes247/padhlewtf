@@ -6,14 +6,14 @@
  * returning student. Every answer the student gives here is written straight into
  * the same local database the rest of the app uses — there is no throwaway state.
  */
-import { esc } from "./dom.js?v=rev19c";
-import { subjectMark } from "./components.js?v=rev19c";
-import { todayISO } from "../core/dates.js?v=rev19c";
-import { brand, TAGLINE } from "../core/branding.js?v=rev19c";
-import { account, isSignedIn, accountEmail, hasPaidAccess } from "../core/account.js?v=rev19c";
-import { config } from "../core/config.js?v=rev19c";
-import { ALL_SUBJECT_IDS, CORE_SUBJECT_IDS, SUBJECT_MIN } from "../core/subjects.js?v=rev19c";
-import { currentSelection } from "./selection.js?v=rev19c";
+import { esc } from "./dom.js?v=pyqrun";
+import { subjectMark } from "./components.js?v=pyqrun";
+import { todayISO } from "../core/dates.js?v=pyqrun";
+import { brand, TAGLINE } from "../core/branding.js?v=pyqrun";
+import { account, isSignedIn, accountEmail, hasPaidAccess } from "../core/account.js?v=pyqrun";
+import { config } from "../core/config.js?v=pyqrun";
+import { ALL_SUBJECT_IDS, CORE_SUBJECT_IDS, SUBJECT_MIN } from "../core/subjects.js?v=pyqrun";
+import { currentSelection } from "./selection.js?v=pyqrun";
 
 /** The four base stages, plus a final unlock stage for signed-in free students. */
 export const ONBOARDING_STEPS = 4;

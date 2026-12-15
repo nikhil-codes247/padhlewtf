@@ -7,19 +7,19 @@
  * Signed-in PAID students see the same landing with no buy panel and a
  * "full access" badge instead.
  */
-import { esc, fmtNum } from "../dom.js?v=rev19c";
-import { chip } from "../components.js?v=rev19c";
-import { brand, TAGLINE } from "../../core/branding.js?v=rev19c";
-import { isSignedIn, hasPaidAccess } from "../../core/account.js?v=rev19c";
-import { config } from "../../core/config.js?v=rev19c";
-import { claimPurchase } from "../../core/entitlement.js?v=rev19c";
-import { startCheckout } from "../checkout.js?v=rev19c";
-import { ALL_SUBJECT_IDS } from "../../core/subjects.js?v=rev19c";
-import { subjectMeta, syllabusTotals, loadPublicCatalogue } from "../../core/subjectCatalog.js?v=rev19c";
-import { mascot } from "../mascot.js?v=rev19c";
-import { toast } from "../app-toasts.js?v=rev19c";
-import { shell } from "../app-state.js?v=rev19c";
-import { openModal } from "../app-modals.js?v=rev19c";
+import { esc, fmtNum } from "../dom.js?v=pyqrun";
+import { chip } from "../components.js?v=pyqrun";
+import { brand, TAGLINE } from "../../core/branding.js?v=pyqrun";
+import { isSignedIn, hasPaidAccess } from "../../core/account.js?v=pyqrun";
+import { config } from "../../core/config.js?v=pyqrun";
+import { claimPurchase } from "../../core/entitlement.js?v=pyqrun";
+import { startCheckout } from "../checkout.js?v=pyqrun";
+import { ALL_SUBJECT_IDS } from "../../core/subjects.js?v=pyqrun";
+import { subjectMeta, syllabusTotals, loadPublicCatalogue } from "../../core/subjectCatalog.js?v=pyqrun";
+import { mascot } from "../mascot.js?v=pyqrun";
+import { toast } from "../app-toasts.js?v=pyqrun";
+import { shell } from "../app-state.js?v=pyqrun";
+import { openModal } from "../app-modals.js?v=pyqrun";
 
 const FEATURES = [
   { ico: "▤", title: "Whole syllabus, mapped", text: "Every CBSE subject, unit and chapter in one checklist." },

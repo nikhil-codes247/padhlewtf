@@ -10,8 +10,8 @@
  * Never treat a payment as done unless the server says `paid: true` and the
  * refreshed profile actually reports full access.
  */
-import { account, accessToken, initAccount, hasPaidAccess, isSignedIn } from "./account.js?v=rev19c";
-import { cacheInvalidate } from "./requestCache.js?v=rev19c";
+import { account, accessToken, initAccount, hasPaidAccess, isSignedIn } from "./account.js?v=pyqrun";
+import { cacheInvalidate } from "./requestCache.js?v=pyqrun";
 
 const PENDING_KEY = "padhle.pending.payment.v1";
 const AUTO_CLAIM_KEY = "padhle.claim.auto.v1";

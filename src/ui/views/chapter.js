@@ -1,10 +1,10 @@
-import { esc, fmtPct } from "../dom.js?v=rev19c";
-import { chip, emptyState, metricCard, progressBlock, sectionCard, statusChip, tagChips, priorityChip, tierChip, scopeChip, deadlineChip } from "../components.js?v=rev19c";
-import { sessionRow, revisionHistory, noteCard } from "./_shared.js?v=rev19c";
-import { fmtDuration, fmtShort } from "../../core/dates.js?v=rev19c";
-import { chapterEstimate } from "../../core/recommend.js?v=rev19c";
-import { STATUSES } from "../../core/validate.js?v=rev19c";
-import { isVisibleSubject } from "../selection.js?v=rev19c";
+import { esc, fmtPct } from "../dom.js?v=pyqrun";
+import { chip, emptyState, metricCard, progressBlock, sectionCard, statusChip, tagChips, priorityChip, tierChip, scopeChip, deadlineChip } from "../components.js?v=pyqrun";
+import { sessionRow, revisionHistory, noteCard } from "./_shared.js?v=pyqrun";
+import { fmtDuration, fmtShort } from "../../core/dates.js?v=pyqrun";
+import { chapterEstimate } from "../../core/recommend.js?v=pyqrun";
+import { STATUSES } from "../../core/validate.js?v=pyqrun";
+import { isVisibleSubject } from "../selection.js?v=pyqrun";
 
 export default {
   id: "chapter",

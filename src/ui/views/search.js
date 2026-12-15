@@ -1,7 +1,7 @@
-import { esc, fmtNum } from "../dom.js?v=rev19c";
-import { chip, emptyState, sectionCard, subjectMark } from "../components.js?v=rev19c";
-import { fmtDuration } from "../../core/dates.js?v=rev19c";
-import { filterBySubject, taskSubjectId } from "../selection.js?v=rev19c";
+import { esc, fmtNum } from "../dom.js?v=pyqrun";
+import { chip, emptyState, sectionCard, subjectMark } from "../components.js?v=pyqrun";
+import { fmtDuration } from "../../core/dates.js?v=pyqrun";
+import { filterBySubject, taskSubjectId } from "../selection.js?v=pyqrun";
 
 const KINDS = [
   { id: "chapters", label: "Chapters" },

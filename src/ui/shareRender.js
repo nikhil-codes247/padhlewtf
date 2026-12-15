@@ -15,8 +15,8 @@
  * (click to replay the count-up + confetti) is attached separately.
  */
 
-import { GIFEncoder, quantize, applyPalette } from "../vendor/gifenc.js?v=rev19c";
-import { SHARE_THEME_SPECS, shareDimensions, themeBackground } from "../core/shareThemes.js?v=rev19c";
+import { GIFEncoder, quantize, applyPalette } from "../vendor/gifenc.js?v=pyqrun";
+import { SHARE_THEME_SPECS, shareDimensions, themeBackground } from "../core/shareThemes.js?v=pyqrun";
 
 /* ------------------------------------------------------------- palette ----- */
 

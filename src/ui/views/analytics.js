@@ -1,10 +1,10 @@
-import { esc, fmtNum, sum, sortBy } from "../dom.js?v=rev19c";
-import { emptyState, metricCard, sectionCard, table, meter, bar } from "../components.js?v=rev19c";
-import { donut, legend, barChart, lineChart, hBars } from "../charts.js?v=rev19c";
-import { addDays, fmtDuration, fmtShort, diffDays } from "../../core/dates.js?v=rev19c";
-import { chapterEstimate } from "../../core/recommend.js?v=rev19c";
-import { summariseFlashcards, summariseQuestions } from "../../core/revisionStats.js?v=rev19c";
-import { scopedTime, scopedScopes, currentSelection, visibleSubjects, visibleChapters, filterBySubject, taskSubjectId, isVisibleSubject } from "../selection.js?v=rev19c";
+import { esc, fmtNum, sum, sortBy } from "../dom.js?v=pyqrun";
+import { emptyState, metricCard, sectionCard, table, meter, bar } from "../components.js?v=pyqrun";
+import { donut, legend, barChart, lineChart, hBars } from "../charts.js?v=pyqrun";
+import { addDays, fmtDuration, fmtShort, diffDays } from "../../core/dates.js?v=pyqrun";
+import { chapterEstimate } from "../../core/recommend.js?v=pyqrun";
+import { summariseFlashcards, summariseQuestions } from "../../core/revisionStats.js?v=pyqrun";
+import { scopedTime, scopedScopes, currentSelection, visibleSubjects, visibleChapters, filterBySubject, taskSubjectId, isVisibleSubject } from "../selection.js?v=pyqrun";
 
 const ACTIVITY_COLOR = { learn: "var(--accent)", practice: "var(--accent-2)", revision: "var(--warn)", doubt: "var(--bad)" };
 const ACTIVITY_LABEL = { learn: "Initial learning", practice: "Practice", revision: "Revision", doubt: "Doubt resolution" };

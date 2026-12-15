@@ -1,10 +1,10 @@
-import { esc, fmtNum, fmtPct } from "../dom.js?v=rev19c";
-import { bar, chip, emptyState, meter, sectionCard, subjectMark } from "../components.js?v=rev19c";
-import { chapterFiltersHtml, chapterRow, filterChapters, scopeNote } from "./_shared.js?v=rev19c";
-import { fmtDuration } from "../../core/dates.js?v=rev19c";
+import { esc, fmtNum, fmtPct } from "../dom.js?v=pyqrun";
+import { bar, chip, emptyState, meter, sectionCard, subjectMark } from "../components.js?v=pyqrun";
+import { chapterFiltersHtml, chapterRow, filterChapters, scopeNote } from "./_shared.js?v=pyqrun";
+import { fmtDuration } from "../../core/dates.js?v=pyqrun";
 import {
   currentSelection, visibleSubjects, visibleChapters, scopedScopes, filterBySubject, isVisibleSubject,
-} from "../selection.js?v=rev19c";
+} from "../selection.js?v=pyqrun";
 
 export default {
   id: "syllabus",

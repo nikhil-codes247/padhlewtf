@@ -10,10 +10,10 @@
  * Frequency describes papers already read — it is never presented as a prediction,
  * and where there is no per-question data the page says so.
  */
-import { esc, fmtNum } from "../dom.js?v=rev19c";
-import { chip, sectionCard } from "../components.js?v=rev19c";
-import { FREQUENCY_LABEL } from "../../core/constants.js?v=rev19c";
-import { selectRows } from "../../core/supabase.js?v=rev19c";
+import { esc, fmtNum } from "../dom.js?v=pyqrun";
+import { chip, sectionCard } from "../components.js?v=pyqrun";
+import { FREQUENCY_LABEL } from "../../core/constants.js?v=pyqrun";
+import { selectRows } from "../../core/supabase.js?v=pyqrun";
 
 const cache = new Map();
 
@@ -159,9 +159,14 @@ export default {
     return `<div id="pyq-body">${sectionCard({
       title: "Previous-year question insights",
       subtitle: "Loading subjects…",
-      body: `<div class="coming-soon mt-3 mb-4" style="border:1px dashed var(--accent);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,0.03);">
-  <strong style="font-size:1.05rem;color:var(--accent)">🔥 PYQ Insights — dropping soon fr fr ✨</strong>
-  <p class="small muted mt-2" style="margin:0">We're cooking up chapter-wise frequency, topic stats and question mapping. Bestie, it's coming — stay tuned.</p>
+      body: `<div class="coming-soon mt-3 mb-4" style="border:1px dashed var(--accent);border-radius:16px;padding:12px 16px;background:rgba(255,255,255,0.03);overflow:hidden;">
+  <div class="running-banner">
+    <span style="color:var(--accent);font-weight:700;margin-right:20px;">🔥 PYQ Insights dropping soon fr fr ✨</span>
+    <span style="color:var(--accent);font-weight:700;margin-right:20px;">chapter-wise frequency, topic stats, question mapping — we're cooking it up bestie</span>
+    <span style="color:var(--accent);font-weight:700;margin-right:20px;">stay tuned, it lands hot ☕</span>
+    <span style="color:var(--accent);font-weight:700;margin-right:20px;">nothing you saved is lost 🤝</span>
+    <span style="color:var(--accent);font-weight:700;margin-right:40px;">✦ ✦ ✦</span>
+  </div>
 </div>`,
     })}<section class="card"><p class="small muted" style="margin:0">The past-paper library indexes board papers by subject and chapter. Tap any subject below to load its papers and topic statistics on demand.</p></section></div>`;
   },
