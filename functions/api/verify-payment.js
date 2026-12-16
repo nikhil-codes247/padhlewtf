@@ -114,9 +114,11 @@ export async function onRequestPost(context) {
     return json({ error: "That payment is under dispute. Full access stays on hold until it is resolved." }, 409);
   }
 
-  // Confirm the amount and currency are the ₹199 full-access purchase.
-  if (!isFullAccessPurchase(payment)) {
-    return json({ error: "That payment is not the ₹199 full-access purchase." }, 400);
+  // Confirm the payment is for our product, is INR, and has a valid amount.
+  // Dodo sets the final amount server-side (coupons/discounts allowed), so we
+  // do not require exactly ₹199 — a successful payment is enough.
+  if (!isFullAccessPurchase(payment, env)) {
+    return json({ error: "That payment is not eligible for full access." }, 400);
   }
 
   // Confirm the payment belongs to the caller. The checkout session bound the

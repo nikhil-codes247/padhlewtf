@@ -92,8 +92,11 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "That payment is not linked to your account." }, 403);
   }
 
-  if (!isFullAccessPurchase(payment)) {
-    return json({ error: "That payment is not the ₹199 full-access purchase." }, 400);
+  // Confirm the payment is for our product, is INR, and has a valid amount.
+  // Dodo sets the final amount server-side (coupons/discounts allowed), so we
+  // do not require exactly ₹199 — a successful payment is enough.
+  if (!isFullAccessPurchase(payment, env)) {
+    return json({ error: "That payment is not eligible for full access." }, 400);
   }
 
   const state = paymentEntitlement(payment);

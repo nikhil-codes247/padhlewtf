@@ -79,11 +79,26 @@ export function paymentEntitlement(payment) {
   return { active: true, reason: "paid" };
 }
 
-/** Is this the ₹199 full-access product? */
-export function isFullAccessPurchase(payment) {
+/** Is this payment for the Padhle full-access product (any amount, incl. coupons)? */
+export function isFullAccessPurchase(payment, env) {
   const amount = Number(payment?.total_amount ?? payment?.amount ?? 0);
   const currency = String(payment?.currency || CURRENCY);
-  return amount === AMOUNT_MINOR && currency === CURRENCY;
+  // Allow any amount — even ₹0 from a 100% coupon — as long as it is INR.
+  // Dodo sets the final amount server-side, so the browser cannot tamper with it.
+  if (currency !== CURRENCY || amount < 0) return false;
+
+  // Verify the payment is for our configured product. This prevents someone
+  // paying for a different (cheaper) product in the same Dodo account and
+  // receiving padhle full access.
+  if (env?.DODO_PRODUCT_ID) {
+    const productCart = Array.isArray(payment?.product_cart) ? payment.product_cart : [];
+    const hasOurProduct = productCart.some(
+      (item) => String(item?.product_id) === String(env.DODO_PRODUCT_ID),
+    );
+    if (!hasOurProduct) return false;
+  }
+
+  return true;
 }
 
 /**
@@ -100,7 +115,7 @@ export async function findPaymentForUser(env, { uid, email }) {
   if (!uid) return null;
   const normalizedEmail = String(email || "").toLowerCase();
   const matches = (payment) => {
-    if (!isFullAccessPurchase(payment)) return false;
+    if (!isFullAccessPurchase(payment, env)) return false;
     if (!paymentEntitlement(payment).active) return false;
     const metadataUid = payment?.metadata?.uid;
     if (metadataUid) return String(metadataUid) === String(uid);

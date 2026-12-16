@@ -306,7 +306,9 @@ export async function onRequestPost(context) {
     console.error("[padhle] Dodo webhook has no uid metadata for payment", paymentId);
     return json({ error: "Cannot determine the account for this payment." }, 400);
   }
-  if (!isFullAccessPurchase(payment)) {
+  // Confirm the payment is for our product, is INR, and has a valid amount.
+  // Coupons/discounts are allowed — a successful payment is enough.
+  if (!isFullAccessPurchase(payment, env)) {
     await recordWebhookEvent({
       env,
       webhookId,
